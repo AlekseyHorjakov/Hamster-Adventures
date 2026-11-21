@@ -71,3 +71,10 @@ $u='C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Unity.exe'
 & 'C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Unity.exe' -batchmode -nographics -quit -projectPath "D:\dev\Hamster-Adventures\Hamster Adventures" -executeMethod Level01Zone3Art.Apply -logFile "C:\Windows\Temp\zone3.log"
 `
 Unity должен быть закрыт; после `Start-Process` без `-Wait` процесс снимается вместе с консолью.
+
+### 2026-11-21 (доп.) — правки по снимкам и звук
+- Снимки: `Tools → Хомяк → Зона III: снимки` работает в GUI-редакторе (в `-nographics` падает 0xC0000005). Кадры: `Docs/Screenshots/Zone3`.
+- Исправлено по снимкам: декор/деревья висели в воздухе (пивот спрайта снизу) — теперь низ визуала ставится на землю; земля/платформы мостятся `SpriteDrawMode.Tiled` вместо растяжения спрайта.
+- Не сделано намеренно: фон зоны III. Мат `ForestMatte` на слое Background кроет всю сцену плоским цветом — откатил, объект `Z3_Backdrop` удаляется билдером. Нужен арт-проход 2D Artist через `LevelArtController`.
+- Музыка: `sdtr.mp3` лицензия подтверждена автором, копия в `Assets/Audio/Music/Music_Main.mp3`, запись в `Assets/Audio/CREDITS.md`, правила в `Docs/AUDIO_GUIDELINES.md`.
+- PlayMode-тесты запустить не удалось: прогон `-batchmode -runTests` не завершился за 10 минут, XML не создан. Зона I после пересборки сцены тестами НЕ подтверждена.

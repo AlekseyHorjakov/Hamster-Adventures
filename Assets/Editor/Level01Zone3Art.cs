@@ -23,6 +23,7 @@ public static class Level01Zone3Art
 
         for (int id = 11; id <= 18; id++)
             RemoveAll(RoomRootName(id));
+        RemoveObject("Z3_Backdrop");
 
         RoomDefinition room11 = EnsureRoom(11, "Вход в лес", 6f, 390f, 426f, "Спустись с водопада в лес.");
         RoomDefinition room12 = EnsureRoom(12, "Засада гиен", 6f, 426f, 464f, "Отбей засаду гиен.");
@@ -147,6 +148,9 @@ public static class Level01Zone3Art
             EditorUtility.SetDirty(zoneEnd);
         }
 
+        // Фон зоны III пока не трогаем: мат ForestMatte на слое Background перекрывает сцену целиком.
+        // Компоновку фона делает 2D Artist через LevelArtController (см. AUDIO_GUIDELINES/аудит).
+
         Debug.Log("[Zone3] комнат=" + CountRoots() + " чекпоинтов=" +
                   Object.FindObjectsByType<RoomCheckpoint>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length +
                   " энкаунтеров=" +
@@ -184,10 +188,9 @@ public static class Level01Zone3Art
             r.sprite = sprite;
             r.sortingLayerName = "Ground";
             r.sortingOrder = 11;
-            float sx = (right - left) / Mathf.Max(0.01f, sprite.bounds.size.x);
-            float sy = 1f / Mathf.Max(0.01f, sprite.bounds.size.y * 0.5f);
-            go.transform.localScale = new Vector3(sx, sy, 1f);
-            go.transform.position = new Vector3((left + right) * 0.5f, top - 0.5f, 0f);
+            r.drawMode = SpriteDrawMode.Tiled;
+            r.size = new Vector2(right - left, 1.7f);
+            go.transform.position = new Vector3((left + right) * 0.5f, top - 0.85f, 0f);
         }
         return go;
     }
@@ -207,8 +210,9 @@ public static class Level01Zone3Art
             r.sprite = sprite;
             r.sortingLayerName = "Ground";
             r.sortingOrder = 12;
-            float sx = (right - left) / Mathf.Max(0.01f, sprite.bounds.size.x);
-            go.transform.localScale = new Vector3(sx, 1f, 1f);
+            r.drawMode = SpriteDrawMode.Tiled;
+            r.size = new Vector2(right - left, 0.8f);
+            go.transform.position = new Vector3((left + right) * 0.5f, top - 0.4f, 0f);
         }
         return go;
     }
@@ -363,12 +367,19 @@ public static class Level01Zone3Art
         if (sprite == null) return;
         GameObject go = new GameObject(name);
         go.transform.SetParent(parent, false);
-        go.transform.position = new Vector3(x, groundY, 0f);
         SpriteRenderer r = go.AddComponent<SpriteRenderer>();
         r.sprite = sprite;
         r.sortingLayerName = "Props";
         r.sortingOrder = 5;
-        r.transform.position = new Vector3(x, groundY + sprite.bounds.size.y * 0.5f, 0f);
+        PlaceOnGround(go, r, x, groundY);
+    }
+
+    /// <summary>Ставит объект так, чтобы низ его визуала стоял на groundY (пивот спрайта бывает снизу).</summary>
+    private static void PlaceOnGround(GameObject go, SpriteRenderer renderer, float x, float groundY)
+    {
+        go.transform.position = new Vector3(x, groundY, 0f);
+        float lift = groundY - renderer.bounds.min.y;
+        go.transform.position = new Vector3(x, groundY + lift, 0f);
     }
 
     private static void Reward(Transform parent, string name, string spriteName, float x, float y)
@@ -402,7 +413,29 @@ public static class Level01Zone3Art
         r.sprite = sprite;
         r.sortingLayerName = "Background";
         r.sortingOrder = 3;
-        go.transform.position = new Vector3(x, groundY + sprite.bounds.size.y * 0.5f - 0.4f, 0f);
+        PlaceOnGround(go, r, x, groundY - 0.3f);
+    }
+
+    /// <summary>Лесной фон зоны III: один растянутый мат вместо синего неба.</summary>
+    private static void Backdrop(Transform roomsRoot)
+    {
+        RemoveObject("Z3_Backdrop");
+        Sprite sprite = Load("ForestMatte");
+        if (sprite == null)
+        {
+            Debug.LogWarning("[Zone3] ForestMatte не найден — фон не добавлен");
+            return;
+        }
+        GameObject go = new GameObject("Z3_Backdrop");
+        go.transform.SetParent(roomsRoot, false);
+        SpriteRenderer r = go.AddComponent<SpriteRenderer>();
+        r.sprite = sprite;
+        r.sortingLayerName = "Background";
+        r.sortingOrder = -50;
+        float width = 320f;   // 390..710 с запасом
+        float height = 44f;
+        go.transform.localScale = new Vector3(width / sprite.bounds.size.x, height / sprite.bounds.size.y, 1f);
+        go.transform.position = new Vector3(550f, 12f, 0f);
     }
 
     private static void FallZone(Transform parent, LevelFlowController level, string name, float x, float y, float width)
