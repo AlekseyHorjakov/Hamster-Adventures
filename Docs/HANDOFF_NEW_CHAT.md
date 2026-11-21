@@ -51,3 +51,23 @@ $u='C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Unity.exe'
 - `PikeLeap` (Assets/Scripts/Combat) стоит в промежутке 343.2–349.7 (x 346.8, низ кадра на линии воды -2.27, scale 0.8, sorting 15). Раз в ~2.8 с выпрыгивает, бьёт на 50% максимального здоровья и отбрасывает; `Health` нет — убить нельзя.
 - Проверено PlayMode-тестом `PikeLeapPlayModeTests`: здоровье 100 → 50. Запуск: `-runTests -testPlatform playmode -testFilter PikeLeapPlayModeTests` (без `-quit`).
 - Инструменты: `Tools → Хомяк → Зона II: щука и тонущая секция` (идемпотентный setup), `... проверить посадку щуки` (PikeCheck).
+
+## 2026-11-21 — Зона III-IV: комнаты 11-18 собраны
+- Билдер: `Assets/Editor/Level01Zone3Art.cs`, меню `Tools → Хомяк → Зона III: собрать комнаты 11-18`. Идемпотентен: пересобирает только корни `Room_11_*`…`Room_18_*`, комнаты 01-10 не трогает.
+- Собрано по `LEVEL_1_GEOMETRY.md`: 11 вход в лес (спуск 8→6, чекпоинт), 12 засада (3 гиены, ворота), 13 лесная арена (4 гиены, ворота), 14 стоянка (награда), 15 тропа (2 ямы + 3 платформы + 2 гиены), 16 преддверие (спуск 6→0, чекпоинт, ворота арены), 17 арена (площадка 609-663, ворота входа/выхода, `Z3_BossSpawn` 638,0), 18 выход (FinishGate, `FinishTrigger` x=694).
+- Данные комнат: `Assets/Level/Rooms/Zone3/Room_11..18.asset`, `level.roomDefinitions` = 18 записей.
+- Правило сборки: **SpriteRenderer и Collider2D на одном узле** (лечит корень проблемы из п. «коллайдеры не двигаются вместе с визуалом»).
+- `ZoneOneEndBoundary` (стена на x=390, перекрывала проход в лес) перенесена на x=699.
+- Чекпоинты в сцене: 0 лагерь, 1 берег, 2 вход в лес, 3 преддверие.
+
+### Известные пробелы после этой сборки
+- **Босса в арене 17 нет**: префаба `HyenaBoss` в проекте не существует (он собирается кодом `HyenaBuilder` только в `Level01_VerticalSlice`). У `Encounter_Босс` пустой список врагов → бой считается пройденным сразу.
+- **Визуальная проверка не выполнена**: снимки в batch невозможны (`-nographics` роняет `camera.Render`, `ZoneShot` падает с 0xC0000005). Смотреть в редакторе: `Tools → Хомяк → Зона III: снимки` — работает только в GUI-редакторе.
+- Проходимость и прыжки не проверялись в Play Mode.
+- Сборка (exe) не пересобиралась.
+
+### Как пересобрать зону
+`powershell
+& 'C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Unity.exe' -batchmode -nographics -quit -projectPath "D:\dev\Hamster-Adventures\Hamster Adventures" -executeMethod Level01Zone3Art.Apply -logFile "C:\Windows\Temp\zone3.log"
+`
+Unity должен быть закрыт; после `Start-Process` без `-Wait` процесс снимается вместе с консолью.
