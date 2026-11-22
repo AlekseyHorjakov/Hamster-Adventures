@@ -241,26 +241,34 @@ public static class Level01Zone2Fix
     }
 
     /// <summary>
-    /// Каменная плита над водой: один спрайт Platform_Wide_A, коллайдер по верхней линии.
-    /// Земляные полосы и кромки Ground_Cap_* (6×7 юнитов) для коротких пролётов не годятся —
-    /// они и давали «валуны» и ленты в пустоте.
+    /// Плита над водой из готового префаба 2D Artist: WaterPlatform (или WaterLedge для узких).
+    /// Корень префаба — линия, на которую встаёт игрок, поэтому ставим его ровно в top.
     /// </summary>
     internal static void SolidBlock(Transform parent, string name, float left, float right, float top)
     {
         GameObject old = GameObject.Find(name);
         if (old != null) Object.DestroyImmediate(old);
 
-        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/Bridge_Section_02.png");
-        if (sprite == null) sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/Bridge_Section_01.png");
-        if (sprite == null) return;
-
+        // Собираем плиту теми же данными, что в префабах 2D Artist (Stone_10 / Stone_20),
+        // но простыми объектами: инстанцирование префабов в batch-сборке не сохранялось в сцену.
         float width = right - left;
+        bool narrow = width < 4.2f;
+        string spriteName = narrow ? "Stone_20" : "Stone_10";
+        string spritePath = narrow ? "Assets/Art/Level01/WaterSlices/Stone_20.png"
+                                   : "Assets/Art/Level01/WaterSlices/Stone_10.png";
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+        if (sprite == null)
+        {
+            Debug.LogWarning("[Zone2Fix] нет спрайта " + spritePath);
+            return;
+        }
+
         GameObject go = new GameObject(name);
         if (parent != null) go.transform.SetParent(parent, false);
         go.transform.position = new Vector3((left + right) * 0.5f, top, 0f);
 
         BoxCollider2D box = go.AddComponent<BoxCollider2D>();
-        box.size = new Vector2(width, 0.6f);
+        box.size = new Vector2(Mathf.Max(1f, width - 0.4f), 0.6f);
         box.offset = new Vector2(0f, -0.3f);
 
         GameObject visual = new GameObject("Visual");
@@ -270,9 +278,10 @@ public static class Level01Zone2Fix
         r.sortingLayerName = "Ground";
         r.sortingOrder = 12;
 
-        float scaleY = 1.4f / Mathf.Max(0.01f, sprite.bounds.size.y);
-        visual.transform.localScale = new Vector3(width / Mathf.Max(0.01f, sprite.bounds.size.x), scaleY, 1f);
-        visual.transform.localPosition = new Vector3(0f, -0.3f - sprite.bounds.size.y * scaleY * 0.5f + 0.35f, 0f);
+        float sx = width / Mathf.Max(0.01f, sprite.bounds.size.x);
+        visual.transform.localScale = new Vector3(sx, sx, 1f);
+        // Верх камня ставим ровно на линию корня.
+        visual.transform.localPosition = new Vector3(0f, -sprite.bounds.size.y * sx * 0.5f, 0f);
     }
 
     /// <summary>
