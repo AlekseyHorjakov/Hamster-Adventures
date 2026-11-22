@@ -82,6 +82,10 @@ public sealed class PikeLeap : MonoBehaviour
     [Tooltip("Доля длительности полёта, когда щука опасна (начало/конец)")]
     [SerializeField, Range(0f, 0.5f)] private float hitWindowInset = 0.12f;
 
+    [Tooltip("Щука бьёт только цели, чьи ступни не выше этого уровня над водой: " +
+             "стоящий на платформе над щукой игрок в безопасности")]
+    [SerializeField] private float damageHeightAboveWater = 2.5f;
+
     [SerializeField] private float knockbackSpeed = 10f;
     [SerializeField] private float knockbackLift = 6f;
     [SerializeField] private float hitStop = 0.06f;
@@ -347,6 +351,11 @@ public sealed class PikeLeap : MonoBehaviour
             if (!hitThisLeap.Add(health))
                 continue;
 
+            // Платформа над щукой защищает: бьём только тех, кто на уровне воды или ниже.
+            // Иначе дуга, поднятая RequiredApex над платформой, задевала бы стоящего на ней игрока.
+            if (FeetHeight(health) > homePosition.y + damageHeightAboveWater)
+                continue;
+
             // Не бьём сквозь платформу, на которой стоит герой.
             if (!HasClearPath(center, health))
                 continue;
@@ -378,6 +387,13 @@ public sealed class PikeLeap : MonoBehaviour
             if (HitHero != null)
                 HitHero(health);
         }
+    }
+
+    /// <summary>Нижняя точка цели: по коллайдеру, иначе по трансформу.</summary>
+    private static float FeetHeight(Health target)
+    {
+        Collider2D collider = target.GetComponentInParent<Collider2D>();
+        return collider != null ? collider.bounds.min.y : target.transform.position.y;
     }
 
     /// <summary>Линия от щуки до героя не должна пересекать твёрдую геометрию.</summary>

@@ -218,6 +218,9 @@ public static class Level01Zone2Fix
         SolidBlock(room10, "Z2Fix_Ascend_2", 365f, 372f, 5.9f);
         SolidBlock(room10, "Z2Fix_Ascend_3", 372f, 379f, 7.0f);
 
+        // 2а. «Невидимые» полы: CrossExit/FallBase/FallTop — коллайдеры без спрайтов.
+        DressInvisibleFloors(room09, room10);
+
         // 2б. Разрыв достижимости на переправе: с моста (верх ≈0) на CrossExit (верх 4.0)
         // перепад 4.3 при пределе двойного прыжка 3.6 — раньше пройти было нельзя вообще.
         SolidBlock(room09, "Z2Fix_CrossStep", 343.5f, 348.2f, 2.0f);
@@ -233,30 +236,117 @@ public static class Level01Zone2Fix
         AssetDatabase.SaveAssets();
     }
 
-    /// <summary>Сплошной блок от y=bottom до верхней линии top: коллайдер и тайловый спрайт на одном узле.</summary>
+    /// <summary>
+    /// Сплошной блок земли: сверху травяная кромка, ниже — заполнение.
+    /// Высокий Tiled-спрайт повторяет траву по кругу («полоски»), поэтому верх и заполнение разделены.
+    /// </summary>
     private static void SolidBlock(Transform parent, string name, float left, float right, float top)
     {
         GameObject old = GameObject.Find(name);
         if (old != null) Object.DestroyImmediate(old);
 
         const float bottom = -3f;
+        const float topBand = 1.1f;
+        float width = right - left;
+        float height = top - bottom;
+        if (height <= 0.2f) return;
+
         GameObject go = new GameObject(name);
         if (parent != null) go.transform.SetParent(parent, false);
-        float height = top - bottom;
         go.transform.position = new Vector3((left + right) * 0.5f, bottom + height * 0.5f, 0f);
 
         BoxCollider2D box = go.AddComponent<BoxCollider2D>();
-        box.size = new Vector2(right - left, height);
+        box.size = new Vector2(width, height);
 
-        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/GroundTile_Long.png");
-        if (sprite == null) return;
+        Sprite grass = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/GroundTile_Long.png");
+        Sprite fill = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/GroundFill_Tile.png");
+        if (fill == null) fill = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/Ground_Soil_Tile.png");
 
-        SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
-        renderer.sprite = sprite;
-        renderer.sortingLayerName = "Ground";
-        renderer.sortingOrder = 11;
-        renderer.drawMode = SpriteDrawMode.Tiled;
-        renderer.size = new Vector2(right - left, height);
+        // ВАЖНО: SpriteDrawMode.Tiled не работает у спрайтов с Tight-мешем (объект просто не рисуется),
+        // поэтому здесь Simple + масштаб — так надёжно видно и в редакторе, и в билде.
+        if (grass != null)
+        {
+            GameObject topGo = new GameObject("Top");
+            topGo.transform.SetParent(go.transform, false);
+            topGo.transform.localPosition = new Vector3(0f, height * 0.5f - topBand * 0.5f, 0f);
+            SpriteRenderer r = topGo.AddComponent<SpriteRenderer>();
+            r.sprite = grass;
+            r.sortingLayerName = "Ground";
+            r.sortingOrder = 11;
+            topGo.transform.localScale = new Vector3(width / Mathf.Max(0.01f, grass.bounds.size.x),
+                topBand / Mathf.Max(0.01f, grass.bounds.size.y), 1f);
+        }
+
+        if (fill != null && height > topBand + 0.1f)
+        {
+            float fillHeight = height - topBand;
+            GameObject fillGo = new GameObject("Fill");
+            fillGo.transform.SetParent(go.transform, false);
+            fillGo.transform.localPosition = new Vector3(0f, -height * 0.5f + fillHeight * 0.5f, 0f);
+            SpriteRenderer r = fillGo.AddComponent<SpriteRenderer>();
+            r.sprite = fill;
+            r.sortingLayerName = "Ground";
+            r.sortingOrder = 10;
+            fillGo.transform.localScale = new Vector3(width / Mathf.Max(0.01f, fill.bounds.size.x),
+                fillHeight / Mathf.Max(0.01f, fill.bounds.size.y), 1f);
+        }
+    }
+
+    /// <summary>
+    /// Одевает «невидимые» полы комнат 09–10 (CrossExit, FallBase, FallTop) в землю:
+    /// раньше игрок ходил по коллайдерам без спрайтов — отсюда «полоска в пустоте».
+    /// </summary>
+    private static void DressInvisibleFloors(Transform room09, Transform room10)
+    {
+        DressFloor("CrossExit", room09);
+        DressFloor("FallBase", room10);
+        DressFloor("FallTop", room10);
+    }
+
+    private static void DressFloor(string name, Transform parent)
+    {
+        GameObject floor = GameObject.Find(name);
+        if (floor == null)
+        {
+            Debug.LogWarning("[Zone2Fix] не найден пол " + name);
+            return;
+        }
+
+        if (floor.transform.childCount > 0 && floor.transform.Find("Fill") != null)
+            return; // уже одет
+
+        BoxCollider2D box = floor.GetComponent<BoxCollider2D>();
+        if (box == null) return;
+
+        Bounds b = box.bounds;
+        float top = b.max.y;
+        float left = b.min.x;
+        float right = b.max.x;
+
+        // Висячие полы на высоте (FallTop, верх 8) получаем в виде утёса, а не полоски.
+        GameObject visual = new GameObject(name + "_Ground");
+        if (parent != null) visual.transform.SetParent(parent, false);
+        visual.transform.position = new Vector3((left + right) * 0.5f, top - 0.85f, 0f);
+
+        Sprite grass = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/GroundTile_Long.png");
+        if (grass == null) return;
+        SpriteRenderer r = visual.AddComponent<SpriteRenderer>();
+        r.sprite = grass;
+        r.sortingLayerName = "Ground";
+        r.sortingOrder = 11;
+        visual.transform.localScale = new Vector3((right - left) / Mathf.Max(0.01f, grass.bounds.size.x),
+            1.7f / Mathf.Max(0.01f, grass.bounds.size.y), 1f);
+
+        Sprite fill = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/GroundFill_Tile.png");
+        if (fill == null) return;
+        GameObject fillGo = new GameObject("Fill");
+        fillGo.transform.SetParent(visual.transform, false);
+        fillGo.transform.localPosition = new Vector3(0f, -1.2f, 0f);
+        SpriteRenderer fr = fillGo.AddComponent<SpriteRenderer>();
+        fr.sprite = fill;
+        fr.sortingLayerName = "Ground";
+        fr.sortingOrder = 10;
+        fillGo.transform.localScale = new Vector3(1f, 2.4f / Mathf.Max(0.01f, fill.bounds.size.y) * 1f, 1f);
     }
 
     [MenuItem("Tools/Хомяк/Зона II: снимки (щука, подъём, чекпоинт)")]
