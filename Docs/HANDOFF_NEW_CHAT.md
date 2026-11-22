@@ -78,3 +78,12 @@ Unity должен быть закрыт; после `Start-Process` без `-Wa
 - Не сделано намеренно: фон зоны III. Мат `ForestMatte` на слое Background кроет всю сцену плоским цветом — откатил, объект `Z3_Backdrop` удаляется билдером. Нужен арт-проход 2D Artist через `LevelArtController`.
 - Музыка: `sdtr.mp3` лицензия подтверждена автором, копия в `Assets/Audio/Music/Music_Main.mp3`, запись в `Assets/Audio/CREDITS.md`, правила в `Docs/AUDIO_GUIDELINES.md`.
 - PlayMode-тесты запустить не удалось: прогон `-batchmode -runTests` не завершился за 10 минут, XML не создан. Зона I после пересборки сцены тестами НЕ подтверждена.
+
+## 2026-11-22 — трёхфазный босс, звук, билд
+- Босс: арт 17 листов -> `Assets/Art/Enemies/HyenaBoss/Phases` (198 кадров, PPU 94.3, pivot bottom-center), клипы `Assets/Animations/Enemies/HyenaBoss/Phases` (17 клипов + `HyenaBossPhases.controller`, 0 переходов, управление `animator.Play`).
+- Префаб `Assets/Prefabs/HyenaBoss.prefab`: собирается `Tools → Хомяк → Босс: собрать префаб` (`HyenaBossSetup`), скрипт `Assets/Scripts/Combat/Boss/HyenaBossController.cs`. HP 140, пороги 66/33, фаза 2 — масштаб ×1.25 + красный пульс, фаза 3 — суперудар (уход за экран, маркер на земле x∈[620,650], метеорит, тряска камеры, урон R=4).
+- VFX: `VFX_BossPhaseFlash`, `VFX_BossGroundMarker`, `VFX_BossMeteorImpact` в `Assets/Prefabs/VFX`, сборка `Tools → Хомяк → Босс: VFX`.
+- Сцена: босс ставится `Tools → Хомяк → Босс: подключить к арене 17` (`BossArenaWiring`), объект `HyenaBoss_Arena` на (638,0), неактивен до входа на арену; ворота `Z3_Gate_BossEntry` (611) и `Z3_Gate_BossExit` (661) назначены в `gates` энкаунтера.
+- Звук: 39 SFX с OpenGameArt (лицензии в `Assets/Audio/CREDITS.md`), `Music_Main.mp3` — музыка главного меню (loop, 0.6, фейды), `AudioDirector` + `UiClickHook` в `MainMenu`, сборка `Tools → Хомяк → Аудио: настроить меню`. Микшер `HamsterMixer`: дочерние шины не вложены в Master — доделать руками в окне Audio Mixer.
+- Билд: `Tools → Хомяк → СБОРКА: Windows — Зона I` → `D:\Build\HamsterAdventures_Level01_Zone1`, `_Data\level0`/`level1` от 22.11 18:18:39.
+- Не проверено в Play Mode: тайминги босса, суперудар, звук (не прослушан), проходимость маршрута.

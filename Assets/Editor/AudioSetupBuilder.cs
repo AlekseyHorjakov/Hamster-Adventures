@@ -1,0 +1,482 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// Идемпотентная настройка звука: папки, импорт-настройки SFX/музыки, микшер
+/// (создаётся best-effort через внутренний API редактора) и сцена MainMenu
+/// (AudioDirector с музыкой меню + UiClickHook).
+/// Меню: Tools → Хомяк → Аудио: настроить меню.
+/// Batch: -executeMethod AudioSetupBuilder.SetupFromBatch
+/// </summary>
+public static class AudioSetupBuilder
+{
+    private const string ScenePath = "Assets/Scenes/MainMenu.unity";
+    private const string MusicPath = "Assets/Audio/Music/Music_Main.mp3";
+    private const string MixerPath = "Assets/Audio/HamsterMixer.mixer";
+    private const string SfxRoot = "Assets/Audio/Sfx";
+    private const string DirectorName = "AudioDirector";
+
+    private static readonly string[] SfxCategories =
+    {
+        "hit_light", "hit_heavy", "swing", "jump", "land", "hyena_growl", "enemy_death",
+        "boss_slam", "whoosh_long", "phase_flash", "ui_hover", "ui_click", "ui_pause"
+    };
+
+    [MenuItem("Tools/Хомяк/Аудио: настроить меню")]
+    public static void SetupMenu()
+    {
+        EnsureFolders();
+        AssetDatabase.Refresh();
+
+        ConfigureImportSettings();
+
+        string mixerReport = TryCreateMixer(MixerPath);
+        Debug.Log($"[AudioSetup] микшер: {mixerReport}");
+
+        SetupMainMenuScene();
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log("[AudioSetup] Готово: музыка меню подключена, массивы SFX заполнены из Assets/Audio/Sfx.");
+    }
+
+    /// <summary>Точка входа для Unity -executeMethod в batchmode.</summary>
+    public static void SetupFromBatch()
+    {
+        try
+        {
+            SetupMenu();
+            EditorApplication.Exit(0);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[AudioSetup] ОШИБКА: " + e);
+            EditorApplication.Exit(1);
+        }
+    }
+
+    // ------------------------------------------------------------------ папки
+
+    private static void EnsureFolders()
+    {
+        EnsureFolder("Assets/Audio");
+        EnsureFolder("Assets/Audio/Music");
+        EnsureFolder(SfxRoot);
+        foreach (var category in SfxCategories)
+        {
+            EnsureFolder($"{SfxRoot}/{category}");
+        }
+    }
+
+    private static void EnsureFolder(string path)
+    {
+        if (AssetDatabase.IsValidFolder(path)) return;
+        var parent = Path.GetDirectoryName(path)?.Replace('\\', '/');
+        var name = Path.GetFileName(path);
+        if (!string.IsNullOrEmpty(parent) && !AssetDatabase.IsValidFolder(parent)) EnsureFolder(parent);
+        AssetDatabase.CreateFolder(parent, name);
+    }
+
+    // ------------------------------------------------------------ импорт-настройки
+
+    private static void ConfigureImportSettings()
+    {
+        int changed = 0;
+
+        foreach (var guid in AssetDatabase.FindAssets("t:AudioClip", new[] { SfxRoot }))
+        {
+            var path = AssetDatabase.GUIDToAssetPath(guid);
+            if (AssetImporter.GetAtPath(path) is not AudioImporter importer) continue;
+            var settings = importer.defaultSampleSettings;
+            bool dirty = false;
+            if (settings.loadType != AudioClipLoadType.DecompressOnLoad) { settings.loadType = AudioClipLoadType.DecompressOnLoad; dirty = true; }
+            if (settings.compressionFormat != AudioCompressionFormat.ADPCM) { settings.compressionFormat = AudioCompressionFormat.ADPCM; dirty = true; }
+            if (!importer.forceToMono) { importer.forceToMono = true; dirty = true; }
+            if (!settings.preloadAudioData) { settings.preloadAudioData = true; dirty = true; }
+            if (!dirty) continue;
+            importer.defaultSampleSettings = settings;
+            importer.SaveAndReimport();
+            changed++;
+        }
+
+        var music = AssetImporter.GetAtPath(MusicPath) as AudioImporter;
+        if (music != null)
+        {
+            var settings = music.defaultSampleSettings;
+            settings.loadType = AudioClipLoadType.Streaming;
+            settings.compressionFormat = AudioCompressionFormat.Vorbis;
+            settings.quality = 0.8f;
+            music.defaultSampleSettings = settings;
+            music.forceToMono = false;
+            settings.preloadAudioData = false;
+            music.SaveAndReimport();
+            changed++;
+        }
+
+        Debug.Log($"[AudioSetup] импорт-настройки обновлены у {changed} файлов");
+    }
+
+    // --------------------------------------------------------- микшер (best effort)
+
+    /// <summary>
+    /// AudioMixer создаётся только внутренним API редактора (UnityEditor.Audio.AudioMixerController),
+    /// который официально не публичен. Пробуем рефлексией; при неудаче НЕ пишем YAML руками
+    /// и возвращаем текст с причиной — микшер тогда создаётся руками в редакторе.
+    /// </summary>
+    /// <summary>Добавляет дочерние шины в уже существующий HamsterMixer.mixer через CreateNewGroup.</summary>
+    private static string TryAddGroups(string path, Type controllerType)
+    {
+        var wanted = new[] { "Music", "SFX", "UI", "Ambience" };
+        var assets = AssetDatabase.LoadAllAssetsAtPath(path);
+        var groups = assets.OfType<AudioMixerGroup>().Where(g => g != null).ToList();
+        if (wanted.All(w => groups.Any(g => g.name == w))) return "OK: группы уже есть";
+
+        var controller = assets.FirstOrDefault(a => a != null && controllerType.IsInstanceOfType(a));
+        if (controller == null) return "НЕ СОЗДАНЫ: объект-контроллер микшера не найден в ассете";
+
+        var master = controllerType.GetProperty("masterGroup", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            ?.GetValue(controller);
+        if (master == null) return "НЕ СОЗДАНЫ: masterGroup = null";
+
+        var create = controllerType.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            .FirstOrDefault(m => m.Name == "CreateNewGroup");
+        if (create == null) return "НЕ СОЗДАНЫ: метод CreateNewGroup не найден";
+
+        var parameters = create.GetParameters();
+        int created = 0;
+        foreach (var groupName in wanted)
+        {
+            if (groups.Any(g => g.name == groupName)) continue;
+            // сигнатура CreateNewGroup(bool, string) — параметры подбираем по типу, а не по позиции
+            var args = parameters
+                .Select(prm =>
+                {
+                    if (prm.ParameterType == typeof(string)) return (object)groupName;
+                    if (prm.ParameterType == typeof(bool)) return false;
+                    if (prm.ParameterType.IsInstanceOfType(master)) return master;
+                    return prm.HasDefaultValue ? prm.DefaultValue : null;
+                })
+                .ToArray();
+            try
+            {
+                create.Invoke(controller, args);
+                created++;
+            }
+            catch (Exception e)
+            {
+                return "НЕ СОЗДАНЫ: CreateNewGroup(" + string.Join(", ", parameters.Select(x => x.ParameterType.Name)) + ") упал: " + (e.InnerException?.Message ?? e.Message);
+            }
+        }
+
+        EditorUtility.SetDirty((UnityEngine.Object)controller);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        var afterGroups = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AudioMixerGroup>().Where(g => g != null).ToList();
+        var report = afterGroups.Select(g => g.name);
+        return $"OK: создано {created}; шины: {string.Join(", ", report)}";
+    }
+    /// <summary>
+    /// CreateNewGroup не привязывает шину к Master автоматически (m_Children у Master пустой),
+    /// поэтому дочерние группы получают родителя отдельным шагом через внутренний API.
+    /// </summary>
+    private static string TryParentGroupsToMaster(string path, Type controllerType)
+    {
+        var groupType = Type.GetType("UnityEditor.Audio.AudioMixerGroupController, UnityEditor");
+        if (groupType == null) return "родитель не выставлен: тип AudioMixerGroupController недоступен";
+
+        var assets = AssetDatabase.LoadAllAssetsAtPath(path);
+        var controller = assets.FirstOrDefault(a => a != null && controllerType.IsInstanceOfType(a));
+        if (controller == null) return "родитель не выставлен: контроллер не найден";
+
+        var master = controllerType.GetProperty("masterGroup", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            ?.GetValue(controller);
+        if (master == null || !groupType.IsInstanceOfType(master)) return "родитель не выставлен: masterGroup не найден";
+
+        var parentProp = groupType.GetProperty("parentMixerGroup", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        var childrenProp = groupType.GetProperty("children", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        if (parentProp == null || childrenProp == null) return "родитель не выставлен: нет parentMixerGroup/children";
+
+        var wanted = new[] { "Music", "SFX", "UI", "Ambience" };
+        var groups = assets.OfType<AudioMixerGroup>()
+            .Where(g => g != null && groupType.IsInstanceOfType(g) && wanted.Contains(g.name))
+            .ToList();
+
+        int parented = 0;
+        foreach (var group in groups)
+        {
+            if (ReferenceEquals(parentProp.GetValue(group), master)) continue;
+            parentProp.SetValue(group, master);
+            parented++;
+        }
+
+        // синхронизируем список детей у Master
+        var childArray = childrenProp.GetValue(master) as Array;
+        var list = new List<AudioMixerGroup>();
+        if (childArray != null) list.AddRange(childArray.Cast<AudioMixerGroup>());
+        foreach (var group in groups)
+        {
+            if (!list.Contains(group)) list.Add(group);
+        }
+        var newArray = Array.CreateInstance(groupType, list.Count);
+        for (int i = 0; i < list.Count; i++) newArray.SetValue(list[i], i);
+        childrenProp.SetValue(master, newArray);
+
+        EditorUtility.SetDirty((UnityEngine.Object)controller);
+        EditorUtility.SetDirty((UnityEngine.Object)master);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        return $"OK: к Master привязано {parented} шин, детей у Master: {list.Count}";
+    }
+    private static void LogMixerApi(Type t)
+    {
+        try
+        {
+            var props = t.GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                .Select(x => x.Name)
+                .Where(n => n.ToLowerInvariant().Contains("group") || n.ToLowerInvariant().Contains("master") || n.ToLowerInvariant().Contains("snapshot"))
+                .Distinct().ToArray();
+            var fields = t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                .Select(x => x.Name)
+                .Where(n => n.ToLowerInvariant().Contains("group") || n.ToLowerInvariant().Contains("master") || n.ToLowerInvariant().Contains("snapshot"))
+                .Distinct().ToArray();
+            var methods = t.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                .Select(x => x.Name)
+                .Where(n => n.ToLowerInvariant().Contains("group") || n.ToLowerInvariant().Contains("snapshot"))
+                .Distinct().ToArray();
+            Debug.Log("[AudioSetup][API] props: " + string.Join(", ", props));
+            Debug.Log("[AudioSetup][API] fields: " + string.Join(", ", fields));
+            Debug.Log("[AudioSetup][API] methods: " + string.Join(", ", methods));
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[AudioSetup][API] дамп не удался: " + e.Message);
+        }
+    }
+    private static string TryCreateMixer(string path)
+    {
+        var existingMixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(path);
+        if (existingMixer != null)
+        {
+            bool hasChildren = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AudioMixerGroup>()
+                .Any(g => g != null && g.name == "Music");
+            if (hasChildren)
+            {
+                var t0 = TypeCache.GetTypesDerivedFrom<UnityEngine.Object>()
+                    .FirstOrDefault(x => x.FullName == "UnityEditor.Audio.AudioMixerController");
+                string parented = t0 != null ? TryParentGroupsToMaster(path, t0) : "родитель не выставлен: нет типа контроллера";
+                return $"уже существует с группами ({path}) | {parented}";
+            }
+
+            var existingType = TypeCache.GetTypesDerivedFrom<UnityEngine.Object>()
+                .FirstOrDefault(t => t.FullName == "UnityEditor.Audio.AudioMixerController");
+            if (existingType == null) return "существует, но тип контроллера недоступен — группы добавьте вручную";
+            string addResult = TryAddGroups(path, existingType);
+            if (!addResult.StartsWith("OK", StringComparison.Ordinal)) LogMixerApi(existingType);
+            string parentResult = TryParentGroupsToMaster(path, existingType);
+            return addResult + " | " + parentResult;
+        }
+
+        Type controllerType = TypeCache.GetTypesDerivedFrom<UnityEngine.Object>()
+            .FirstOrDefault(t => t.FullName == "UnityEditor.Audio.AudioMixerController");
+        if (controllerType == null)
+        {
+            // запасной поиск: внутренний тип может не попасть в TypeCache по базовому типу
+            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                controllerType = asm.GetType("UnityEditor.Audio.AudioMixerController");
+                if (controllerType != null) break;
+            }
+        }
+
+        if (controllerType == null)
+        {
+            return "НЕ СОЗДАН: тип UnityEditor.Audio.AudioMixerController недоступен в этой версии Unity";
+        }
+
+        object controller = null;
+        bool createdAsset = false;
+        try
+        {
+            var create = controllerType.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
+                .FirstOrDefault(m => m.Name == "CreateMixerControllerAtPath"
+                                     && m.GetParameters().Length == 1
+                                     && m.GetParameters()[0].ParameterType == typeof(string));
+            if (create == null)
+            {
+                return "НЕ СОЗДАН: метод CreateMixerControllerAtPath не найден (создайте HamsterMixer.mixer вручную)";
+            }
+
+            controller = create.Invoke(null, new object[] { path });
+            if (controller == null)
+            {
+                return "НЕ СОЗДАН: CreateMixerControllerAtPath вернул null";
+            }
+            createdAsset = true;
+
+            var masterProp = controllerType.GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                .FirstOrDefault(p => p.Name == "masterGroup");
+            var master = masterProp?.GetValue(controller) as UnityEngine.Object;
+
+            var addChild = controllerType.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                .FirstOrDefault(m => m.Name == "AddChildGroupToGroup" && m.GetParameters().Length == 2);
+
+            if (master == null || addChild == null)
+            {
+                return "НЕ СОЗДАН полностью: masterGroup/AddChildGroupToGroup недоступны — проверьте HamsterMixer.mixer вручную";
+            }
+
+            int groups = 0;
+            foreach (var groupName in new[] { "Music", "SFX", "UI", "Ambience" })
+            {
+                addChild.Invoke(controller, new[] { master, (object)groupName });
+                groups++;
+            }
+
+            EditorUtility.SetDirty((UnityEngine.Object)controller);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            return $"создан с группами Master + {groups} дочерних (Music/SFX/UI/Ambience); эффекты (лимитер) и expose-параметры нужно добавить в окне микшера вручную";
+        }
+        catch (Exception e)
+        {
+            if (createdAsset && AssetDatabase.LoadAssetAtPath<AudioMixer>(path) != null)
+            {
+                // частично созданный файл убираем, чтобы повторный запуск был чистым
+                AssetDatabase.DeleteAsset(path);
+            }
+            return "НЕ СОЗДАН (исключение): " + (e.InnerException?.Message ?? e.Message);
+        }
+    }
+
+    // ------------------------------------------------------------ сцена MainMenu
+
+    private static void SetupMainMenuScene()
+    {
+        if (!File.Exists(ScenePath))
+        {
+            Debug.LogWarning($"[AudioSetup] нет сцены {ScenePath} — шаг меню пропущен");
+            return;
+        }
+
+        var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+
+        var directorGo = GameObject.Find(DirectorName);
+        if (directorGo == null)
+        {
+            directorGo = new GameObject(DirectorName);
+        }
+
+        var director = directorGo.GetComponent<AudioDirector>();
+        if (director == null) director = directorGo.AddComponent<AudioDirector>();
+        if (directorGo.GetComponent<UiClickHook>() == null) directorGo.AddComponent<UiClickHook>();
+
+        var menuClip = AssetDatabase.LoadAssetAtPath<AudioClip>(MusicPath);
+        if (menuClip == null) Debug.LogWarning($"[AudioSetup] не найден клип {MusicPath}");
+
+        var mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath);
+        var groups = mixer != null
+            ? AssetDatabase.LoadAllAssetsAtPath(MixerPath).OfType<AudioMixerGroup>().ToList()
+            : new List<AudioMixerGroup>();
+
+        var so = new SerializedObject(director);
+        so.FindProperty("menuMusic").objectReferenceValue = menuClip;
+        so.FindProperty("menuMusicVolume").floatValue = 0.6f;
+        so.FindProperty("menuSceneName").stringValue = "MainMenu";
+        so.FindProperty("musicGroup").objectReferenceValue = groups.FirstOrDefault(g => g.name == "Music");
+        so.FindProperty("sfxGroup").objectReferenceValue = groups.FirstOrDefault(g => g.name == "SFX");
+        so.FindProperty("uiGroup").objectReferenceValue = groups.FirstOrDefault(g => g.name == "UI");
+
+        AssignClips(so, "hitLight", "hit_light");
+        AssignClips(so, "hitHeavy", "hit_heavy");
+        AssignClips(so, "swing", "swing");
+        AssignClips(so, "jump", "jump");
+        AssignClips(so, "land", "land");
+        AssignClips(so, "hyenaGrowl", "hyena_growl");
+        AssignClips(so, "enemyDeath", "enemy_death");
+        AssignClips(so, "bossSlam", "boss_slam");
+        AssignClips(so, "whooshLong", "whoosh_long");
+        AssignClips(so, "phaseFlash", "phase_flash");
+        AssignClips(so, "uiHover", "ui_hover");
+        AssignClips(so, "uiClick", "ui_click");
+        AssignClips(so, "uiPause", "ui_pause");
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        EnsureAudioListener();
+        int listeners = UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsInactive.Exclude).Length;
+        if (listeners != 1)
+        {
+            Debug.LogWarning($"[AudioSetup] в сцене MainMenu AudioListener'ов: {listeners} (должен быть ровно 1 — на камере)");
+        }
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log($"[AudioSetup] сцена MainMenu сохранена: {DirectorName} + UiClickHook, музыка {menuClip?.name ?? "НЕТ"}, групп микшера найдено: {groups.Count}");
+    }
+
+    /// <summary>В MainMenu нет AudioListener — без него звук не играет вообще. Вешаем на камеру сцены.</summary>
+    private static void EnsureAudioListener()
+    {
+        if (UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsInactive.Exclude).Length > 0) return;
+
+        var camera = UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsInactive.Exclude)
+            .OrderBy(c => c.depth)
+            .FirstOrDefault(c => c.CompareTag("MainCamera")) ??
+            UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsInactive.Exclude).FirstOrDefault();
+
+        if (camera != null)
+        {
+            camera.gameObject.AddComponent<AudioListener>();
+            Debug.Log($"[AudioSetup] AudioListener добавлен на камеру '{camera.name}'");
+        }
+        else
+        {
+            Debug.LogWarning("[AudioSetup] в сцене MainMenu нет камеры — AudioListener не добавлен");
+        }
+    }
+    private static void AssignClips(SerializedObject so, string propertyName, string category)
+    {
+        var property = so.FindProperty(propertyName);
+        if (property == null)
+        {
+            Debug.LogWarning($"[AudioSetup] нет поля {propertyName} в AudioDirector");
+            return;
+        }
+
+        var clips = LoadClipsFor(category);
+        property.arraySize = clips.Count;
+        for (int i = 0; i < clips.Count; i++)
+        {
+            property.GetArrayElementAtIndex(i).objectReferenceValue = clips[i];
+        }
+    }
+
+    private static List<AudioClip> LoadClipsFor(string category)
+    {
+        var folder = $"{SfxRoot}/{category}";
+        if (!AssetDatabase.IsValidFolder(folder)) return new List<AudioClip>();
+
+        return AssetDatabase.FindAssets("t:AudioClip", new[] { folder })
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .Where(p => Path.GetDirectoryName(p)?.Replace('\\', '/') == folder)
+            .OrderBy(p => p, StringComparer.Ordinal)
+            .Select(AssetDatabase.LoadAssetAtPath<AudioClip>)
+            .Where(c => c != null)
+            .ToList();
+    }
+}
+
+
+
+
+
+
+
+
