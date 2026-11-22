@@ -19,7 +19,12 @@ public static class HyenaBossSetup
     private const string PrefabPath = "Assets/Prefabs/HyenaBoss.prefab";
     private const string BossArtRoot = "Assets/Art/Enemies/HyenaBoss";
     private const string BossAnimationRoot = "Assets/Animations/Enemies/HyenaBoss";
-    private const string PhaseIdleFrame = BossArtRoot + "/Phases/Phase1/Idle/Boss_P1_Idle_01.png";
+    private const string PhasesControllerPath = BossAnimationRoot + "/Phases/HyenaBossPhases.controller";
+    private const string P1IdleFramePath = BossArtRoot + "/Phases/Phase1/Idle/Boss_P1_Idle_01.png";
+    private const string HudFramePath = "Assets/Art/Level01/ModularSources/UI/BossHealth_Frame.png";
+
+    /// <summary>Высота босса в фазе 1, юниты (кадр 265 px / PPU 94.3 ≈ 2.81 — доводим масштабом).</summary>
+    private const float TargetBossHeight = 3f;
 
     private const string PhaseFlashName = "VFX_BossPhaseFlash";
     private const string GroundMarkerName = "VFX_BossGroundMarker";
@@ -48,6 +53,7 @@ public static class HyenaBossSetup
             Hitbox hitbox = ConfigureHitbox(root);
             ConfigureFootPoint(root);
             ConfigureController(root, sprite, animator, hitbox);
+            ConfigureHealthBar(root);
 
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             AssetDatabase.SaveAssets();
@@ -145,12 +151,31 @@ public static class HyenaBossSetup
         if (sprite == null)
             sprite = visual.gameObject.AddComponent<SpriteRenderer>();
 
-        if (sprite.sprite == null)
-            sprite.sprite = LoadFirstAvailableSprite();
+        // Спрайт по умолчанию — кадр Idle фазы 1, а не старый однофазный кадр:
+        // если Animator по какой-то причине не запустится, босс не должен выглядеть заглушкой.
+        Sprite phaseSprite = LoadPhaseIdleSprite();
+
+        if (phaseSprite != null)
+            sprite.sprite = phaseSprite;
 
         sprite.sortingLayerName = "Characters";
         sprite.sortingOrder = 10;
         sprite.color = Color.white;
+
+        // Масштаб: доводим высоту визуала до TargetBossHeight (3.0 юнита).
+        // Код контроллера (HyenaBossController.ApplyPhaseScale) берёт этот масштаб
+        // за базу и умножает его на 1.25 в фазе 2 — двойного умножения нет.
+        if (phaseSprite != null && phaseSprite.bounds.size.y > 0.01f)
+        {
+            float factor = TargetBossHeight / phaseSprite.bounds.size.y;
+            visual.localScale = Vector3.one * factor;
+            Debug.Log($"[HyenaBoss] высота спрайта {phaseSprite.bounds.size.y:0.00} → " +
+                      $"Visual.localScale {factor:0.000} (цель {TargetBossHeight} юнита)");
+        }
+        else
+        {
+            visual.localScale = Vector3.one;
+        }
 
         AnimatorController controller = FindPhasesAnimatorController();
         animator = visual.GetComponent<Animator>();
@@ -240,11 +265,35 @@ public static class HyenaBossSetup
         serialized.ApplyModifiedPropertiesWithoutUndo();
     }
 
+    // --- HUD босса ----------------------------------------------------------
+
+    /// <summary>Полоса HP босса: скрипт на префабе, рамка из арта подставляется, если импортирована.</summary>
+    private static void ConfigureHealthBar(GameObject root)
+    {
+        BossHealthBar bar = root.GetComponent<BossHealthBar>();
+
+        if (bar == null)
+            bar = root.AddComponent<BossHealthBar>();
+
+        SerializedObject serialized = new SerializedObject(bar);
+        AssignReference(serialized, "health", root.GetComponent<Health>());
+        AssignReference(serialized, "boss", root.GetComponent<HyenaBossController>());
+
+        Sprite frame = AssetDatabase.LoadAssetAtPath<Sprite>(HudFramePath);
+
+        if (frame == null)
+            Debug.LogWarning("[HyenaBoss] рамка HUD не импортирована как Sprite: " + HudFramePath +
+                             " — полоса соберётся без рамки");
+
+        AssignReferenceIfEmpty(serialized, "frameSprite", frame);
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+    }
+
     // --- Поиск ассетов ------------------------------------------------------
 
-    private static Sprite LoadFirstAvailableSprite()
+    private static Sprite LoadPhaseIdleSprite()
     {
-        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PhaseIdleFrame);
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(P1IdleFramePath);
 
         if (sprite != null)
             return sprite;
@@ -272,6 +321,12 @@ public static class HyenaBossSetup
     /// <summary>Контроллер именно фаз (Boss_P*), а не старый однофазный HyenaBoss.controller.</summary>
     private static AnimatorController FindPhasesAnimatorController()
     {
+        AnimatorController exact =
+            AssetDatabase.LoadAssetAtPath<AnimatorController>(PhasesControllerPath);
+
+        if (exact != null)
+            return exact;
+
         if (!AssetDatabase.IsValidFolder(BossAnimationRoot))
             return null;
 
