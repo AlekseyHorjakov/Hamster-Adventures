@@ -76,6 +76,16 @@ public sealed class AudioDirector : MonoBehaviour
     private readonly List<object> bossTargets = new List<object>();
     private bool bossWarningLogged;
 
+    // Идемпотентность: instanceID объектов, на которые уже подписаны.
+    // Босс на арене неактивен на старте (его включает EncounterController), поэтому
+    // подписка делается на неактивные инстансы и не должна дублироваться.
+    private readonly HashSet<UnityEngine.Object> subscribedMovement = new HashSet<UnityEngine.Object>();
+    private readonly HashSet<UnityEngine.Object> subscribedAttack = new HashSet<UnityEngine.Object>();
+    private readonly HashSet<UnityEngine.Object> subscribedHealth = new HashSet<UnityEngine.Object>();
+    private readonly HashSet<UnityEngine.Object> subscribedBoss = new HashSet<UnityEngine.Object>();
+    private float nextBossScan;
+    private const float BossScanInterval = 2f;
+
     private static readonly string[] BossEventNames =
     {
         "BossPhaseChanged", "BossSuperStarted", "BossSuperLanded", "BossDamaged", "BossDied"
@@ -236,8 +246,7 @@ public sealed class AudioDirector : MonoBehaviour
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         ClearSceneSubscriptions();
-        SubscribeSceneObjects(scene);
-        SubscribeBoss(scene);
+        RefreshSubscriptions();
 
         if (musicSource == null) return;
         if (scene.name == menuSceneName)
@@ -250,10 +259,31 @@ public sealed class AudioDirector : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Публичная повторная подписка: безопасно вызывать в любой момент (например, после
+    /// активации босса на арене). Уже подписанные инстансы повторно не подписываются.
+    /// </summary>
+    public void RefreshSubscriptions()
+    {
+        EnsureInstanceAlive();
+        SubscribeSceneObjects(SceneManager.GetActiveScene());
+        SubscribeBoss();
+    }
+
+    private void EnsureInstanceAlive()
+    {
+        // после смены сцены пул/музыка могут отсутствовать при ручном Destroy — восстановим
+        if (voices == null || voices.Length == 0) BuildPool();
+        if (musicSource == null) BuildMusicSource();
+    }
+
     private void ClearSceneSubscriptions()
     {
         foreach (var unsub in sceneUnsubscribers) unsub();
         sceneUnsubscribers.Clear();
+        subscribedMovement.Clear();
+        subscribedAttack.Clear();
+        subscribedHealth.Clear();
 
         for (int i = 0; i < bossHandlers.Count; i++)
         {
@@ -264,12 +294,14 @@ public sealed class AudioDirector : MonoBehaviour
         bossHandlers.Clear();
         bossEvents.Clear();
         bossTargets.Clear();
+        subscribedBoss.Clear();
     }
 
     private void SubscribeSceneObjects(Scene scene)
     {
         foreach (var movement in FindAll<HamsterMovement>())
         {
+            if (movement == null || !subscribedMovement.Add(movement)) continue;
             Action onJump = () => PlaySet(jump, jumpVolume, 0.08f);
             Action<float> onLand = impact => PlaySet(land, Mathf.Lerp(landVolume * 0.6f, landVolume, Mathf.Clamp01(impact / 20f)), 0.08f);
             movement.Jumped += onJump;
@@ -279,13 +311,17 @@ public sealed class AudioDirector : MonoBehaviour
 
         foreach (var attack in FindAll<AttackController>())
         {
+            if (attack == null || !subscribedAttack.Add(attack)) continue;
             Action onAttack = () => PlaySet(swing, swingVolume, 0.12f);
             attack.AttackPerformed += onAttack;
             sceneUnsubscribers.Add(() => attack.AttackPerformed -= onAttack);
         }
 
-        foreach (var health in FindAll<Health>())
+        // Health — с Include: у неактивного босса (HyenaBoss_Arena) события живут на компоненте
+        // независимо от activeInHierarchy, поэтому подписка работает и до активации арены.
+        foreach (var health in FindAll<Health>(FindObjectsInactive.Include))
         {
+            if (health == null || !subscribedHealth.Add(health)) continue;
             Action<DamageInfo> onDamaged = info =>
             {
                 bool heavy = info.impactWeight == HitImpactWeight.Heavy || info.impactWeight == HitImpactWeight.Launch;
@@ -299,13 +335,13 @@ public sealed class AudioDirector : MonoBehaviour
 
         if (logSubscriptions)
         {
-            Debug.Log($"[Audio] сцена '{scene.name}': подписки обновлены");
+            Debug.Log($"[Audio] сцена '{scene.name}': подписки обновлены (Health: {subscribedHealth.Count}, босс: {subscribedBoss.Count})");
         }
     }
 
-    private static IEnumerable<T> FindAll<T>() where T : UnityEngine.Object
+    private static IEnumerable<T> FindAll<T>(FindObjectsInactive inactive = FindObjectsInactive.Exclude) where T : UnityEngine.Object
     {
-        return UnityEngine.Object.FindObjectsByType<T>(FindObjectsInactive.Exclude);
+        return UnityEngine.Object.FindObjectsByType<T>(inactive);
     }
 
     // ------------------------------------------------------------- босс (рефлексия)
@@ -315,7 +351,7 @@ public sealed class AudioDirector : MonoBehaviour
     /// ищем тип HyenaBossController и подписываемся на его публичные события по имени.
     /// Если класса ещё нет — пишем одно предупреждение и работаем без звуков босса.
     /// </summary>
-    private void SubscribeBoss(Scene scene)
+    private void SubscribeBoss()
     {
         var type = FindTypeByName("HyenaBossController");
         if (type == null)
@@ -333,9 +369,14 @@ public sealed class AudioDirector : MonoBehaviour
             .ToArray();
         if (events.Length == 0) return;
 
-        var instances = UnityEngine.Object.FindObjectsByType(type, FindObjectsInactive.Exclude);
+        var instances = UnityEngine.Object.FindObjectsByType(type, FindObjectsInactive.Include);
+        int added = 0;
         foreach (var instance in instances)
         {
+            if (instance == null) continue;
+            var bossObject = (UnityEngine.Object)instance;
+            if (!subscribedBoss.Add(bossObject)) continue;
+            added++;
             foreach (var ev in events)
             {
                 try
@@ -353,9 +394,9 @@ public sealed class AudioDirector : MonoBehaviour
             }
         }
 
-        if (instances.Length > 0)
+        if (added > 0)
         {
-            Debug.Log($"[Audio] босс найден ({type.Name}), подписок: {bossHandlers.Count}");
+            Debug.Log($"[Audio] босс найден ({type.Name}) на объектах: {added} (включая неактивные), подписок: {bossHandlers.Count}");
         }
     }
 
@@ -423,6 +464,15 @@ public sealed class AudioDirector : MonoBehaviour
 
     // ------------------------------------------------------------- пауза/громкость
 
+    private void Update()
+    {
+        // Босс на арене неактивен на старте — это покрывает подписка с Include.
+        // Опрос нужен только для случая, когда босс вообще появится позже (динамический спавн).
+        if (subscribedBoss.Count > 0 || Time.unscaledTime < nextBossScan) return;
+        nextBossScan = Time.unscaledTime + BossScanInterval;
+        SubscribeBoss();
+    }
+
     private void OnEnable() => GamePause.Changed += HandlePauseChanged;
     private void OnDisable() => GamePause.Changed -= HandlePauseChanged;
 
@@ -434,4 +484,5 @@ public sealed class AudioDirector : MonoBehaviour
         if (paused) PlayUiPause();
     }
 }
+
 

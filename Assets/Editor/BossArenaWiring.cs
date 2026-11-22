@@ -72,8 +72,13 @@ public static class BossArenaWiring
 
         SerializedProperty gates = so.FindProperty("gates");
         gates.arraySize = 2;
-        gates.GetArrayElementAtIndex(0).objectReferenceValue = FindInactive("Z3_Gate_BossEntry");
-        gates.GetArrayElementAtIndex(1).objectReferenceValue = FindInactive("Z3_Gate_BossExit");
+        GameObject entryGate = FindInactive("Z3_Gate_BossEntry");
+        GameObject exitGate = FindInactive("Z3_Gate_BossExit");
+        gates.GetArrayElementAtIndex(0).objectReferenceValue = entryGate;
+        gates.GetArrayElementAtIndex(1).objectReferenceValue = exitGate;
+        // Ворота были чистыми коллайдерами без визуала — игрок упирался в невидимую стену.
+        EnsureGateVisual(entryGate);
+        EnsureGateVisual(exitGate);
         SerializedProperty level = so.FindProperty("level");
         if (level.objectReferenceValue == null)
             level.objectReferenceValue = Object.FindFirstObjectByType<LevelFlowController>();
@@ -87,6 +92,35 @@ public static class BossArenaWiring
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
+    }
+
+    /// <summary>Даёт воротам видимый спрайт (иначе игрок упирается в невидимую стену).</summary>
+    private static void EnsureGateVisual(GameObject gate)
+    {
+        if (gate == null)
+            return;
+
+        SpriteRenderer renderer = gate.GetComponent<SpriteRenderer>();
+        if (renderer == null)
+            renderer = gate.AddComponent<SpriteRenderer>();
+
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Level01/ModularSlices/ArenaFence.png");
+        if (sprite == null)
+            sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Level01/ArenaFence.png");
+        if (sprite == null)
+        {
+            Debug.LogWarning("[BossArena] спрайт ArenaFence не найден — ворота останутся невидимыми");
+            return;
+        }
+
+        BoxCollider2D box = gate.GetComponent<BoxCollider2D>();
+        float height = box != null ? box.size.y : 10f;
+
+        renderer.sprite = sprite;
+        renderer.sortingLayerName = "Props";
+        renderer.sortingOrder = 6;
+        renderer.drawMode = SpriteDrawMode.Tiled;
+        renderer.size = new Vector2(0.8f, height);
     }
 
     /// <summary>Ищет объект по имени, включая неактивные (ворота выключены до начала боя).</summary>
