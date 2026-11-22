@@ -201,7 +201,7 @@ public static class Level01Zone2Fix
         foreach (string stale in new[]
                  {
                      "Z2Fix_WaterfallStep1", "Z2Fix_WaterfallStep2", "Z2Fix_WaterfallStep3",
-                     "Z2Fix_WaterfallLedge", "Checkpoint_Переправа"
+                     "Z2Fix_WaterfallLedge", "Checkpoint_Переправа", "CrossExit_Ground", "FallBase_Ground", "FallTop_Ground"
                  })
         {
             GameObject old = GameObject.Find(stale);
@@ -213,17 +213,21 @@ public static class Level01Zone2Fix
         Transform room09 = rooms.Find("Room_09_Crossing");
         var level = Object.FindFirstObjectByType<LevelFlowController>();
 
-        // 2. Подъём: сплошные блоки от воды до нужной высоты (ничего не висит в воздухе).
+        // 2. Пересобираем землю 09-10 по рецепту Зоны I (тайл + заполнение + кромки).
+        //    Старые «плоские» коллайдеры без визуала заменяем полноценной землёй.
+        foreach (string plain in new[] { "CrossExit", "FallBase", "FallTop" })
+        {
+            GameObject old = GameObject.Find(plain);
+            if (old != null) Object.DestroyImmediate(old);
+        }
+
+        SolidBlock(room09, "Z2Fix_CrossStep", 343.5f, 348.2f, 2.0f);
+        SolidBlock(room09, "Z2Fix_CrossExit", 348f, 352f, 4.0f);
+        SolidBlock(room10, "Z2Fix_FallBase", 352f, 358f, 4.0f);
         SolidBlock(room10, "Z2Fix_Ascend_1", 358f, 365f, 4.8f);
         SolidBlock(room10, "Z2Fix_Ascend_2", 365f, 372f, 5.9f);
         SolidBlock(room10, "Z2Fix_Ascend_3", 372f, 379f, 7.0f);
-
-        // 2а. «Невидимые» полы: CrossExit/FallBase/FallTop — коллайдеры без спрайтов.
-        DressInvisibleFloors(room09, room10);
-
-        // 2б. Разрыв достижимости на переправе: с моста (верх ≈0) на CrossExit (верх 4.0)
-        // перепад 4.3 при пределе двойного прыжка 3.6 — раньше пройти было нельзя вообще.
-        SolidBlock(room09, "Z2Fix_CrossStep", 343.5f, 348.2f, 2.0f);
+        SolidBlock(room10, "Z2Fix_FallTop", 380f, 390f, 8.0f);
 
         // 3. Чекпоинт «Переправа» — на твёрдой земле (FallBase, верх 4.0), а не над водой.
         RoomDefinition room09def = AssetDatabase.LoadAssetAtPath<RoomDefinition>("Assets/Level/Rooms/Zone2/Room_09.asset");
@@ -237,59 +241,38 @@ public static class Level01Zone2Fix
     }
 
     /// <summary>
-    /// Сплошной блок земли: сверху травяная кромка, ниже — заполнение.
-    /// Высокий Tiled-спрайт повторяет траву по кругу («полоски»), поэтому верх и заполнение разделены.
+    /// Каменная плита над водой: один спрайт Platform_Wide_A, коллайдер по верхней линии.
+    /// Земляные полосы и кромки Ground_Cap_* (6×7 юнитов) для коротких пролётов не годятся —
+    /// они и давали «валуны» и ленты в пустоте.
     /// </summary>
-    private static void SolidBlock(Transform parent, string name, float left, float right, float top)
+    internal static void SolidBlock(Transform parent, string name, float left, float right, float top)
     {
         GameObject old = GameObject.Find(name);
         if (old != null) Object.DestroyImmediate(old);
 
-        const float bottom = -3f;
-        const float topBand = 1.1f;
-        float width = right - left;
-        float height = top - bottom;
-        if (height <= 0.2f) return;
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/Bridge_Section_02.png");
+        if (sprite == null) sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/Bridge_Section_01.png");
+        if (sprite == null) return;
 
+        float width = right - left;
         GameObject go = new GameObject(name);
         if (parent != null) go.transform.SetParent(parent, false);
-        go.transform.position = new Vector3((left + right) * 0.5f, bottom + height * 0.5f, 0f);
+        go.transform.position = new Vector3((left + right) * 0.5f, top, 0f);
 
         BoxCollider2D box = go.AddComponent<BoxCollider2D>();
-        box.size = new Vector2(width, height);
+        box.size = new Vector2(width, 0.6f);
+        box.offset = new Vector2(0f, -0.3f);
 
-        Sprite grass = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/GroundTile_Long.png");
-        Sprite fill = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/GroundFill_Tile.png");
-        if (fill == null) fill = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/Ground_Soil_Tile.png");
+        GameObject visual = new GameObject("Visual");
+        visual.transform.SetParent(go.transform, false);
+        SpriteRenderer r = visual.AddComponent<SpriteRenderer>();
+        r.sprite = sprite;
+        r.sortingLayerName = "Ground";
+        r.sortingOrder = 12;
 
-        // ВАЖНО: SpriteDrawMode.Tiled не работает у спрайтов с Tight-мешем (объект просто не рисуется),
-        // поэтому здесь Simple + масштаб — так надёжно видно и в редакторе, и в билде.
-        if (grass != null)
-        {
-            GameObject topGo = new GameObject("Top");
-            topGo.transform.SetParent(go.transform, false);
-            topGo.transform.localPosition = new Vector3(0f, height * 0.5f - topBand * 0.5f, 0f);
-            SpriteRenderer r = topGo.AddComponent<SpriteRenderer>();
-            r.sprite = grass;
-            r.sortingLayerName = "Ground";
-            r.sortingOrder = 11;
-            topGo.transform.localScale = new Vector3(width / Mathf.Max(0.01f, grass.bounds.size.x),
-                topBand / Mathf.Max(0.01f, grass.bounds.size.y), 1f);
-        }
-
-        if (fill != null && height > topBand + 0.1f)
-        {
-            float fillHeight = height - topBand;
-            GameObject fillGo = new GameObject("Fill");
-            fillGo.transform.SetParent(go.transform, false);
-            fillGo.transform.localPosition = new Vector3(0f, -height * 0.5f + fillHeight * 0.5f, 0f);
-            SpriteRenderer r = fillGo.AddComponent<SpriteRenderer>();
-            r.sprite = fill;
-            r.sortingLayerName = "Ground";
-            r.sortingOrder = 10;
-            fillGo.transform.localScale = new Vector3(width / Mathf.Max(0.01f, fill.bounds.size.x),
-                fillHeight / Mathf.Max(0.01f, fill.bounds.size.y), 1f);
-        }
+        float scaleY = 1.4f / Mathf.Max(0.01f, sprite.bounds.size.y);
+        visual.transform.localScale = new Vector3(width / Mathf.Max(0.01f, sprite.bounds.size.x), scaleY, 1f);
+        visual.transform.localPosition = new Vector3(0f, -0.3f - sprite.bounds.size.y * scaleY * 0.5f + 0.35f, 0f);
     }
 
     /// <summary>
@@ -413,7 +396,7 @@ public static class Level01Zone2Fix
         BoxCollider2D box = go.AddComponent<BoxCollider2D>();
         box.size = new Vector2(right - left, 0.7f);
 
-        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/Platform_Wide_A.png");
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/Bridge_Section_02.png");
         if (sprite == null)
             sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/GroundTile_Long.png");
         if (sprite == null)
