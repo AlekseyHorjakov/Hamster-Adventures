@@ -192,6 +192,111 @@ public static class Level01Zone2Fix
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
+    [MenuItem("Tools/Хомяк/Уровень: убрать платформы над водой и собрать подъём водопада")]
+    public static void RebuildWaterfall()
+    {
+        var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+
+        // 1. Удаляем свои же неудачные висящие платформы и чекпоинт в воде.
+        foreach (string stale in new[]
+                 {
+                     "Z2Fix_WaterfallStep1", "Z2Fix_WaterfallStep2", "Z2Fix_WaterfallStep3",
+                     "Z2Fix_WaterfallLedge", "Checkpoint_Переправа"
+                 })
+        {
+            GameObject old = GameObject.Find(stale);
+            if (old != null) Object.DestroyImmediate(old);
+        }
+
+        Transform rooms = GameObject.Find("Rooms").transform;
+        Transform room10 = rooms.Find("Room_10_Waterfall");
+        Transform room09 = rooms.Find("Room_09_Crossing");
+        var level = Object.FindFirstObjectByType<LevelFlowController>();
+
+        // 2. Подъём: сплошные блоки от воды до нужной высоты (ничего не висит в воздухе).
+        SolidBlock(room10, "Z2Fix_Ascend_1", 358f, 365f, 4.8f);
+        SolidBlock(room10, "Z2Fix_Ascend_2", 365f, 372f, 5.9f);
+        SolidBlock(room10, "Z2Fix_Ascend_3", 372f, 379f, 7.0f);
+
+        // 2б. Разрыв достижимости на переправе: с моста (верх ≈0) на CrossExit (верх 4.0)
+        // перепад 4.3 при пределе двойного прыжка 3.6 — раньше пройти было нельзя вообще.
+        SolidBlock(room09, "Z2Fix_CrossStep", 343.5f, 348.2f, 2.0f);
+
+        // 3. Чекпоинт «Переправа» — на твёрдой земле (FallBase, верх 4.0), а не над водой.
+        RoomDefinition room09def = AssetDatabase.LoadAssetAtPath<RoomDefinition>("Assets/Level/Rooms/Zone2/Room_09.asset");
+        CreateCheckpoint(room09, level, room09def, 4, "Переправа", 354f, 4f);
+
+        Debug.Log("[Zone2Fix] платформы над водой убраны, подъём водопада сплошной 358-379, чекпоинт на земле x=354");
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        AssetDatabase.SaveAssets();
+    }
+
+    /// <summary>Сплошной блок от y=bottom до верхней линии top: коллайдер и тайловый спрайт на одном узле.</summary>
+    private static void SolidBlock(Transform parent, string name, float left, float right, float top)
+    {
+        GameObject old = GameObject.Find(name);
+        if (old != null) Object.DestroyImmediate(old);
+
+        const float bottom = -3f;
+        GameObject go = new GameObject(name);
+        if (parent != null) go.transform.SetParent(parent, false);
+        float height = top - bottom;
+        go.transform.position = new Vector3((left + right) * 0.5f, bottom + height * 0.5f, 0f);
+
+        BoxCollider2D box = go.AddComponent<BoxCollider2D>();
+        box.size = new Vector2(right - left, height);
+
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlicesPath + "/GroundTile_Long.png");
+        if (sprite == null) return;
+
+        SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
+        renderer.sprite = sprite;
+        renderer.sortingLayerName = "Ground";
+        renderer.sortingOrder = 11;
+        renderer.drawMode = SpriteDrawMode.Tiled;
+        renderer.size = new Vector2(right - left, height);
+    }
+
+    [MenuItem("Tools/Хомяк/Зона II: снимки (щука, подъём, чекпоинт)")]
+    public static void Shots()
+    {
+        EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        Camera camera = Object.FindFirstObjectByType<Camera>();
+        camera.aspect = 16f / 9f;
+        GameObject hero = GameObject.Find("Hamster");
+
+        var shots = new (string name, float x, float y, float size, float heroX, float heroY)[]
+        {
+            ("z2_pike", 346f, 4f, 10f, 344f, 3.6f),
+            ("z2_ascent", 369f, 6f, 11f, 356f, 4.2f),
+            ("z2_checkpoint", 354f, 5f, 9f, 352f, 4.2f)
+        };
+
+        System.IO.Directory.CreateDirectory("C:/Windows/Temp/zshots_z2");
+        var rt = new RenderTexture(1600, 900, 24, RenderTextureFormat.ARGB32);
+        foreach (var shot in shots)
+        {
+            camera.orthographicSize = shot.size;
+            camera.transform.position = new Vector3(shot.x, shot.y, -10f);
+            if (hero != null) hero.transform.position = new Vector3(shot.heroX, shot.heroY, 0f);
+            camera.targetTexture = rt;
+            camera.Render();
+            camera.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(1600, 900, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, 1600, 900), 0, 0);
+            tex.Apply();
+            System.IO.File.WriteAllBytes("C:/Windows/Temp/zshots_z2/" + shot.name + ".png", tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+        }
+        camera.targetTexture = null;
+        RenderTexture.active = null;
+        rt.Release();
+        Debug.Log("[Zone2Fix] снимки готовы");
+    }
+
     private static void SetRef(SerializedObject so, string field, Object value)
     {
         SerializedProperty property = so.FindProperty(field);
