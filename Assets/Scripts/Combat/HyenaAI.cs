@@ -523,8 +523,31 @@ public class HyenaAI : MonoBehaviour
         if (!restart && currentState == stateName)
             return;
 
+        // Опечатка в имени состояния раньше молча «замораживала» врага:
+        // Animator.Play с несуществующим состоянием ничего не делает и не сообщает.
+        if (!HasAnimatorState(stateName))
+            return;
+
         animator.Play(stateName, 0, 0f);
         currentState = stateName;
+    }
+
+    private bool HasAnimatorState(string stateName)
+    {
+        if (animator.runtimeAnimatorController == null)
+        {
+            Debug.LogError($"[HyenaAI] у {name} нет AnimatorController — состояние '{stateName}' " +
+                           "не проиграется", this);
+            return false;
+        }
+
+        if (animator.HasState(0, Animator.StringToHash(stateName)))
+            return true;
+
+        Debug.LogError($"[HyenaAI] состояния '{stateName}' нет в контроллере " +
+                       $"'{animator.runtimeAnimatorController.name}' у {name} — враг не будет " +
+                       "двигаться/атаковать, проверь имена состояний", this);
+        return false;
     }
 
     private void OnDrawGizmosSelected()

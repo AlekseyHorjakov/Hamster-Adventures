@@ -377,7 +377,23 @@ public class HyenaBossController : MonoBehaviour
         if (!restart && animator.GetCurrentAnimatorStateInfo(0).IsName(stateName))
             return;
 
+        // Опечатка в имени состояния не должна молча замораживать босса:
+        // Animator.Play с несуществующим состоянием просто ничего не делает.
+        if (!HasAnimatorState(stateName))
+            return;
+
         animator.Play(stateName, 0, 0f);
+    }
+
+    private bool HasAnimatorState(string stateName)
+    {
+        if (animator.HasState(0, Animator.StringToHash(stateName)))
+            return true;
+
+        Debug.LogError($"[boss] состояния '{stateName}' нет в контроллере " +
+                       $"'{animator.runtimeAnimatorController.name}' у {name} — фаза {Phase}, " +
+                       $"состояние {State}", this);
+        return false;
     }
 
     private void StopHorizontal()

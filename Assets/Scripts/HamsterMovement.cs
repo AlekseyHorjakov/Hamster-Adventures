@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -76,6 +77,14 @@ public class HamsterMovement : MonoBehaviour
     private int jumpsRemaining;
     private bool isGrounded;
     private bool jumpLocked;
+
+    /// <summary>
+    /// Коллайдеры, которые прямо сейчас служат опорой (контакт с нормалью вверх).
+    /// Нужен, чтобы «потеря опоры» считалась по последнему контакту, а не по первому же
+    /// выходу из столкновения: при перекате с пола на мост выход одного коллайдера
+    /// не должен ни сбрасывать grounded, ни повторно вызывать Landed.
+    /// </summary>
+    private readonly List<Collider2D> groundContacts = new List<Collider2D>();
     private float baseGravityScale = 2.5f;
 
     private float coyoteUntil;
@@ -426,6 +435,10 @@ public class HamsterMovement : MonoBehaviour
 
         previousVerticalVelocity = rb.linearVelocity.y;
 
+        // Опора пересчитывается до логики прыжка: grounded не должен залипнуть,
+        // если Unity почему-то не прислала OnCollisionExit2D.
+        RefreshGroundContacts();
+
         // Во время рывка горизонтальную скорость задаёт удар: если трогать её
         // здесь, движение первым же кадром обнулит рывок.
         if (!externalHorizontalControl)
@@ -655,33 +668,91 @@ public class HamsterMovement : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        isGrounded = false;
+        if (collision.collider != null)
+            groundContacts.Remove(collision.collider);
+
+        // Опора теряется только когда не осталось ни одного контакта с нормалью вверх.
+        // Раньше здесь безусловно сбрасывался isGrounded — из-за этого при перекате
+        // с пола на мост/соседнюю платформу герой считался «в воздухе» один кадр
+        // и получал повторный Landed (двойной звук приземления).
+        RefreshGroundContacts();
     }
 
     private void CheckGround(Collision2D collision)
     {
+        if (collision.collider == null)
+            return;
+
+        bool hasSupportContact = false;
+
         for (int i = 0; i < collision.contactCount; i++)
         {
-            ContactPoint2D contact = collision.GetContact(i);
-
-            if (contact.normal.y > 0.5f &&
-                rb.linearVelocity.y <= 0.1f)
+            if (collision.GetContact(i).normal.y > 0.5f)
             {
-                if (!isGrounded)
-                {
-                    jumpsRemaining = maxJumps;
-                    coyoteUntil = Time.time + coyoteTime;
-                    jumpCutArmed = false;
-
-                    float impactSpeed = Mathf.Abs(previousVerticalVelocity);
-                    if (impactSpeed >= landingFeedbackThreshold)
-                        Landed?.Invoke(impactSpeed);
-                }
-
-                isGrounded = true;
-                return;
+                hasSupportContact = true;
+                break;
             }
         }
+
+        // Боковые стенки и потолки опорой не считаются.
+        if (!hasSupportContact)
+            return;
+
+        if (!groundContacts.Contains(collision.collider))
+            groundContacts.Add(collision.collider);
+
+        // Пока герой движется вверх (прыжок), grounded не включаем и Landed не шлём.
+        if (rb.linearVelocity.y > 0.1f)
+            return;
+
+        if (!isGrounded)
+        {
+            jumpsRemaining = maxJumps;
+            coyoteUntil = Time.time + coyoteTime;
+            jumpCutArmed = false;
+
+            float impactSpeed = Mathf.Abs(previousVerticalVelocity);
+            if (impactSpeed >= landingFeedbackThreshold)
+                Landed?.Invoke(impactSpeed);
+        }
+
+        isGrounded = true;
+    }
+
+    /// <summary>
+    /// Пересчитывает опору по реальным контактам. Вызывается при выходе из столкновения
+    /// и раз в физический шаг — страховка от «залипания» в grounded, если Unity не прислала
+    /// OnCollisionExit2D (коллайдер отключили, объект убрали).
+    /// </summary>
+    private void RefreshGroundContacts()
+    {
+        Collider2D ownCollider = GetComponent<Collider2D>();
+
+        for (int i = groundContacts.Count - 1; i >= 0; i--)
+        {
+            if (IsSupportLost(groundContacts[i], ownCollider))
+                groundContacts.RemoveAt(i);
+        }
+
+        if (groundContacts.Count == 0)
+            isGrounded = false;
+    }
+
+    private static bool IsSupportLost(Collider2D support, Collider2D ownCollider)
+    {
+        if (support == null || !support.enabled || !support.gameObject.activeInHierarchy)
+            return true;
+
+        if (ownCollider == null)
+            return false;
+
+        ColliderDistance2D distance = support.Distance(ownCollider);
+
+        if (!distance.isValid)
+            return false;
+
+        // distance < 0 — коллайдеры перекрываются (стоим), > 0 — разошлись.
+        return distance.distance > 0.05f;
     }
 }
 

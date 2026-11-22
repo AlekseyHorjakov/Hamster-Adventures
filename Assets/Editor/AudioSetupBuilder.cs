@@ -40,6 +40,7 @@ public static class AudioSetupBuilder
 
         string mixerReport = TryCreateMixer(MixerPath);
         Debug.Log($"[AudioSetup] микшер: {mixerReport}");
+        Debug.Log($"[AudioSetup] {SetDspBuffer(256)}");
 
         SetupMainMenuScene();
 
@@ -60,6 +61,176 @@ public static class AudioSetupBuilder
         {
             Debug.LogError("[AudioSetup] ОШИБКА: " + e);
             EditorApplication.Exit(1);
+        }
+    }
+
+    // ------------------------------------------------ антилаг: обрезка ведущей тишины
+
+    private const float SilenceThreshold = 0.005f;   // ≈ −46 dBFS
+    private const float MaxLeadingSilence = 0.010f;  // держим не больше 10 мс перед атакой
+
+    [MenuItem("Tools/Хомяк/Аудио: убрать ведущую тишину (land)")]
+    public static void TrimLandMenu()
+    {
+        int trimmed = TrimLandClips();
+        Debug.Log($"[AudioSetup] land: обрезано клипов {trimmed}. Перезапустите «Аудио: настроить меню», чтобы сцена взяла _trim файлы.");
+    }
+
+    /// <summary>Batch: обрезать ведущую тишину в land-клипах, выставить DSP-буфер и пересобрать сцену меню.</summary>
+    public static void TrimLandFromBatch()
+    {
+        try
+        {
+            int trimmed = TrimLandClips();
+            string dsp = SetDspBuffer(256);
+            Debug.Log($"[AudioSetup] trim: обработано {trimmed} клипов; {dsp}");
+            SetupMenu();
+            EditorApplication.Exit(0);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[AudioSetup] ОШИБКА trim: " + e);
+            EditorApplication.Exit(1);
+        }
+    }
+
+    /// <summary>
+    /// Замеряет ведущую тишину и пишет рядом обрезанный WAV `<имя>_trim.wav`.
+    /// Исходники не удаляются и не перезаписываются; LoadClipsFor предпочитает _trim.
+    /// </summary>
+    private static int TrimLandClips()
+    {
+        var folder = $"{SfxRoot}/land";
+        if (!AssetDatabase.IsValidFolder(folder)) return 0;
+
+        int processed = 0;
+        foreach (var guid in AssetDatabase.FindAssets("t:AudioClip", new[] { folder }))
+        {
+            var path = AssetDatabase.GUIDToAssetPath(guid);
+            if (Path.GetDirectoryName(path)?.Replace('\\', '/') != folder) continue;
+            if (path.EndsWith("_trim.wav", StringComparison.OrdinalIgnoreCase)) continue;
+
+            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+            if (clip == null) continue;
+
+            var samples = new float[clip.samples * clip.channels];
+            if (!clip.GetData(samples, 0))
+            {
+                Debug.LogWarning($"[AudioSetup] {Path.GetFileName(path)}: GetData не удался (клип стримится?) — пропуск");
+                continue;
+            }
+
+            int firstLoud = FindFirstLoudFrame(samples, clip.channels, SilenceThreshold);
+            float leadingMs = firstLoud * 1000f / clip.frequency;
+            int keepFrames = Mathf.Min(firstLoud, Mathf.RoundToInt(MaxLeadingSilence * clip.frequency));
+            int startFrame = Mathf.Max(0, firstLoud - keepFrames);
+            int outFrames = clip.samples - startFrame;
+            if (outFrames <= 0) continue;
+
+            var outSamples = new float[outFrames * clip.channels];
+            Array.Copy(samples, startFrame * clip.channels, outSamples, 0, outSamples.Length);
+
+            var outPath = $"{folder}/{Path.GetFileNameWithoutExtension(path)}_trim.wav";
+            WriteWav16(outPath, outSamples, clip.frequency, clip.channels);
+
+            Debug.Log($"[AudioSetup] {Path.GetFileName(path)}: ведущая тишина {leadingMs:F1} мс → оставлено {keepFrames * 1000f / clip.frequency:F1} мс, " +
+                      $"длительность {clip.length:F3} с → {outFrames / (float)clip.frequency:F3} с, файл {Path.GetFileName(outPath)}");
+            processed++;
+        }
+
+        if (processed > 0)
+        {
+            AssetDatabase.Refresh();
+            foreach (var guid in AssetDatabase.FindAssets("t:AudioClip", new[] { folder }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (!path.EndsWith("_trim.wav", StringComparison.OrdinalIgnoreCase)) continue;
+                if (AssetImporter.GetAtPath(path) is AudioImporter importer)
+                {
+                    var settings = importer.defaultSampleSettings;
+                    settings.loadType = AudioClipLoadType.DecompressOnLoad;
+                    settings.compressionFormat = AudioCompressionFormat.PCM;
+                    settings.preloadAudioData = true;
+                    importer.defaultSampleSettings = settings;
+                    importer.forceToMono = true;
+                    importer.SaveAndReimport();
+                }
+            }
+        }
+
+        return processed;
+    }
+
+    private static int FindFirstLoudFrame(float[] samples, int channels, float threshold)
+    {
+        int frames = channels > 0 ? samples.Length / channels : 0;
+        for (int frame = 0; frame < frames; frame++)
+        {
+            float peak = 0f;
+            for (int ch = 0; ch < channels; ch++)
+            {
+                peak = Mathf.Max(peak, Mathf.Abs(samples[frame * channels + ch]));
+            }
+            if (peak > threshold) return frame;
+        }
+        return 0;
+    }
+
+    /// <summary>Пишет 16-битный PCM WAV (без внешних зависимостей).</summary>
+    private static void WriteWav16(string assetPath, float[] samples, int sampleRate, int channels)
+    {
+        int dataBytes = samples.Length * 2;
+        using var stream = new MemoryStream(44 + dataBytes);
+        using var writer = new BinaryWriter(stream);
+        writer.Write(new[] { 'R', 'I', 'F', 'F' });
+        writer.Write(36 + dataBytes);
+        writer.Write(new[] { 'W', 'A', 'V', 'E' });
+        writer.Write(new[] { 'f', 'm', 't', ' ' });
+        writer.Write(16);
+        writer.Write((short)1);              // PCM
+        writer.Write((short)channels);
+        writer.Write(sampleRate);
+        writer.Write(sampleRate * channels * 2);
+        writer.Write((short)(channels * 2));
+        writer.Write((short)16);
+        writer.Write(new[] { 'd', 'a', 't', 'a' });
+        writer.Write(dataBytes);
+        foreach (var sample in samples)
+        {
+            writer.Write((short)Mathf.Clamp(Mathf.RoundToInt(sample * 32767f), short.MinValue, short.MaxValue));
+        }
+        writer.Flush();
+
+        var absolute = Path.Combine(Application.dataPath, assetPath.Substring("Assets/".Length));
+        Directory.CreateDirectory(Path.GetDirectoryName(absolute) ?? Application.dataPath);
+        File.WriteAllBytes(absolute, stream.ToArray());
+    }
+
+    /// <summary>DSP-буфер: 0 = Default, 256 = Best latency, 512 = Good latency, 1024 = Best performance.</summary>
+    private static string SetDspBuffer(int requested)
+    {
+        try
+        {
+            var manager = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/AudioManager.asset")
+                .FirstOrDefault(a => a != null && a.GetType().Name == "AudioManager");
+            if (manager == null) return "DSP-буфер не изменён: AudioManager.asset не загрузился";
+
+            var so = new SerializedObject(manager);
+            var prop = so.FindProperty("m_RequestedDSPBufferSize");
+            if (prop == null) return "DSP-буфер не изменён: нет свойства m_RequestedDSPBufferSize";
+
+            int before = prop.intValue;
+            if (before != requested)
+            {
+                prop.intValue = requested;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssets();
+            }
+            return $"DSP-буфер: было {before}, стало {prop.intValue} (применяется после перезапуска редактора)";
+        }
+        catch (Exception e)
+        {
+            return "DSP-буфер не изменён: " + e.Message;
         }
     }
 
@@ -463,15 +634,21 @@ public static class AudioSetupBuilder
         var folder = $"{SfxRoot}/{category}";
         if (!AssetDatabase.IsValidFolder(folder)) return new List<AudioClip>();
 
-        return AssetDatabase.FindAssets("t:AudioClip", new[] { folder })
+        var all = AssetDatabase.FindAssets("t:AudioClip", new[] { folder })
             .Select(AssetDatabase.GUIDToAssetPath)
             .Where(p => Path.GetDirectoryName(p)?.Replace('\\', '/') == folder)
             .OrderBy(p => p, StringComparer.Ordinal)
             .Select(AssetDatabase.LoadAssetAtPath<AudioClip>)
             .Where(c => c != null)
             .ToList();
+
+        // Клипы с обрезанной ведущей тишиной (_trim.wav) приоритетнее исходников:
+        // иначе в массиве окажется по два клипа на вариант и звук приземления задублируется.
+        var trimmed = all.Where(c => c.name.EndsWith("_trim", StringComparison.OrdinalIgnoreCase)).ToList();
+        return trimmed.Count > 0 ? trimmed : all;
     }
 }
+
 
 
 

@@ -67,6 +67,7 @@ public sealed class AudioDirector : MonoBehaviour
     [SerializeField] private bool logSubscriptions;
 
     private AudioSource[] voices;
+    private float[] voiceStartAt;
     private int nextVoice;
     private AudioSource musicSource;
 
@@ -129,6 +130,7 @@ public sealed class AudioDirector : MonoBehaviour
     {
         int size = Mathf.Max(4, sourcePoolSize);
         voices = new AudioSource[size];
+        voiceStartAt = new float[size];
         var root = new GameObject("SfxPool").transform;
         root.SetParent(transform, false);
         for (int i = 0; i < size; i++)
@@ -158,11 +160,16 @@ public sealed class AudioDirector : MonoBehaviour
         musicSource.outputAudioMixerGroup = musicGroup;
     }
 
-    private AudioSource NextVoice(bool ui)
+    /// <summary>
+    /// Возвращает индекс голоса. Сначала свободный (звук стартует в этом же кадре),
+    /// если свободных нет — вытесняется самый старый по времени старта, чтобы короткий
+    /// SFX не ждал окончания предыдущего и не воспринимался как «отстаёт».
+    /// </summary>
+    private int NextVoiceIndex(bool ui)
     {
-        int from = ui ? 0 : uiSourceCount;
+        int from = ui ? 0 : Mathf.Min(uiSourceCount, voices.Length);
         int count = ui ? Mathf.Min(uiSourceCount, voices.Length) : voices.Length - from;
-        if (count <= 0) return voices[0];
+        if (count <= 0) return 0;
 
         for (int i = 0; i < count; i++)
         {
@@ -170,13 +177,24 @@ public sealed class AudioDirector : MonoBehaviour
             if (!voices[idx].isPlaying)
             {
                 nextVoice = (nextVoice + 1) % count;
-                return voices[idx];
+                return idx;
             }
         }
 
-        var stolen = voices[from + (nextVoice % count)];
+        int oldest = from;
+        float oldestStart = float.MaxValue;
+        for (int i = 0; i < count; i++)
+        {
+            int idx = from + i;
+            if (voiceStartAt[idx] < oldestStart)
+            {
+                oldestStart = voiceStartAt[idx];
+                oldest = idx;
+            }
+        }
+
         nextVoice = (nextVoice + 1) % count;
-        return stolen;
+        return oldest;
     }
 
     // ------------------------------------------------------------------ API
@@ -188,14 +206,16 @@ public sealed class AudioDirector : MonoBehaviour
         var clip = set[UnityEngine.Random.Range(0, set.Length)];
         if (clip == null) return;
 
-        var src = NextVoice(ui);
-        src.Stop();
+        int index = NextVoiceIndex(ui);
+        var src = voices[index];
+        if (src.isPlaying) src.Stop();
         src.clip = clip;
         src.loop = loop;
         src.volume = Mathf.Clamp01(volume * SfxUserVolume());
         src.pitch = 1f + UnityEngine.Random.Range(-pitchJitter, pitchJitter);
         src.outputAudioMixerGroup = ui ? uiGroup : sfxGroup;
         src.Play();
+        voiceStartAt[index] = Time.unscaledTime;
     }
 
     public void PlayMenuMusic()
@@ -303,7 +323,7 @@ public sealed class AudioDirector : MonoBehaviour
         {
             if (movement == null || !subscribedMovement.Add(movement)) continue;
             Action onJump = () => PlaySet(jump, jumpVolume, 0.08f);
-            Action<float> onLand = impact => PlaySet(land, Mathf.Lerp(landVolume * 0.6f, landVolume, Mathf.Clamp01(impact / 20f)), 0.08f);
+            Action<float> onLand = impact => PlaySet(land, Mathf.Lerp(landVolume * 0.6f, landVolume, Mathf.Clamp01(impact / 20f)), 0.02f);
             movement.Jumped += onJump;
             movement.Landed += onLand;
             sceneUnsubscribers.Add(() => { movement.Jumped -= onJump; movement.Landed -= onLand; });
@@ -484,5 +504,6 @@ public sealed class AudioDirector : MonoBehaviour
         if (paused) PlayUiPause();
     }
 }
+
 
 
