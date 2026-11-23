@@ -55,9 +55,123 @@ public static class WaterAmbientVfxBuilder
         else
             Debug.LogWarning("[WaterAmbientVfx] Нет материала Ember — VFX_AmbientLeaves пропущен.");
 
+        BuildCoinPrefab();
+
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log("[WaterAmbientVfx] Готово: материалы и префабы в " + PrefabFolder);
+    }
+
+    // ---------------------------------------------------------------- монета
+
+    /// <summary>
+    /// Монета: один спрайт + процедурное вращение (кадров листа в проекте нет).
+    /// Сортировка: Ground/9 — выше земли (10–11 не трогаем) и ниже персонажа (Characters = 5).
+    /// Коллайдер — триггер-круг диаметром 0.5.
+    /// </summary>
+    [MenuItem("Tools/Хомяк/Монета: префаб")]
+    public static void BuildCoinPrefab()
+    {
+        Sprite sprite = LoadSprite("Assets/Art/Level01/ModularSources/Interactables/Reward_Coin.png");
+        if (sprite == null)
+        {
+            Debug.LogWarning("[WaterAmbientVfx] Нет спрайта Reward_Coin — монета не собрана.");
+            return;
+        }
+
+        GameObject root = new GameObject("Coin");
+        CircleCollider2D collider = root.AddComponent<CircleCollider2D>();
+        collider.isTrigger = true;
+        collider.radius = 0.25f;
+
+        CoinSpinVisual spin = root.AddComponent<CoinSpinVisual>();
+
+        GameObject visual = new GameObject("Visual");
+        visual.transform.SetParent(root.transform, false);
+
+        SpriteRenderer renderer = visual.AddComponent<SpriteRenderer>();
+        renderer.sprite = sprite;
+        renderer.sortingLayerName = "Ground";
+        renderer.sortingOrder = 9;
+
+        // Масштаб под диаметр ~0.5 юнита: монета должна читаться как мелкий предмет.
+        Vector2 size = sprite.bounds.size;
+        float scale = 0.5f / Mathf.Max(0.0001f, Mathf.Max(size.x, size.y));
+        visual.transform.localScale = Vector3.one * scale;
+
+        SerializedObject serialized = new SerializedObject(spin);
+        SerializedProperty visualProperty = serialized.FindProperty("visual");
+        if (visualProperty != null)
+        {
+            visualProperty.objectReferenceValue = visual.transform;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        SavePrefab(root, "Coin");
+    }
+
+    // ---------------------------------------------------------------- расстановка пачкой
+
+    /// <summary>
+    /// Ставит выбранный префаб в сцену: по одному экземпляру у каждого объекта с указанным именем
+    /// (например, у всех свай `Bridge_Patch_04`) на его нижнюю кромку. Запускает владелец сцены.
+    /// </summary>
+    [MenuItem("Tools/Хомяк/Расстановка: пена у всех свай")]
+    public static void PlaceFoamNearPiers()
+    {
+        int placed = PlaceNear("Bridge_Patch_04", "Assets/Prefabs/VFX/VFX_WaterFoam.prefab", MirrorX: true);
+        int placedTwice = PlaceNear("Bridge_Patch_04 (1)", "Assets/Prefabs/VFX/VFX_WaterFoam.prefab", MirrorX: false);
+        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        Debug.Log("[Placement] Пена поставлена у свай: " + (placed + placedTwice) + " шт. Сохрани сцену (Ctrl+S).");
+    }
+
+    [MenuItem("Tools/Хомяк/Расстановка: туман у водопада")]
+    public static void PlaceMistNearWaterfall()
+    {
+        int count = PlaceNear("Z2_Waterfall", "Assets/Prefabs/VFX/VFX_WaterMist.prefab", MirrorX: false, BelowEdge: false);
+        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        Debug.Log("[Placement] Туман поставлен у водопада: " + count + " шт. Сохрани сцену (Ctrl+S).");
+    }
+
+    /// <summary>Кладёт префаб в нижнюю кромку каждого найденного объекта (по границам спрайта).</summary>
+    private static int PlaceNear(string objectName, string prefabPath, bool MirrorX, bool BelowEdge = true)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        if (prefab == null)
+        {
+            Debug.LogError("[Placement] Нет префаба: " + prefabPath);
+            return 0;
+        }
+
+        SpriteRenderer[] targets = Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include)
+            .Where(renderer => renderer != null && renderer.name == objectName)
+            .ToArray();
+
+        int count = 0;
+
+        foreach (SpriteRenderer target in targets)
+        {
+            Bounds bounds = target.bounds;
+            float y = BelowEdge ? bounds.min.y + 0.15f : bounds.min.y + bounds.size.y * 0.35f;
+            float x = MirrorX ? bounds.center.x : bounds.center.x;
+
+            GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, target.transform.parent);
+            instance.transform.position = new Vector3(x, y, target.transform.position.z);
+            instance.name = prefab.name + "_" + target.name;
+
+            if (MirrorX)
+            {
+                Vector3 scale = instance.transform.localScale;
+                instance.transform.localScale = new Vector3(Mathf.Abs(scale.x), scale.y, scale.z);
+            }
+
+            count++;
+        }
+
+        if (count == 0)
+            Debug.LogWarning("[Placement] Не найдено объектов с именем: " + objectName);
+
+        return count;
     }
 
     // ---------------------------------------------------------------- пена
@@ -72,7 +186,13 @@ public static class WaterAmbientVfxBuilder
         WaterFoamVfx controller = root.AddComponent<WaterFoamVfx>();
 
         SpriteRenderer foam = CreateRenderer(root.transform, "Foam", sprite, material, LayerBelow, OrderFoam);
-        foam.transform.localScale = new Vector3(1.6f, 0.7f, 1f);
+        // Калибровка по фактическому размеру спрайта: маленькая пена 0.9 x 0.35 юнита у свай,
+        // а не плашка на пол-экрана (из-за этого в сцене пена и «вставала плашками»).
+        Vector2 foamSize = sprite.bounds.size;
+        foam.transform.localScale = new Vector3(
+            0.9f / Mathf.Max(0.0001f, foamSize.x),
+            0.35f / Mathf.Max(0.0001f, foamSize.y),
+            1f);
 
         SetReference(controller, "foam", foam);
         SavePrefab(root, "VFX_WaterFoam");
@@ -96,7 +216,13 @@ public static class WaterAmbientVfxBuilder
 
             SpriteRenderer puff = CreateRenderer(root.transform, "Mist_" + i, sprite, material, LayerBelow, OrderMist);
             puff.transform.localPosition = new Vector3((i - 1) * 0.9f, i * 0.35f, 0f);
-            puff.transform.localScale = Vector3.one * (1.1f + i * 0.25f);
+
+            // Калибровка: узкая вертикальная полоса тумана у водопада (≈1.2 x 2.5 юнита), а не плашка.
+            Vector2 mistSize = sprite.bounds.size;
+            puff.transform.localScale = new Vector3(
+                (1.15f + i * 0.15f) / Mathf.Max(0.0001f, mistSize.x),
+                (2.4f + i * 0.35f) / Mathf.Max(0.0001f, mistSize.y),
+                1f);
             puff.color = new Color(1f, 1f, 1f, 0.5f);
             puffs[i] = puff;
         }

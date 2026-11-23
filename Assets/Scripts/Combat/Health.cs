@@ -81,6 +81,25 @@ public class Health : MonoBehaviour, IDamageable
             Died?.Invoke();
     }
 
+    /// <summary>
+    /// Лечение (жёлуди и подобные подборы). Возвращает фактически восстановленное HP:
+    /// при полном здоровье вернёт 0, поэтому вызывающий код решает, тратить ли предмет.
+    /// </summary>
+    public float Heal(float amount)
+    {
+        if (!IsAlive || amount <= 0f)
+            return 0f;
+
+        float before = Current;
+        Current = Mathf.Min(maxHealth, Current + amount);
+        float healed = Current - before;
+
+        if (healed > 0f)
+            Changed?.Invoke(Current, maxHealth);
+
+        return healed;
+    }
+
     /// <summary>Мгновенно убивает объект, например при падении в яму.</summary>
     public void Kill()
     {

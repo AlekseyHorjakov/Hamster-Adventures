@@ -181,17 +181,61 @@ public static class Level01Zone3Art
         BoxCollider2D box = go.AddComponent<BoxCollider2D>();
         box.size = new Vector2(right - left, 1f);
 
-        Sprite sprite = Load(withEdge ? "GroundTile_Long" : "GroundEdge_EndSoft");
-        if (sprite != null)
+        // Земля как в Зоне I: тайл-полоса + массив заполнения ПОВЕРХ рваного низа + кромки-обрывы.
+        // Раньше здесь была полоса высотой 1.7 без заполнения — отсюда «тонкая полоска в пустоте».
+        Sprite tile = Load("GroundTile_Long");
+        Sprite fill = Load("GroundFill_Tile");
+        Sprite capLeft = Load("Ground_Cap_Left");
+        Sprite capRight = Load("Ground_Cap_Right");
+        if (tile == null || fill == null)
+            return go;
+
+        const float surfaceInset = 1.25f;
+        float width = right - left;
+        float tileHeight = tile.bounds.size.y;
+        float centerY = top - tileHeight * 0.5f + surfaceInset;
+
+        GameObject tileObject = new GameObject("Tile");
+        tileObject.transform.SetParent(go.transform, false);
+        tileObject.transform.position = new Vector3((left + right) * 0.5f, centerY, 0f);
+        SpriteRenderer tileRenderer = tileObject.AddComponent<SpriteRenderer>();
+        tileRenderer.sprite = tile;
+        tileRenderer.drawMode = SpriteDrawMode.Tiled;
+        tileRenderer.size = new Vector2(width + 0.2f, tileHeight);
+        tileRenderer.sortingLayerName = "Ground";
+        tileRenderer.sortingOrder = 10;
+
+        if (capLeft != null)
         {
-            SpriteRenderer r = go.AddComponent<SpriteRenderer>();
-            r.sprite = sprite;
+            GameObject cap = new GameObject("CapLeft");
+            cap.transform.SetParent(go.transform, false);
+            cap.transform.position = new Vector3(left + capLeft.bounds.size.x * 0.5f, centerY, 0f);
+            SpriteRenderer r = cap.AddComponent<SpriteRenderer>();
+            r.sprite = capLeft;
             r.sortingLayerName = "Ground";
             r.sortingOrder = 11;
-            r.drawMode = SpriteDrawMode.Tiled;
-            r.size = new Vector2(right - left, 1.7f);
-            go.transform.position = new Vector3((left + right) * 0.5f, top - 0.85f, 0f);
         }
+        if (capRight != null)
+        {
+            GameObject cap = new GameObject("CapRight");
+            cap.transform.SetParent(go.transform, false);
+            cap.transform.position = new Vector3(right - capRight.bounds.size.x * 0.5f, centerY, 0f);
+            SpriteRenderer r = cap.AddComponent<SpriteRenderer>();
+            r.sprite = capRight;
+            r.sortingLayerName = "Ground";
+            r.sortingOrder = 11;
+        }
+
+        GameObject fillObject = new GameObject("UndergroundFill");
+        fillObject.transform.SetParent(go.transform, false);
+        fillObject.transform.position = new Vector3((left + right) * 0.5f, top - 5.45f - 10f, 0f);
+        SpriteRenderer fillRenderer = fillObject.AddComponent<SpriteRenderer>();
+        fillRenderer.sprite = fill;
+        fillRenderer.drawMode = SpriteDrawMode.Tiled;
+        fillRenderer.size = new Vector2(width + 0.6f, 20f);
+        fillRenderer.sortingLayerName = "Ground";
+        fillRenderer.sortingOrder = 12;
+
         return go;
     }
 

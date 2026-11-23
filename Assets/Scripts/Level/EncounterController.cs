@@ -14,8 +14,17 @@ public sealed class EncounterController : MonoBehaviour
     [SerializeField] private string encounterName = "Бой";
     [SerializeField] private bool activateOnStart;
 
+    [Header("Страховка активации")]
+    [Tooltip("Активировать бой, когда герой оказался внутри коробки энкаунтера — " +
+             "даже если коллайдер-триггер не сработал (не тот слой, забыт IsTrigger, узкий размер)")]
+    [SerializeField] private bool activateByBounds = true;
+
+    [Tooltip("Запас вокруг коробки при проверке, юниты")]
+    [SerializeField] private float boundsPadding = 1.5f;
+
     private bool begun;
     private bool cleared;
+    private bool warnedMisconfigured;
 
     public bool IsCleared => cleared;
 
@@ -43,11 +52,46 @@ public sealed class EncounterController : MonoBehaviour
 
     private void Update()
     {
+        if (!begun && !cleared && activateByBounds && HeroInsideBounds())
+            BeginEncounter();
+
         if (!begun || cleared)
             return;
 
         if (AllEnemiesDefeated())
             ClearEncounter();
+    }
+
+    /// <summary>
+    /// Проверка «герой внутри коробки» без опоры на OnTriggerEnter2D: если слой
+    /// не входит в матрицу коллизий, коллайдер не помечен триггером или коробка
+    /// висит выше героя, бой раньше не запускался вообще.
+    /// </summary>
+    private bool HeroInsideBounds()
+    {
+        BoxCollider2D box = GetComponent<BoxCollider2D>();
+
+        if (box == null)
+            return false;
+
+        if (!warnedMisconfigured && !box.isTrigger)
+        {
+            warnedMisconfigured = true;
+            Debug.LogWarning("[Encounter] " + name + ": коллайдер энкаунтера не помечен IsTrigger " +
+                             "(это сплошная стена). Активация идёт по границам — поправь в сцене.", this);
+        }
+
+        Vector2 center = box.bounds.center;
+        Vector2 size = (Vector2)box.bounds.size + Vector2.one * boundsPadding;
+        Collider2D[] hits = Physics2D.OverlapBoxAll(center, size, 0f);
+
+        foreach (Collider2D hit in hits)
+        {
+            if (hit != null && hit.GetComponentInParent<HamsterMovement>() != null)
+                return true;
+        }
+
+        return false;
     }
 
     public void BeginEncounter()

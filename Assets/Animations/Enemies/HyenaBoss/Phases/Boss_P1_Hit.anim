@@ -45,7 +45,7 @@ AnimationClip:
     - time: 0.78571427
       value: {fileID: 21300000, guid: abcaedfdd6be1a84f9ca12d2ad63cbb9, type: 3}
     attribute: m_Sprite
-    path: Visual
+    path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
@@ -55,30 +55,8 @@ AnimationClip:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_ClipBindingConstant:
-    genericBindings:
-    - serializedVersion: 2
-      path: 3966078249
-      attribute: 0
-      script: {fileID: 0}
-      typeID: 212
-      customType: 23
-      isPPtrCurve: 1
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
-      metaData: 0
-    pptrCurveMapping:
-    - {fileID: 21300000, guid: 6e25513072cd15741af619db7a88e449, type: 3}
-    - {fileID: 21300000, guid: 59d89e7fb11b36943bac0cf45ccf92ad, type: 3}
-    - {fileID: 21300000, guid: 156b4dfda7e9c0245898a5a9c2613d49, type: 3}
-    - {fileID: 21300000, guid: 5d52a4e9ee1688a488b73fbb20a709c3, type: 3}
-    - {fileID: 21300000, guid: a3867b4ac59dc074fb52a530ab5f59d4, type: 3}
-    - {fileID: 21300000, guid: 059a2a4e8d8291f448a418925245d58e, type: 3}
-    - {fileID: 21300000, guid: fea99b354a5dc6f48817bd91776a1154, type: 3}
-    - {fileID: 21300000, guid: 67de340e9114d1f44b4636fcb7610440, type: 3}
-    - {fileID: 21300000, guid: 6eab5f0302255a04185194a1155ec99a, type: 3}
-    - {fileID: 21300000, guid: 1ce70501bd546454ba7ca04b3cbfac30, type: 3}
-    - {fileID: 21300000, guid: e6430f69f18818d46bfc6a4bfca8cc9c, type: 3}
-    - {fileID: 21300000, guid: abcaedfdd6be1a84f9ca12d2ad63cbb9, type: 3}
+    genericBindings: []
+    pptrCurveMapping: []
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

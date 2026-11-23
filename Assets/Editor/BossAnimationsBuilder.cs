@@ -19,7 +19,11 @@ public static class BossAnimationsBuilder
     private const string FramesRoot = "Assets/Art/Enemies/HyenaBoss/Phases";
     private const string ClipsFolder = "Assets/Animations/Enemies/HyenaBoss/Phases";
     private const string ControllerPath = ClipsFolder + "/HyenaBossPhases.controller";
-    private const string SpriteRendererPath = "Visual";
+    // ВАЖНО: у префаба HyenaBoss.prefab Animator стоит НА том же GameObject, что и SpriteRenderer
+    // (объект называется "Visual"), а не на корне. Поэтому путь привязки кривой — пустой:
+    // с "Visual" Unity искал бы дочерний объект Visual внутри Visual и не находил его,
+    // Animator играл состояния, но спрайт не менялся (босс стоял статикой).
+    private const string SpriteRendererPath = "";
 
     private const string DefaultStateName = "Boss_P1_Idle";
 

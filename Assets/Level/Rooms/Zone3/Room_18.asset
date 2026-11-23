@@ -18,7 +18,7 @@ MonoBehaviour:
   zoneName: "\u0424\u0438\u043D\u0430\u043B"
   objective: "\u0414\u043E\u0439\u0434\u0438 \u0434\u043E \u0444\u0438\u043D\u0438\u0448\u043D\u044B\u0445 \u0432\u043E\u0440\u043E\u0442."
   cameraBoundsMin: {x: 662, y: -6}
-  cameraBoundsMax: {x: 748, y: 22}
+  cameraBoundsMax: {x: 696, y: 22}
   surfaceY: 0
   worldMinX: 662
-  worldMaxX: 748
+  worldMaxX: 696
