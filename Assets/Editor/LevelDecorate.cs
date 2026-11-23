@@ -1,13 +1,12 @@
-using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// Наполнение уровня 01 существующим артом: декор по комнатам 01–18, арена 17 (платформы,
-/// помост, столбы), хвост комнаты 18 до x=748. Строго из ассетов проекта, без новых спрайтов.
-/// Идемпотентно: объекты с префиксом Z1Dec_ пересоздаются.
+/// Наполнение уровня 01 существующим артом.
+/// ВАЖНО: декор земли кладём на слой Ground (он НИЖЕ Characters), иначе герой оказывается за декором.
+/// Масштаб задаётся целевой высотой в юнитах, а не единым множителем.
 /// </summary>
 public static class LevelDecorate
 {
@@ -19,100 +18,85 @@ public static class LevelDecorate
     public static void Apply()
     {
         var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        Physics2D.SyncTransforms();
         Transform rooms = GameObject.Find("Rooms").transform;
 
         foreach (Transform room in rooms.Cast<Transform>().ToArray())
-        {
             foreach (Transform child in room.Cast<Transform>().ToArray())
                 if (child.name.StartsWith("Z1Dec_"))
                     Object.DestroyImmediate(child.gameObject);
-        }
 
-        // ---------- Зона I: лагерь и лес (01-05) ----------
-        Decorate(rooms, "Room_01_Camp", 1.2f, 0f,
+        Transform camp = rooms.Find("Room_01_Camp");
+        Decorate(camp, 0f,
             ("CampTent_Beige", -24f), ("CampTent_Green", -12f), ("Campfire_Tripod_A", -6f),
             ("CampTable_Long", 2f), ("CampBench", 6f), ("CampChest_Wood", 10f),
             ("CampBanner_Paw", 16f), ("CampBarrel_Prop", 20f), ("CampBedroll_Blue", 26f),
             ("CampLogBench", 32f), ("CampCauldron", 38f), ("Tree_Oak", 44f));
 
-        Decorate(rooms, "Room_02_CampExit", 1.1f, 0f,
-            ("ForestBush", 54f), ("Tree_Birch", 60f), ("CampBench", 66f), ("ForestBush_Fixed", 72f),
-            ("Tree_Autumn", 78f));
+        Transform exit = rooms.Find("Room_02_CampExit");
+        Decorate(exit, 0f,
+            ("ForestBush", 54f), ("Tree_Birch", 60f), ("CampBench", 66f), ("Tree_Autumn", 78f));
 
-        Decorate(rooms, "Room_03_ForestGlade", 1.1f, 0.8f,
-            ("Tree_OldHollow", 88f), ("ForestBush", 94f), ("Tree_FloweringGreen", 100f),
-            ("Prop_Mushroom_13,4", 106f), ("Tree_Willow", 112f), ("ForestBush_Fixed", 118f));
+        Transform glade = rooms.Find("Room_03_ForestGlade");
+        Decorate(glade, 0.8f,
+            ("Tree_OldHollow", 88f), ("ForestBush", 94f), ("Tree_FloweringGreen", 100f), ("Tree_Willow", 112f));
 
-        Decorate(rooms, "Room_04_TrainingGround", 1.1f, 2f,
-            ("Barrel_Intact", 128f), ("Crate_Intact", 134f), ("CampBanner_Paw", 142f),
-            ("Barrel_Cracked", 150f), ("Crate_Cracked", 156f));
+        Transform training = rooms.Find("Room_04_TrainingGround");
+        Decorate(training, 2f,
+            ("Barrel_Intact", 128f), ("Crate_Intact", 134f), ("CampBanner_Paw", 142f), ("Tree_Fir", 152f));
 
-        Decorate(rooms, "Room_05_OldBridge", 1.1f, 2f,
-            ("Bridge_Post_01", 164f), ("Bridge_Rope_01", 170f), ("Barrel_Intact", 176f),
-            ("Bridge_Post_02", 182f), ("Tree_Dead", 190f), ("Bridge_Rope_02", 196f));
+        Transform bridge = rooms.Find("Room_05_OldBridge");
+        Decorate(bridge, 2f,
+            ("Bridge_Post_01", 164f), ("Barrel_Intact", 176f), ("Tree_Dead", 190f));
 
-        // ---------- Зона II: озеро (06-10) ----------
-        Decorate(rooms, "Room_06_LakeShore", 1.1f, 0.1f,
-            ("Reed_Cattails", 206f), ("Rock_River_01", 212f), ("Reed_Rocks", 218f),
-            ("Bridge_Post_03", 224f), ("Rock_River_03", 230f), ("Reed_Cattails", 234f));
+        Transform shore = rooms.Find("Room_06_LakeShore");
+        Decorate(shore, 0.1f, ("Reed_Cattails", 206f), ("Reed_Rocks", 218f), ("Rock_River_01", 230f));
 
-        Decorate(rooms, "Room_07_Shallows", 1.1f, 0.6f,
-            ("SteppingStone_02", 242f), ("SteppingStone_05", 248f), ("Reed_Rocks", 254f),
-            ("SteppingStone_07", 260f), ("Rock_River_05", 268f));
+        Transform shallows = rooms.Find("Room_07_Shallows");
+        Decorate(shallows, 0.6f, ("Reed_Rocks", 254f), ("Rock_River_05", 268f));
 
-        Decorate(rooms, "Room_08_Islands", 1.1f, 2.5f,
-            ("Tree_Bonsai", 278f), ("SteppingStone_03", 284f), ("Rock_River_07", 290f),
-            ("Tree_Sakura", 296f), ("SteppingStone_06", 302f), ("Rock_River_09", 308f));
+        Transform islands = rooms.Find("Room_08_Islands");
+        Decorate(islands, 2.5f, ("Tree_Bonsai", 278f), ("Rock_River_07", 290f), ("Tree_Sakura", 302f));
 
-        Decorate(rooms, "Room_09_Crossing", 1.1f, 4f,
-            ("Bridge_Section_01", 318f), ("Bridge_Post_01", 324f), ("Rock_River_11", 330f),
-            ("Bridge_Section_03", 336f), ("Bridge_Post_02", 342f));
+        // Комнаты 09-10 (переправа и водопад) — только вода и плиты, наземный декор туда не ставим.
 
-        Decorate(rooms, "Room_10_Waterfall", 1.1f, 4.8f,
-            ("Cliff_Chunk_A", 360f), ("WaterPlant_04_283", 366f), ("Cliff_Chunk_B", 372f),
-            ("WaterPlant_08_291", 376f), ("Cliff_Small_A", 378f));
+        Transform forestEntry = rooms.Find("Room_11_ForestEntry");
+        Decorate(forestEntry, 6f,
+            ("CampLantern_Classic", 392f), ("ForestTree_Large", 398f), ("Tree_Fir", 410f),
+            ("CampBanner_Paw", 418f));
 
-        // ---------- Зона III: лес (11-16) ----------
-        Decorate(rooms, "Room_11_ForestEntry", 1.1f, 6f,
-            ("CampLantern_Classic", 392f), ("ForestTree_Large", 398f), ("ForestBush", 404f),
-            ("Tree_Fir", 410f), ("CampBanner_Paw", 418f), ("ForestBush_Fixed", 423f));
+        Transform ambush = rooms.Find("Room_12_Ambush");
+        Decorate(ambush, 6f,
+            ("Crate_Intact", 430f), ("Barrel_Intact", 438f), ("Tree_Oak", 460f));
 
-        Decorate(rooms, "Room_12_Ambush", 1.1f, 6f,
-            ("Crate_Intact", 430f), ("Barrel_Intact", 438f), ("ForestBush", 446f),
-            ("Crate_Cracked", 454f), ("Tree_Oak", 460f));
+        Transform arena = rooms.Find("Room_13_ForestArena");
+        Decorate(arena, 6f, ("ArenaFence", 468f), ("CampBanner_Paw", 478f), ("ArenaFence", 500f));
 
-        Decorate(rooms, "Room_13_ForestArena", 1.1f, 6f,
-            ("ArenaFence", 468f), ("CampBanner_Paw", 478f), ("ForestBush", 488f),
-            ("ArenaFence", 500f));
-
-        Decorate(rooms, "Room_14_Camp", 1.1f, 6f,
+        Transform pit = rooms.Find("Room_14_Camp");
+        Decorate(pit, 6f,
             ("CampTent_Green", 510f), ("Campfire_Tripod_A", 516f), ("CampChest_Red", 522f),
-            ("CampTable_Round", 528f), ("CampBedroll_Green", 533f));
+            ("CampTable_Round", 528f));
 
-        Decorate(rooms, "Room_15_DangerPath", 1.1f, 6f,
-            ("TrapDebris", 542f), ("Cliff_Small_B", 556f), ("TrapDebris", 566f),
-            ("Tree_Dead", 572f));
+        Transform path = rooms.Find("Room_15_DangerPath");
+        Decorate(path, 6f, ("TrapDebris", 542f), ("Tree_Dead", 572f));
 
-        Decorate(rooms, "Room_16_ArenaGate", 1.1f, 0f,
-            ("ArenaFence", 580f), ("CampLantern_Red", 596f), ("ArenaFence", 606f));
+        Transform gate = rooms.Find("Room_16_ArenaGate");
+        Decorate(gate, 0f, ("ArenaFence", 580f), ("CampLantern_Red", 596f));
 
-        // ---------- Зона IV: арена и выход (17-18) ----------
         Arena(rooms);
 
-        Debug.Log("[Decorate] декор расставлен, арена 17 достроена");
+        Debug.Log("[Decorate] декор: слой Ground/order 9 (под персонажами), масштаб по целевой высоте, арена 17 достроена");
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
     }
 
-    private static void Decorate(Transform rooms, string roomName, float scale, float groundY,
-        params (string sprite, float x)[] props)
+    private static void Decorate(Transform room, float groundY, params (string sprite, float x)[] props)
     {
-        Transform room = rooms.Find(roomName);
         if (room == null)
         {
-            Debug.LogWarning("[Decorate] нет комнаты " + roomName);
+            Debug.LogWarning("[Decorate] нет комнаты");
             return;
         }
 
@@ -120,51 +104,66 @@ public static class LevelDecorate
         {
             Sprite sprite = Load(prop.sprite);
             if (sprite == null) continue;
+
             GameObject go = new GameObject("Z1Dec_" + prop.sprite);
             go.transform.SetParent(room, false);
             SpriteRenderer r = go.AddComponent<SpriteRenderer>();
             r.sprite = sprite;
-            r.sortingLayerName = "Props";
-            r.sortingOrder = 5;
-            go.transform.localScale = Vector3.one * scale;
-            float lift = groundY - r.bounds.min.y;
-            go.transform.position = new Vector3(prop.x, groundY + lift, 0f);
+            // Ground ниже Characters — герой всегда перед декором.
+            r.sortingLayerName = "Ground";
+            r.sortingOrder = 9;
+
+            float targetHeight = TargetHeight(prop.sprite);
+            float s = targetHeight / Mathf.Max(0.01f, sprite.bounds.size.y);
+            go.transform.localScale = Vector3.one * s;
+
+            float y = groundY - r.bounds.min.y;
+            go.transform.position = new Vector3(prop.x, y, 0f);
         }
     }
 
-    /// <summary>Арена 17 по GAME_DESIGN: боковые платформы, центральный помост, 4 разрушаемых столба.</summary>
+    private static float TargetHeight(string name)
+    {
+        if (name.StartsWith("Tree_") || name.Contains("ForestTree")) return 7f;
+        if (name.Contains("Tent")) return 4.5f;
+        if (name.Contains("Bush")) return 1.8f;
+        if (name.Contains("Reed") || name.Contains("Rock_River") || name.Contains("TrapDebris")) return 1.6f;
+        if (name.Contains("Fence")) return 3.2f;
+        if (name.Contains("Banner")) return 3f;
+        if (name.Contains("Lantern")) return 2.2f;
+        if (name.Contains("Bridge_Post")) return 2.4f;
+        if (name.Contains("Table") || name.Contains("Bench") || name.Contains("Cauldron") || name.Contains("Chest")) return 1.8f;
+        return 1.6f;
+    }
+
     private static void Arena(Transform rooms)
     {
         Transform room = rooms.Find("Room_17_BossArena");
         if (room == null) return;
 
-        // Помост в центре (декор + площадка).
         Block(room, "Z1Dec_Podium", 632f, 646f, 0.6f, "Platform_Wide_A");
-
-        // Две боковые платформы.
         Block(room, "Z1Dec_PlatformL", 614f, 624f, 3.2f, "Platform_Medium_A");
         Block(room, "Z1Dec_PlatformR", 650f, 660f, 3.2f, "Platform_Medium_B");
 
-        // Четыре столба-укрытия: визуал + разрушаемость.
         float[] xs = { 622f, 630f, 644f, 652f };
         int index = 1;
         foreach (float x in xs)
         {
             GameObject pillar = new GameObject("Z1Dec_Pillar_" + index++);
             pillar.transform.SetParent(room, false);
-            pillar.transform.position = new Vector3(x, 0f, 0f);
+            pillar.transform.position = new Vector3(x, 2.2f, 0f);
 
             Sprite sprite = Load("ArenaFence");
             if (sprite == null) continue;
             SpriteRenderer r = pillar.AddComponent<SpriteRenderer>();
             r.sprite = sprite;
-            r.sortingLayerName = "Props";
-            r.sortingOrder = 6;
-            pillar.transform.localScale = new Vector3(0.55f, 0.55f, 1f);
-            pillar.transform.position = new Vector3(x, 0f + 2.2f, 0f);
+            r.sortingLayerName = "Ground";
+            r.sortingOrder = 10;
+            float s = 4.4f / Mathf.Max(0.01f, sprite.bounds.size.y);
+            pillar.transform.localScale = Vector3.one * s;
 
             BoxCollider2D box = pillar.AddComponent<BoxCollider2D>();
-            box.size = new Vector2(0.7f, 2.2f);
+            box.size = new Vector2(0.8f, 4.4f);
             BreakableProp breakable = pillar.AddComponent<BreakableProp>();
             SerializedObject so = new SerializedObject(breakable);
             SerializedProperty hp = so.FindProperty("hitsToBreak");
@@ -172,11 +171,8 @@ public static class LevelDecorate
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        // Ограда и стяги по краям арены.
-        AddProp(room, "Z1Dec_ArenaFenceL", "ArenaFence", 612f, 0f, 0.9f);
-        AddProp(room, "Z1Dec_ArenaFenceR", "ArenaFence", 660f, 0f, 0.9f);
-        AddProp(room, "Z1Dec_BannerL", "CampBanner_Paw", 618f, 0f, 1f);
-        AddProp(room, "Z1Dec_BannerR", "CampBanner_Paw", 654f, 0f, 1f);
+        AddProp(room, "Z1Dec_BannerL", "CampBanner_Paw", 618f, 0f);
+        AddProp(room, "Z1Dec_BannerR", "CampBanner_Paw", 654f, 0f);
     }
 
     private static void Block(Transform room, string name, float left, float right, float top, string spriteName)
@@ -198,7 +194,7 @@ public static class LevelDecorate
         go.transform.localScale = new Vector3((right - left) / Mathf.Max(0.01f, sprite.bounds.size.x), 1f, 1f);
     }
 
-    private static void AddProp(Transform room, string name, string spriteName, float x, float groundY, float scale)
+    private static void AddProp(Transform room, string name, string spriteName, float x, float groundY)
     {
         Sprite sprite = Load(spriteName);
         if (sprite == null) return;
@@ -206,10 +202,11 @@ public static class LevelDecorate
         go.transform.SetParent(room, false);
         SpriteRenderer r = go.AddComponent<SpriteRenderer>();
         r.sprite = sprite;
-        r.sortingLayerName = "Props";
-        r.sortingOrder = 6;
-        go.transform.localScale = Vector3.one * scale;
-        go.transform.position = new Vector3(x, groundY + (r.bounds.size.y * 0.5f), 0f);
+        r.sortingLayerName = "Ground";
+        r.sortingOrder = 10;
+        float s = 3f / Mathf.Max(0.01f, sprite.bounds.size.y);
+        go.transform.localScale = Vector3.one * s;
+        go.transform.position = new Vector3(x, groundY - r.bounds.min.y, 0f);
     }
 
     private static Sprite Load(string name)
