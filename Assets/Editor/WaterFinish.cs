@@ -61,15 +61,15 @@ public static class WaterFinish
             if (!isPier || foam == null) continue;
 
             Bounds b = r.bounds;
-            foams += Spawn(foam, "Z1Wat_Foam", r.transform, new Vector3(b.center.x, b.min.y + 0.15f, 0f), 1f);
+            foams += Spawn(foam, "Z1Wat_Foam", rooms, new Vector3(b.center.x, b.min.y + 0.15f, 0f), 1f);
         }
 
         GameObject waterfall = GameObject.Find("Z2_Waterfall");
         if (waterfall != null && mist != null)
         {
             Bounds wb = waterfall.GetComponent<SpriteRenderer>().bounds;
-            mists += Spawn(mist, "Z1Wat_Mist_A", waterfall.transform, new Vector3(wb.center.x, wb.min.y + 0.8f, 0f), 1f);
-            mists += Spawn(mist, "Z1Wat_Mist_B", waterfall.transform, new Vector3(wb.center.x, wb.min.y + 2.4f, 0f), 0.9f);
+            mists += Spawn(mist, "Z1Wat_Mist_A", rooms, new Vector3(wb.center.x, wb.min.y + 0.8f, 0f), 1f);
+            mists += Spawn(mist, "Z1Wat_Mist_B", rooms, new Vector3(wb.center.x, wb.min.y + 2.4f, 0f), 0.9f);
         }
 
         Debug.Log("[Water] материалов: " + materials + ", пены: " + foams + ", тумана: " + mists);
@@ -79,13 +79,21 @@ public static class WaterFinish
         AssetDatabase.SaveAssets();
     }
 
-    private static int Spawn(GameObject prefab, string name, Transform parent, Vector3 position, float scale)
+    private static int Spawn(GameObject prefab, string name, Transform roomParent, Vector3 position, float scale)
     {
         GameObject go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
         go.name = name;
-        go.transform.SetParent(parent, true);
+        if (roomParent != null)
+            go.transform.SetParent(roomParent, true);
         go.transform.position = position;
-        go.transform.localScale = Vector3.one * scale;
+
+        // Компенсируем масштаб родителя: иначе под отмасштабированным объектом
+        // (например, водопадом) дочерний квад вырастает во весь экран.
+        Vector3 parentScale = roomParent != null ? roomParent.lossyScale : Vector3.one;
+        go.transform.localScale = new Vector3(
+            scale / Mathf.Max(0.01f, Mathf.Abs(parentScale.x)),
+            scale / Mathf.Max(0.01f, Mathf.Abs(parentScale.y)),
+            1f);
         return 1;
     }
 
