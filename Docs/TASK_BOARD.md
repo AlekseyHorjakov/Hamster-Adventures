@@ -46,6 +46,6 @@ T-NNN | <задача одной фразой> | <роль> | todo | <ID зав�
 ## Обновление доски (24.11.2026)
 
 - T-0013 — completed: Reference Breakdown по официальной инфографике «Лесное озеро» (арт-директор, 7 изображений, таблица 18 комнат, спецификация утверждена).
-- T-0014 — pending (2D Artist): закрыть пробелы библиотеки для Зон II–IV (Idle гиены, шипы/ловушки, Plants/Decorations, травяной стрип, варианты Tree_Birch, Sorting Layer Foreground, halo-свет, дубли кадров босса).
+- T-0014 — completed (2D Artist, 24.11.2026): пробелы библиотеки Зон II–IV закрыты — `Docs/ASSET_GAPS_ZONES_II_IV.md` (ТЗ по 8 пунктам), 23 новых PNG + .meta (Plants/Decorations, шипы, бесшовные стрипы кромки, halo, варианты Tree_Birch, черновик Idle гиены), 32 evidence. Блокеры: перерисовка Idle гиены и 3 кадров Death босса; Sorting Layer `Foreground` — только ТЗ (TagManager не менялся); вердикт Art Director не получен, Unity-импорт не проверен.
 - T-0012 — blocked: Test 5 и проверка звука отменены Game Director.
 
