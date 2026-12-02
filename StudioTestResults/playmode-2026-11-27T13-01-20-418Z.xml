@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 13:01:42Z" end-time="2026-11-27 13:01:44Z" duration="2,0650876">
+  <test-suite type="TestSuite" id="1038" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="25" result="Failed" site="Child" start-time="2026-11-27 13:01:42Z" end-time="2026-11-27 13:01:44Z" duration="2.065088" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1072" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="25" result="Failed" site="Child" start-time="2026-11-27 13:01:42Z" end-time="2026-11-27 13:01:44Z" duration="2.055736" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8572" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1051" name="CameraArenaPlayModeTests" fullname="CameraArenaPlayModeTests" classname="CameraArenaPlayModeTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-11-27 13:01:42Z" end-time="2026-11-27 13:01:44Z" duration="2.052931" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1053" name="ArenaMode_Cleared_ReturnsToFollowingHeroes" fullname="CameraArenaPlayModeTests.ArenaMode_Cleared_ReturnsToFollowingHeroes" methodname="ArenaMode_Cleared_ReturnsToFollowingHeroes" classname="CameraArenaPlayModeTests" runstate="Runnable" seed="2004062452" result="Passed" start-time="2026-11-27 13:01:42Z" end-time="2026-11-27 13:01:43Z" duration="1.224995" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1052" name="ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall" fullname="CameraArenaPlayModeTests.ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall" methodname="ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall" classname="CameraArenaPlayModeTests" runstate="Runnable" seed="61276713" result="Failed" start-time="2026-11-27 13:01:43Z" end-time="2026-11-27 13:01:44Z" duration="0.811018" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  низ кадра не уходит глубоко под пол
+  Expected: greater than or equal to -2.70000005f
+  But was:  -6.09347343f
+]]></message>
+            <stack-trace><![CDATA[at CameraArenaPlayModeTests+<ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall>d__4.MoveNext () [0x00232] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\CameraArenaPlayModeTests.cs:62
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@80f691d4262b\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

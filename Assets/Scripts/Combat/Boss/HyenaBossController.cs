@@ -90,6 +90,18 @@ public class HyenaBossController : MonoBehaviour
     [Tooltip("Точка опоры для проверки пола. Если пусто — низ BoxCollider2D.")]
     [SerializeField] private Transform footPoint;
 
+    [Header("Глубина (GD-016)")]
+    [Tooltip("Боевая плоскость арены: босс сначала выравнивает линию глубины, потом подходит и бьёт")]
+    [SerializeField] private bool depthLaneEnabled;
+    [Tooltip("Допуск боевой линии по глубине, юниты")]
+    [SerializeField] private float depthLineTolerance = DepthLaneNavigator.DefaultTolerance;
+    [Tooltip("Базовая линия пола арены (дальний край)")]
+    [SerializeField] private float depthBaseY;
+    [Tooltip("Глубина полосы арены, юниты (GD-016: 2.5…3.0)")]
+    [SerializeField] private float depthRange = 2.7f;
+    [Tooltip("Множитель скорости по глубине относительно скорости погони (GD-021: 0.65)")]
+    [SerializeField] private float depthSpeedScale = 0.65f;
+
     // --- Обычная атака ------------------------------------------------------
 
     [Header("Укус")]
@@ -176,6 +188,9 @@ public class HyenaBossController : MonoBehaviour
     private const string StatePrefix = "Boss_P";
     private const string DeathStateName = "Boss_Death";
     private const string SuperAttackStateName = "Boss_P3_SuperAttack";
+
+    /// <summary>Длительность бленда при смене состояния: 60 мс вместо жёсткого среза.</summary>
+    private const float StateBlendTime = 0.06f;
 
     // --- Состояние ----------------------------------------------------------
 
@@ -282,6 +297,9 @@ public class HyenaBossController : MonoBehaviour
 
         ClampToArena();
 
+        if (depthLaneEnabled)
+            ApplyDepthLaneBounds();
+
         if (busy || State == BossState.Attack || State == BossState.JumpAttack ||
             State == BossState.PhaseTransition || State == BossState.SuperAttack)
         {
@@ -305,6 +323,23 @@ public class HyenaBossController : MonoBehaviour
         if (distance > turnDeadzone)
             Face(Mathf.Sign(dx));
 
+        // Боевая плоскость арены (GD-016): сначала выравнивание линии глубины,
+        // затем подход по X и атаки — иначе удар уходит мимо цели.
+        if (depthLaneEnabled)
+        {
+            float align = DepthLaneNavigator.AlignDirection(
+                transform.position.y, target.transform.position.y, depthLineTolerance);
+
+            if (align != 0f)
+            {
+                StopHorizontal();
+                body.linearVelocity = new Vector2(0f, align * CurrentSpeed * depthSpeedScale);
+                SetState(BossState.Chase);
+                PlayState(StateName("Run"));
+                return;
+            }
+        }
+
         if (Phase >= 3 && Time.time >= nextSuperAt && distance <= attackRange * 3f)
         {
             StartCoroutine(SuperAttackRoutine());
@@ -323,7 +358,7 @@ public class HyenaBossController : MonoBehaviour
         }
 
         if (jumpAttackEnabled && Phase >= 2 && distance >= jumpMinDistance &&
-            Time.time >= nextJumpAt && HasGroundAhead(facing))
+            Time.time >= nextJumpAt && (depthLaneEnabled || HasGroundAhead(facing)))
         {
             StartCoroutine(JumpAttackRoutine(target));
             return;
@@ -382,7 +417,18 @@ public class HyenaBossController : MonoBehaviour
         if (!HasAnimatorState(stateName))
             return;
 
-        animator.Play(stateName, 0, 0f);
+        int stateHash = Animator.StringToHash(stateName);
+
+        // Повтор того же клипа (Hit при новом попадании, Death) обязан начаться с 1-го кадра:
+        // CrossFadeInFixedTime в тот же клип клип не перезапускает.
+        if (restart && animator.GetCurrentAnimatorStateInfo(0).IsName(stateName))
+        {
+            animator.Play(stateHash, 0, 0f);
+            return;
+        }
+
+        // Плавный вход вместо жёсткого среза: 60 мс бленда (просьба Animation & VFX).
+        animator.CrossFadeInFixedTime(stateHash, StateBlendTime, 0);
     }
 
     private bool HasAnimatorState(string stateName)
@@ -409,7 +455,8 @@ public class HyenaBossController : MonoBehaviour
         if (body == null)
             return false;
 
-        if (!HasGroundAhead(direction))
+        // На арене пол — плоскость без обрывов (GD-016), проверка края не нужна.
+        if (!depthLaneEnabled && !HasGroundAhead(direction))
         {
             StopHorizontal();
             return false;
@@ -441,6 +488,60 @@ public class HyenaBossController : MonoBehaviour
 
         if (!Mathf.Approximately(clampedX, position.x))
             body.position = new Vector2(clampedX, position.y);
+    }
+
+    /// <summary>
+    /// Включает боевую плоскость арены (GD-016) для босса: полоса глубины вместо гравитации,
+    /// сначала выравнивание линии с целью, затем подход и удар только по линии.
+    /// Вызывает контроллер арены при старте боя.
+    /// </summary>
+    public void SetDepthLane(bool active, float baseY, float depth)
+    {
+        depthLaneEnabled = active;
+        depthBaseY = baseY;
+        depthRange = Mathf.Max(0.1f, depth);
+
+        if (body != null && active)
+        {
+            body.gravityScale = 0f;
+            Vector2 position = body.position;
+            position.y = DepthLaneNavigator.ClampDepth(position.y, depthBaseY, depthRange);
+            body.position = position;
+            body.linearVelocity = new Vector2(body.linearVelocity.x, 0f);
+        }
+
+        if (hitbox != null)
+            hitbox.SetDepthFilterEnabled(active);
+    }
+
+    /// <summary>Боевая плоскость арены включена.</summary>
+    public bool DepthLaneEnabled => depthLaneEnabled;
+
+    /// <summary>Цель стоит на линии глубины босса.</summary>
+    public bool IsOnBattleLine(Transform target)
+    {
+        if (target == null)
+            return false;
+
+        return DepthLaneNavigator.IsOnLine(
+            transform.position.y, target.transform.position.y, depthLineTolerance);
+    }
+
+    /// <summary>Держит босса в полосе глубины арены и без гравитации (GD-016).</summary>
+    private void ApplyDepthLaneBounds()
+    {
+        if (body == null || !body.simulated)
+            return;
+
+        body.gravityScale = 0f;
+
+        Vector2 position = body.position;
+        float clamped = DepthLaneNavigator.ClampDepth(position.y, depthBaseY, depthRange);
+        if (!Mathf.Approximately(clamped, position.y))
+        {
+            body.position = new Vector2(position.x, clamped);
+            body.linearVelocity = new Vector2(body.linearVelocity.x, 0f);
+        }
     }
 
     private Vector2 GroundProbeOrigin()

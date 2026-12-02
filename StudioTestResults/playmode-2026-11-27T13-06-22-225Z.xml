@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 13:06:43Z" end-time="2026-11-27 13:06:45Z" duration="1,7539133">
+  <test-suite type="TestSuite" id="1043" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-11-27 13:06:43Z" end-time="2026-11-27 13:06:45Z" duration="1.753913" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1082" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-11-27 13:06:43Z" end-time="2026-11-27 13:06:45Z" duration="1.744276" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12212" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1044" name="AiDepthLanePlayModeTests" fullname="AiDepthLanePlayModeTests" classname="AiDepthLanePlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-27 13:06:43Z" end-time="2026-11-27 13:06:45Z" duration="1.741063" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1048" name="BossController_ExposesDepthLaneContract" fullname="AiDepthLanePlayModeTests.BossController_ExposesDepthLaneContract" methodname="BossController_ExposesDepthLaneContract" classname="AiDepthLanePlayModeTests" runstate="Runnable" seed="565159009" result="Passed" start-time="2026-11-27 13:06:43Z" end-time="2026-11-27 13:06:43Z" duration="0.012900" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1045" name="DepthLaneNavigator_LineAndBandMath" fullname="AiDepthLanePlayModeTests.DepthLaneNavigator_LineAndBandMath" methodname="DepthLaneNavigator_LineAndBandMath" classname="AiDepthLanePlayModeTests" runstate="Runnable" seed="1767413041" result="Passed" start-time="2026-11-27 13:06:43Z" end-time="2026-11-27 13:06:43Z" duration="0.006360" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1046" name="HyenaAI_AlignsDepthFirst_ThenApproachesByX" fullname="AiDepthLanePlayModeTests.HyenaAI_AlignsDepthFirst_ThenApproachesByX" methodname="HyenaAI_AlignsDepthFirst_ThenApproachesByX" classname="AiDepthLanePlayModeTests" runstate="Runnable" seed="839868681" result="Passed" start-time="2026-11-27 13:06:43Z" end-time="2026-11-27 13:06:45Z" duration="1.695157" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[AiDepthTest] середина выравнивания: Δy 1,80 -> 0,93, Δx 3,00
+[AiDepthTest] середина выравнивания: Δy 1,80 -> 0,93, Δx 3,00
+[AiDepthTest] итог: Δy 0,16, Δx 1,99
+[AiDepthTest] итог: Δy 0,16, Δx 1,99
+]]></output>
+        </test-case>
+        <test-case id="1047" name="HyenaAI_ReportsBattleLine_ByTolerance" fullname="AiDepthLanePlayModeTests.HyenaAI_ReportsBattleLine_ByTolerance" methodname="HyenaAI_ReportsBattleLine_ByTolerance" classname="AiDepthLanePlayModeTests" runstate="Runnable" seed="1666643973" result="Passed" start-time="2026-11-27 13:06:45Z" end-time="2026-11-27 13:06:45Z" duration="0.004099" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

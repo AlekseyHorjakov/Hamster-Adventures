@@ -257,6 +257,7 @@ GameObject:
   - component: {fileID: 5622307160665400651}
   - component: {fileID: 4718834083846773095}
   - component: {fileID: 4343587772203816286}
+  - component: {fileID: 7317520000000000042}
   m_Layer: 3
   m_Name: HamsterGirl
   m_TagString: Untagged
@@ -825,3 +826,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &7317520000000000042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7313605111358297189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d65c5b8b910342f0b560604d5e127cf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DepthSorter
+  movement: {fileID: 7389103765779009765}
+  depthLaneActive: 0
+  sortingLayerName: Characters
+  orderScale: 100
+  orderOffset: 0

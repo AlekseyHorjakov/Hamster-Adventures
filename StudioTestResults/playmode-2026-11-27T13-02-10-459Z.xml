@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 13:02:30Z" end-time="2026-11-27 13:02:32Z" duration="2,0603863">
+  <test-suite type="TestSuite" id="1038" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-27 13:02:30Z" end-time="2026-11-27 13:02:32Z" duration="2.060386" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1072" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-27 13:02:30Z" end-time="2026-11-27 13:02:32Z" duration="2.051938" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="3480" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1051" name="CameraArenaPlayModeTests" fullname="CameraArenaPlayModeTests" classname="CameraArenaPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-27 13:02:30Z" end-time="2026-11-27 13:02:32Z" duration="2.049689" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1053" name="ArenaMode_Cleared_ReturnsToFollowingHeroes" fullname="CameraArenaPlayModeTests.ArenaMode_Cleared_ReturnsToFollowingHeroes" methodname="ArenaMode_Cleared_ReturnsToFollowingHeroes" classname="CameraArenaPlayModeTests" runstate="Runnable" seed="1123001999" result="Passed" start-time="2026-11-27 13:02:30Z" end-time="2026-11-27 13:02:31Z" duration="1.224265" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1052" name="ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall" fullname="CameraArenaPlayModeTests.ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall" methodname="ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall" classname="CameraArenaPlayModeTests" runstate="Runnable" seed="2045999245" result="Passed" start-time="2026-11-27 13:02:31Z" end-time="2026-11-27 13:02:32Z" duration="0.809737" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

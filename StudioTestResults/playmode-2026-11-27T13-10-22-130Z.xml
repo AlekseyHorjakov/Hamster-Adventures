@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 13:10:44Z" end-time="2026-11-27 13:10:46Z" duration="2,0778865">
+  <test-suite type="TestSuite" id="1046" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-11-27 13:10:44Z" end-time="2026-11-27 13:10:46Z" duration="2.077887" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1088" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-11-27 13:10:44Z" end-time="2026-11-27 13:10:46Z" duration="2.068205" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7448" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1079" name="EncounterWavesPlayModeTests" fullname="EncounterWavesPlayModeTests" classname="EncounterWavesPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-27 13:10:44Z" end-time="2026-11-27 13:10:46Z" duration="2.065684" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1081" name="LegacyEncounter_WithoutWaves_WorksAsBefore" fullname="EncounterWavesPlayModeTests.LegacyEncounter_WithoutWaves_WorksAsBefore" methodname="LegacyEncounter_WithoutWaves_WorksAsBefore" classname="EncounterWavesPlayModeTests" runstate="Runnable" seed="1689847225" result="Passed" start-time="2026-11-27 13:10:44Z" end-time="2026-11-27 13:10:45Z" duration="0.640381" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1080" name="Waves_StartNextAfterClear_GatesOpenOnlyAfterLastWave" fullname="EncounterWavesPlayModeTests.Waves_StartNextAfterClear_GatesOpenOnlyAfterLastWave" methodname="Waves_StartNextAfterClear_GatesOpenOnlyAfterLastWave" classname="EncounterWavesPlayModeTests" runstate="Runnable" seed="19260279" result="Passed" start-time="2026-11-27 13:10:45Z" end-time="2026-11-27 13:10:46Z" duration="1.408060" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

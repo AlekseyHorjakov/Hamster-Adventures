@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Failed(Child)" total="6" passed="4" failed="1" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-24 11:10:42Z" end-time="2026-11-24 11:11:04Z" duration="22,0396831">
+  <test-suite type="TestSuite" id="1014" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-11-24 11:10:42Z" end-time="2026-11-24 11:11:04Z" duration="22.039683" total="6" passed="4" failed="1" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1024" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-11-24 11:10:42Z" end-time="2026-11-24 11:11:04Z" duration="22.031275" total="6" passed="4" failed="1" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="14132" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1015" name="BossSmokePlayModeTests" fullname="BossSmokePlayModeTests" classname="BossSmokePlayModeTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-11-24 11:10:42Z" end-time="2026-11-24 11:10:52Z" duration="10.185716" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1016" name="Boss_Arena17_PhasesAnimatorAndDeath" fullname="BossSmokePlayModeTests.Boss_Arena17_PhasesAnimatorAndDeath" methodname="Boss_Arena17_PhasesAnimatorAndDeath" classname="BossSmokePlayModeTests" runstate="Runnable" seed="822389788" result="Passed" start-time="2026-11-24 11:10:42Z" end-time="2026-11-24 11:10:48Z" duration="5.938757" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Flow] t=2,66 фаза=Intro комната=1: вход в комнату 0 → 1, герои: HamsterGirl@(-21,00,1,55) Hamster@(-22,60,1,49) 
+[Flow] t=2,66 фаза=Intro комната=1: вход в комнату 0 → 1, герои: HamsterGirl@(-21,00,1,55) Hamster@(-22,60,1,49) 
+[Flow] t=2,66 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,54) Hamster@(-22,60,1,49) 
+[Flow] t=2,66 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,54) Hamster@(-22,60,1,49) 
+[Flow] t=2,94 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,54) Hamster@(-22,60,1,49) 
+[Flow] t=2,94 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,54) Hamster@(-22,60,1,49) 
+[Flow] t=3,20 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=3,20 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=3,45 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=3,45 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[BossTest] кандидат Z4A_Boss pos=(651.05, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[BossTest] кандидат Z4A_Boss pos=(651.05, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[BossTest] объект=Z4A_Boss pos=(651.05, 0.01, 0.00) max=140 current=140 phase=1 state=Chase animator=HyenaBossPhases
+[BossTest] объект=Z4A_Boss pos=(651.05, 0.01, 0.00) max=140 current=140 phase=1 state=Chase animator=HyenaBossPhases
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Flow] t=3,70 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=3,70 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[BossTest] после 50 урона: hp=90 phase=2 state=PhaseTransition animator=Boss_P2_Idle
+[BossTest] после 50 урона: hp=90 phase=2 state=PhaseTransition animator=Boss_P2_Idle
+[Flow] t=3,95 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=3,95 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=4,20 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=4,20 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=4,45 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=4,45 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=4,70 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=4,70 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=4,95 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=4,95 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Flow] t=5,20 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=5,20 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[BossTest] после второго урона: hp=40 phase=3 state=PhaseTransition animator=Boss_P3_Idle
+[BossTest] после второго урона: hp=40 phase=3 state=PhaseTransition animator=Boss_P3_Idle
+[Flow] t=5,45 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=5,45 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=5,70 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=5,70 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=5,95 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=5,95 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=6,20 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=6,20 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Audio] босс погиб → enemy_death + boss_slam
+[Audio] босс погиб → enemy_death + boss_slam
+[Flow] t=6,45 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=6,45 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=6,70 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[Flow] t=6,70 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) Hamster@(-22,60,1,48) 
+[BossTest] после добивания: hp=0 state=Dead alive=False animator=Boss_Death
+[BossTest] после добивания: hp=0 state=Dead alive=False animator=Boss_Death
+]]></output>
+        </test-case>
+        <test-case id="1017" name="Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable" fullname="BossSmokePlayModeTests.Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable" methodname="Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable" classname="BossSmokePlayModeTests" runstate="Runnable" seed="693868982" result="Failed" start-time="2026-11-24 11:10:48Z" end-time="2026-11-24 11:10:52Z" duration="4.230884" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  коридор от арены (600) до финиша (748) проходим на высоте героя, блокируют: ZoneOneEndBoundary@(748,5,12,0) size=(1,0x24,0)
+  Expected: <empty>
+  But was:  < <ZoneOneEndBoundary (UnityEngine.BoxCollider2D)> >
+]]></message>
+            <stack-trace><![CDATA[at BossSmokePlayModeTests+<Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable>d__3.MoveNext () [0x0055d] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\BossSmokePlayModeTests.cs:269
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@80f691d4262b\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Flow] t=6,78 фаза=Intro комната=1: вход в комнату 0 → 1, герои: Hamster@(-22,60,1,49) HamsterGirl@(-21,00,1,55) 
+[Flow] t=6,78 фаза=Intro комната=1: вход в комнату 0 → 1, герои: Hamster@(-22,60,1,49) HamsterGirl@(-21,00,1,55) 
+[Flow] t=6,78 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,49) HamsterGirl@(-21,00,1,55) 
+[Flow] t=6,78 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,49) HamsterGirl@(-21,00,1,55) 
+[Flow] t=7,03 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=7,03 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=7,29 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=7,29 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=7,53 фаза=Intro комната=17: вход в комнату 1 → 17, герои: Hamster@(613,50,1,60) HamsterGirl@(-21,00,1,53) 
+[Flow] t=7,53 фаза=Intro комната=17: вход в комнату 1 → 17, герои: Hamster@(613,50,1,60) HamsterGirl@(-21,00,1,53) 
+[Flow] t=7,54 фаза=Intro комната=17: снимок: Hamster@(613,50,1,60) HamsterGirl@(-21,00,1,53) 
+[Flow] t=7,54 фаза=Intro комната=17: снимок: Hamster@(613,50,1,60) HamsterGirl@(-21,00,1,53) 
+[Flow] t=7,79 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=7,79 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=8,04 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=8,04 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[BossGate] после входа героя в арену: Z3_Gate_BossEntry@611,0 active=True; Z3_Gate_BossExit@696,0 active=True
+[BossGate] после входа героя в арену: Z3_Gate_BossEntry@611,0 active=True; Z3_Gate_BossExit@696,0 active=True
+[BossTest] кандидат Z4A_Boss pos=(649.47, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[BossTest] кандидат Z4A_Boss pos=(649.47, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Flow] t=8,29 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=8,29 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=8,54 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=8,54 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=8,79 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=8,79 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=9,04 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=9,04 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Flow] t=9,29 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=9,29 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=9,54 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=9,54 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=9,79 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=9,79 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=10,04 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=10,04 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=10,29 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=10,29 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Audio] босс погиб → enemy_death + boss_slam
+[Audio] босс погиб → enemy_death + boss_slam
+[Flow] t=10,54 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=10,54 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=10,79 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=10,79 фаза=Intro комната=17: снимок: Hamster@(613,50,1,48) HamsterGirl@(-21,00,1,53) 
+[BossGate] после смерти босса: cleared=True gates=2: Z3_Gate_BossEntry@611,0 active=False; Z3_Gate_BossExit@696,0 active=False
+[BossGate] после смерти босса: cleared=True gates=2: Z3_Gate_BossEntry@611,0 active=False; Z3_Gate_BossExit@696,0 active=False
+[BossGate] сплошных коллайдеров в полосе 600..748: 1. ZoneOneEndBoundary@(748,5,12,0) size=(1,0x24,0)
+[BossGate] сплошных коллайдеров в полосе 600..748: 1. ZoneOneEndBoundary@(748,5,12,0) size=(1,0x24,0)
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1018" name="PikeLeapPlayModeTests" fullname="PikeLeapPlayModeTests" classname="PikeLeapPlayModeTests" runstate="Runnable" testcasecount="1" result="Skipped" label="Ignored" start-time="2026-11-24 11:10:52Z" end-time="2026-11-24 11:10:52Z" duration="0.002496" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-case id="1019" name="Pike_TakesHalfHealth_FromHeroInCrossing" fullname="PikeLeapPlayModeTests.Pike_TakesHalfHealth_FromHeroInCrossing" methodname="Pike_TakesHalfHealth_FromHeroInCrossing" classname="PikeLeapPlayModeTests" runstate="Ignored" seed="1393126950" result="Skipped" label="Ignored" start-time="2026-11-24 11:10:52Z" end-time="2026-11-24 11:10:52Z" duration="0.000179" asserts="0">
+          <properties>
+            <property name="_SKIPREASON" value="Игнорируется по GD-009: щука отключена в игре до отдельного решения Game Director (объект Pike_CrossingGap выключен). Тест вернуть в прогон, когда щуку включат снова." />
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+          </properties>
+          <reason>
+            <message><![CDATA[Игнорируется по GD-009: щука отключена в игре до отдельного решения Game Director (объект Pike_CrossingGap выключен). Тест вернуть в прогон, когда щуку включат снова.]]></message>
+          </reason>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1020" name="Zone1PlayModeTests" fullname="Zone1PlayModeTests" classname="Zone1PlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-24 11:10:52Z" end-time="2026-11-24 11:11:04Z" duration="11.841026" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1021" name="ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd" fullname="Zone1PlayModeTests.ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd" methodname="ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd" classname="Zone1PlayModeTests" runstate="Runnable" seed="1902117528" result="Passed" start-time="2026-11-24 11:10:52Z" end-time="2026-11-24 11:11:03Z" duration="10.451875" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Flow] t=11,02 фаза=Intro комната=1: вход в комнату 0 → 1, герои: Hamster@(-22,60,1,49) HamsterGirl@(-21,00,1,55) 
+[Flow] t=11,02 фаза=Intro комната=1: вход в комнату 0 → 1, герои: Hamster@(-22,60,1,49) HamsterGirl@(-21,00,1,55) 
+[Flow] t=11,02 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,49) HamsterGirl@(-21,00,1,55) 
+[Flow] t=11,02 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,49) HamsterGirl@(-21,00,1,55) 
+[Flow] t=11,28 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=11,28 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=11,53 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=11,53 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=11,78 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=11,78 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=12,03 фаза=Intro комната=1: снимок: Hamster@(-17,69,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=12,03 фаза=Intro комната=1: снимок: Hamster@(-17,69,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=12,05 фаза=Intro комната=2: вход в комнату 1 → 2, герои: Hamster@(48,80,1,20) HamsterGirl@(-21,00,1,53) 
+[Flow] t=12,05 фаза=Intro комната=2: вход в комнату 1 → 2, герои: Hamster@(48,80,1,20) HamsterGirl@(-21,00,1,53) 
+[Flow] t=12,06 фаза=Intro комната=2: контактная смена отклонена: комната 1 не содержит ведущего героя (leadX=48,93, границы -29,00..48,00)
+[Flow] t=12,06 фаза=Intro комната=2: контактная смена отклонена: комната 1 не содержит ведущего героя (leadX=48,93, границы -29,00..48,00)
+[Flow] t=12,28 фаза=Intro комната=2: снимок: Hamster@(48,98,1,48) HamsterGirl@(45,00,1,20) 
+[Flow] t=12,28 фаза=Intro комната=2: снимок: Hamster@(48,98,1,48) HamsterGirl@(45,00,1,20) 
+[Flow] t=12,28 фаза=Intro комната=1: вход в комнату 2 → 1, герои: Hamster@(47,20,1,20) HamsterGirl@(45,00,1,21) 
+[Flow] t=12,28 фаза=Intro комната=1: вход в комнату 2 → 1, герои: Hamster@(47,20,1,20) HamsterGirl@(45,00,1,21) 
+[Flow] t=12,53 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=12,53 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=12,78 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=12,78 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=13,03 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=13,03 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=13,28 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=13,28 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=13,53 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=13,53 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=13,78 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=13,78 фаза=Intro комната=1: снимок: Hamster@(47,10,1,48) HamsterGirl@(45,00,1,53) 
+[Zone1Test] back camera=(34.66, 2.00, -10.00) size=10,00142 aspect=1,333333 hamsterView=(0.97, 0.47, 10.00) girlView=(0.89, 0.48, 10.00)
+[Zone1Test] back camera=(34.66, 2.00, -10.00) size=10,00142 aspect=1,333333 hamsterView=(0.97, 0.47, 10.00) girlView=(0.89, 0.48, 10.00)
+[Flow] t=13,80 фаза=Intro комната=2: вход в комнату 1 → 2, герои: Hamster@(48,80,1,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=13,80 фаза=Intro комната=2: вход в комнату 1 → 2, герои: Hamster@(48,80,1,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,02 фаза=Intro комната=3: вход в комнату 2 → 3, герои: Hamster@(84,80,1,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,02 фаза=Intro комната=3: вход в комнату 2 → 3, герои: Hamster@(84,80,1,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,03 фаза=Intro комната=3: снимок: Hamster@(84,80,1,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,03 фаза=Intro комната=3: снимок: Hamster@(84,80,1,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,04 фаза=Intro комната=3: контактная смена отклонена: комната 2 не содержит ведущего героя (leadX=84,93, границы 48,00..84,00)
+[Flow] t=14,04 фаза=Intro комната=3: контактная смена отклонена: комната 2 не содержит ведущего героя (leadX=84,93, границы 48,00..84,00)
+[Flow] t=14,24 фаза=Intro комната=4: вход в комнату 3 → 4, герои: Hamster@(122,80,3,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,24 фаза=Intro комната=4: вход в комнату 3 → 4, герои: Hamster@(122,80,3,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,26 фаза=Intro комната=4: контактная смена отклонена: комната 3 не содержит ведущего героя (leadX=122,80, границы 84,00..122,00)
+[Flow] t=14,26 фаза=Intro комната=4: контактная смена отклонена: комната 3 не содержит ведущего героя (leadX=122,80, границы 84,00..122,00)
+[Flow] t=14,28 фаза=Intro комната=4: снимок: Hamster@(122,80,3,42) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,28 фаза=Intro комната=4: снимок: Hamster@(122,80,3,42) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,53 фаза=Intro комната=4: снимок: Hamster@(123,60,4,92) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,53 фаза=Intro комната=4: снимок: Hamster@(123,60,4,92) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,78 фаза=Intro комната=4: снимок: Hamster@(123,60,4,07) HamsterGirl@(45,00,1,53) 
+[Flow] t=14,78 фаза=Intro комната=4: снимок: Hamster@(123,60,4,07) HamsterGirl@(45,00,1,53) 
+[Flow] t=15,03 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=15,03 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=15,29 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=15,29 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=15,54 фаза=Intro комната=4: снимок: Hamster@(123,60,3,45) HamsterGirl@(45,00,1,53) 
+[Flow] t=15,54 фаза=Intro комната=4: снимок: Hamster@(123,60,3,45) HamsterGirl@(45,00,1,53) 
+[Flow] t=15,79 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=15,79 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,04 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,04 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,29 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,29 фаза=Intro комната=4: снимок: Hamster@(123,60,3,48) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,31 фаза=Intro комната=5: вход в комнату 4 → 5, герои: Hamster@(160,80,3,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,31 фаза=Intro комната=5: вход в комнату 4 → 5, герои: Hamster@(160,80,3,20) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,32 фаза=Intro комната=5: контактная смена отклонена: комната 4 не содержит ведущего героя (leadX=160,93, границы 122,00..160,00)
+[Flow] t=16,32 фаза=Intro комната=5: контактная смена отклонена: комната 4 не содержит ведущего героя (leadX=160,93, границы 122,00..160,00)
+[Flow] t=16,54 фаза=Intro комната=5: снимок: Hamster@(178,00,7,00) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,54 фаза=Intro комната=5: снимок: Hamster@(178,00,7,00) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,79 фаза=Intro комната=5: снимок: Hamster@(178,00,5,72) HamsterGirl@(45,00,1,53) 
+[Flow] t=16,79 фаза=Intro комната=5: снимок: Hamster@(178,00,5,72) HamsterGirl@(45,00,1,53) 
+[Flow] t=17,04 фаза=Intro комната=5: снимок: Hamster@(178,00,4,08) HamsterGirl@(45,00,1,53) 
+[Flow] t=17,04 фаза=Intro комната=5: снимок: Hamster@(178,00,4,08) HamsterGirl@(45,00,1,53) 
+[Flow] t=17,29 фаза=Intro комната=5: снимок: Hamster@(178,00,4,08) HamsterGirl@(45,00,1,53) 
+[Flow] t=17,29 фаза=Intro комната=5: снимок: Hamster@(178,00,4,08) HamsterGirl@(45,00,1,53) 
+[Flow] t=17,54 фаза=Intro комната=5: снимок: Hamster@(178,00,4,08) HamsterGirl@(45,00,1,53) 
+[Flow] t=17,54 фаза=Intro комната=5: снимок: Hamster@(178,00,4,08) HamsterGirl@(45,00,1,53) 
+[Flow] t=17,79 фаза=Intro комната=5: снимок: Hamster@(166,00,3,48) HamsterGirl@(198,00,3,53) 
+[Flow] t=17,79 фаза=Intro комната=5: снимок: Hamster@(166,00,3,48) HamsterGirl@(198,00,3,53) 
+[Flow] t=18,04 фаза=Intro комната=5: снимок: Hamster@(166,00,3,48) HamsterGirl@(198,00,3,53) 
+[Flow] t=18,04 фаза=Intro комната=5: снимок: Hamster@(166,00,3,48) HamsterGirl@(198,00,3,53) 
+[Flow] t=18,29 фаза=Intro комната=5: снимок: Hamster@(105,00,0,50) HamsterGirl@(198,00,3,53) 
+[Flow] t=18,29 фаза=Intro комната=5: снимок: Hamster@(105,00,0,50) HamsterGirl@(198,00,3,53) 
+[Flow] t=18,54 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=18,54 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=18,79 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=18,79 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=19,04 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=19,04 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=19,29 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=19,29 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=19,54 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=19,54 фаза=Intro комната=5: снимок: Hamster@(105,00,-0,10) HamsterGirl@(198,00,3,53) 
+[Flow] t=19,79 фаза=Intro комната=5: снимок: Hamster@(180,00,-3,02) HamsterGirl@(198,00,3,53) 
+[Flow] t=19,79 фаза=Intro комната=5: снимок: Hamster@(180,00,-3,02) HamsterGirl@(198,00,3,53) 
+[Flow] t=20,04 фаза=Intro комната=5: снимок: Hamster@(180,00,-3,02) HamsterGirl@(198,00,3,53) 
+[Flow] t=20,04 фаза=Intro комната=5: снимок: Hamster@(180,00,-3,02) HamsterGirl@(198,00,3,53) 
+[Flow] t=20,29 фаза=Intro комната=1: вход в комнату 5 → 1, герои: Hamster@(-17,69,1,40) HamsterGirl@(-21,00,1,53) 
+[Flow] t=20,29 фаза=Intro комната=1: вход в комнату 5 → 1, герои: Hamster@(-17,69,1,40) HamsterGirl@(-21,00,1,53) 
+[Flow] t=20,29 фаза=Intro комната=1: респаун пары на чекпоинт: Hamster@(-17,69,1,40) HamsterGirl@(-21,00,1,53) 
+[Flow] t=20,29 фаза=Intro комната=1: респаун пары на чекпоинт: Hamster@(-17,69,1,40) HamsterGirl@(-21,00,1,53) 
+[Flow] t=20,29 фаза=Intro комната=1: снимок: Hamster@(-17,69,1,40) HamsterGirl@(-21,00,1,53) 
+[Flow] t=20,29 фаза=Intro комната=1: снимок: Hamster@(-17,69,1,40) HamsterGirl@(-21,00,1,53) 
+[Flow] t=20,54 фаза=Intro комната=1: снимок: Hamster@(-17,69,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=20,54 фаза=Intro комната=1: снимок: Hamster@(-17,69,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=20,80 фаза=Intro комната=1: снимок: Hamster@(-17,69,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=20,80 фаза=Intro комната=1: снимок: Hamster@(-17,69,1,48) HamsterGirl@(-21,00,1,53) 
+[Flow] t=21,04 фаза=Intro комната=5: вход в комнату 1 → 5, герои: Hamster@(201,40,5,50) HamsterGirl@(-21,00,1,53) 
+[Flow] t=21,04 фаза=Intro комната=5: вход в комнату 1 → 5, герои: Hamster@(201,40,5,50) HamsterGirl@(-21,00,1,53) 
+[Flow] t=21,05 фаза=Intro комната=5: снимок: Hamster@(201,40,5,50) HamsterGirl@(-21,00,1,53) 
+[Flow] t=21,05 фаза=Intro комната=5: снимок: Hamster@(201,40,5,50) HamsterGirl@(-21,00,1,53) 
+[Flow] t=21,06 фаза=Intro комната=5: контактная смена отклонена: комната 6 не содержит ведущего героя (leadX=201,40, границы 202,00..238,00)
+[Flow] t=21,06 фаза=Intro комната=5: контактная смена отклонена: комната 6 не содержит ведущего героя (leadX=201,40, границы 202,00..238,00)
+[Flow] t=21,30 фаза=Intro комната=5: снимок: Hamster@(201,40,4,33) HamsterGirl@(-21,00,1,53) 
+[Flow] t=21,30 фаза=Intro комната=5: снимок: Hamster@(201,40,4,33) HamsterGirl@(-21,00,1,53) 
+]]></output>
+        </test-case>
+        <test-case id="1023" name="ZoneOne_SoloGirl_StartsInCamp" fullname="Zone1PlayModeTests.ZoneOne_SoloGirl_StartsInCamp" methodname="ZoneOne_SoloGirl_StartsInCamp" classname="Zone1PlayModeTests" runstate="Runnable" seed="57544042" result="Passed" start-time="2026-11-24 11:11:03Z" end-time="2026-11-24 11:11:04Z" duration="0.692052" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Flow] t=21,47 фаза=Intro комната=1: вход в комнату 0 → 1, герои: HamsterGirl@(-21,00,1,55) 
+[Flow] t=21,47 фаза=Intro комната=1: вход в комнату 0 → 1, герои: HamsterGirl@(-21,00,1,55) 
+[Flow] t=21,47 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,55) 
+[Flow] t=21,47 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,55) 
+[Flow] t=21,72 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) 
+[Flow] t=21,72 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) 
+[Flow] t=21,97 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) 
+[Flow] t=21,97 фаза=Intro комната=1: снимок: HamsterGirl@(-21,00,1,53) 
+]]></output>
+        </test-case>
+        <test-case id="1022" name="ZoneOne_SoloHamster_StartsInCamp" fullname="Zone1PlayModeTests.ZoneOne_SoloHamster_StartsInCamp" methodname="ZoneOne_SoloHamster_StartsInCamp" classname="Zone1PlayModeTests" runstate="Runnable" seed="1394297859" result="Passed" start-time="2026-11-24 11:11:04Z" end-time="2026-11-24 11:11:04Z" duration="0.693970" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Flow] t=22,16 фаза=Intro комната=1: вход в комнату 0 → 1, герои: Hamster@(-22,60,1,49) 
+[Flow] t=22,16 фаза=Intro комната=1: вход в комнату 0 → 1, герои: Hamster@(-22,60,1,49) 
+[Flow] t=22,16 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,49) 
+[Flow] t=22,16 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,49) 
+[Flow] t=22,41 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) 
+[Flow] t=22,41 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) 
+[Flow] t=22,67 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) 
+[Flow] t=22,67 фаза=Intro комната=1: снимок: Hamster@(-22,60,1,48) 
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

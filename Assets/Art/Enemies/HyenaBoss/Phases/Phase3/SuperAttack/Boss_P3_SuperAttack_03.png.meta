@@ -3,14 +3,8 @@ guid: ca4e520f9b6d96949aaa5b18fb2e32ad
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2369502860550691425
-    second: Boss_P3_SuperAttack_03_0
-  - first:
-      213: 7130340143423073610
-    second: Boss_P3_SuperAttack_03_1
-  - first:
-      213: -2085517801418628928
-    second: Boss_P3_SuperAttack_03_2
+      213: -4242593917150041741
+    second: Boss_P1_Idle_01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -121,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Boss_P3_SuperAttack_03_0
+      name: Boss_P1_Idle_01_0
       rect:
         serializedVersion: 2
-        x: 14
+        x: 4
         y: 0
-        width: 341
-        height: 302
+        width: 177
+        height: 265
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -136,52 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 16a55692c4a22e020800000000000000
-      internalID: 2369502860550691425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss_P3_SuperAttack_03_1
-      rect:
-        serializedVersion: 2
-        x: 390
-        y: 162
-        width: 10
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a4da070159e04f260800000000000000
-      internalID: 7130340143423073610
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss_P3_SuperAttack_03_2
-      rect:
-        serializedVersion: 2
-        x: 392
-        y: 67
-        width: 8
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0c060b1fb90ce03e0800000000000000
-      internalID: -2085517801418628928
+      spriteID: 379e9028f474f15c0800000000000000
+      internalID: -4242593917150041741
       vertices: []
       indices: 
       edges: []
@@ -200,9 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Boss_P3_SuperAttack_03_0: 2369502860550691425
-      Boss_P3_SuperAttack_03_1: 7130340143423073610
-      Boss_P3_SuperAttack_03_2: -2085517801418628928
+      Boss_P1_Idle_01_0: -4242593917150041741
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

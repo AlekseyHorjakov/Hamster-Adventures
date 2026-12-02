@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 12:48:47Z" end-time="2026-11-27 12:48:47Z" duration="0,4587922">
+  <test-suite type="TestSuite" id="1035" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-11-27 12:48:47Z" end-time="2026-11-27 12:48:47Z" duration="0.458792" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1066" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-11-27 12:48:47Z" end-time="2026-11-27 12:48:47Z" duration="0.450943" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14248" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1056" name="DepthSorterPlayModeTests" fullname="DepthSorterPlayModeTests" classname="DepthSorterPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-27 12:48:47Z" end-time="2026-11-27 12:48:47Z" duration="0.448971" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1057" name="DepthSorter_FartherCharacter_DrawsBehind_NearerOnTop" fullname="DepthSorterPlayModeTests.DepthSorter_FartherCharacter_DrawsBehind_NearerOnTop" methodname="DepthSorter_FartherCharacter_DrawsBehind_NearerOnTop" classname="DepthSorterPlayModeTests" runstate="Runnable" seed="1086295204" result="Passed" start-time="2026-11-27 12:48:47Z" end-time="2026-11-27 12:48:47Z" duration="0.227012" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1058" name="DepthSorter_Platformer_KeepsPrefabSortingOrder" fullname="DepthSorterPlayModeTests.DepthSorter_Platformer_KeepsPrefabSortingOrder" methodname="DepthSorter_Platformer_KeepsPrefabSortingOrder" classname="DepthSorterPlayModeTests" runstate="Runnable" seed="104174309" result="Passed" start-time="2026-11-27 12:48:47Z" end-time="2026-11-27 12:48:47Z" duration="0.204108" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1059" name="Prefabs_OfAllCharacters_HaveDepthSorterComponent" fullname="DepthSorterPlayModeTests.Prefabs_OfAllCharacters_HaveDepthSorterComponent" methodname="Prefabs_OfAllCharacters_HaveDepthSorterComponent" classname="DepthSorterPlayModeTests" runstate="Runnable" seed="1916733805" result="Passed" start-time="2026-11-27 12:48:47Z" end-time="2026-11-27 12:48:47Z" duration="0.003937" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

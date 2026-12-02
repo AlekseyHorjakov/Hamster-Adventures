@@ -1,0 +1,194 @@
+# ASSET_CATALOG — каталог библиотеки ассетов
+
+> Документ ведёт **Art Director**. Машинный каталог: `C:\Users\Алексей\.dsh\unity-dev-team\assets\asset-catalog.json`.
+> Сканирование: **2026-11-24T08:18:34Z** (`studio_asset_scan`, force, задача T-0016); изображений: **1198**; папок: **92**; ошибок чтения: **0**; групп дублей по sha256: **24**. Доказательство: `ev-mwufar3y-00wv3h`.
+> **Актуальность каталога (ФАКТ, T-0022):** каталог **пересканирован** после ассетов T-0014 — 1175 → **1198** изображений (+23 PNG), 87 → 92 папки, дублей по-прежнему 24 группы. Утверждение «`ASSET_CATALOG` не пересканирован» (BUG-014) относится к документу `Docs/LEVEL1_ASSEMBLY_PLAN.md` §1 G1 и §7 п.10, где оно было верно на момент его написания; в этом файле актуальные числа — в этой строке. Пересчёт `Get-FileHash` вручную: 1198 файлов → 1174 уникальных хеша → 24 группы.
+> ⚠️ ВАЖНО (ФАКТ): `studio_asset_scan` **перезаписывает** этот файл машинной сводкой и стирает ручные разделы Art Director. Раздел «Анализ Art Director» восстановлен и обновлён вручную после скана 2026-11-24T08:18:34Z. При следующем сканировании его придётся восстанавливать снова — учитывать при планировании.
+> ⚠️ ВАЖНО (ФАКТ, инцидент T-0022): batch-открытие Unity (прогон StudioCapture 11:18:15) **нормализовало `.meta`** новых ассетов (`alignment` 9→0, `textureCompression` 0→2). Правки откочены Tech Lead к HEAD. Данные по импорту в этом документе сняты **после** откáта; перед любым сканом/сборкой проверять `git status -- Assets/**/*.meta`.
+
+## Категории (авто-классификация сканера)
+
+| Категория | Изображений | Примеры путей |
+| --- | ---: | --- |
+| Ground / Terrain | 49 | `Assets/Art/Combat/Ground.png`<br>`Assets/Art/Hamster/ChargeGround/Hamster_ChargeGround_01.png`<br>`Assets/Art/Hamster/ChargeGround/Hamster_ChargeGround_02.png`<br>`Assets/Art/Hamster/ChargeGround/Hamster_ChargeGround_03.png`<br>`Assets/Art/Hamster/ChargeGround/Hamster_ChargeGround_04.png`<br>`Assets/Art/HamsterGirl/ChargeGround/Girl_ChargeGround_01.png` |
+| Grass / Vegetation | 15 | `Assets/Art/Level01/ModularSlices/CampLantern_Cage.png`<br>`Assets/Art/Level01/ModularSlices/CampLantern_Classic.png`<br>`Assets/Art/Level01/ModularSlices/CampLantern_Glow.png`<br>`Assets/Art/Level01/ModularSlices/CampLantern_Red.png`<br>`Assets/Art/Level01/ModularSlices/GroundEdge_GrassStrip_A.png`<br>`Assets/Art/Level01/ModularSlices/GroundEdge_GrassStrip_B.png` |
+| Trees | 27 | `Assets/Art/Level01/ModularSlices/ForestBush_Fixed.png`<br>`Assets/Art/Level01/ModularSlices/ForestBush.png`<br>`Assets/Art/Level01/ModularSlices/ForestMatte.png`<br>`Assets/Art/Level01/ModularSlices/ForestTree_Large.png`<br>`Assets/Art/Level01/ModularSlices/ForestTree_Mossy.png`<br>`Assets/Art/Level01/ModularSlices/Tree_Apple.png` |
+| Rocks | 26 | `Assets/Art/Level01/Decorations/Pebbles_01.png`<br>`Assets/Art/Level01/Decorations/Pebbles_02.png`<br>`Assets/Art/Level01/ModularSlices/Barrel_Debris.png`<br>`Assets/Art/Level01/ModularSlices/CampStoneBench.png`<br>`Assets/Art/Level01/ModularSlices/Cliff_Chunk_A.png`<br>`Assets/Art/Level01/ModularSlices/Cliff_Chunk_B.png` |
+| Water | 326 | `Assets/Art/Level01/ModularSlices/CampStump_Seat.png`<br>`Assets/Art/Level01/ModularSlices/Ground_Seam_Patch.png`<br>`Assets/Art/Level01/ModularSlices/LakeWater.png`<br>`Assets/Art/Level01/ModularSlices/Shore_Row_A.png`<br>`Assets/Art/Level01/ModularSlices/Water_Block.png`<br>`Assets/Art/Level01/ModularSlices/Water_Patch_A.png` |
+| Plants | 0 |  |
+| Props | 39 | `Assets/Art/Level01/Coins/Coin_01.png` … `Coin_08.png`, `Reward_Acorn_01..06`, `Barrel/Crate_*`, `Prop_*` |
+| Decorations | 0 |  |
+| Background | 4 | `Assets/Art/UI/MainMenu/MainMenu_Background.png`<br>`Assets/Resources/Level01/Mountains.png`<br>`Assets/Resources/Level01/Sky.png`<br>`Assets/Art/HamsterGirl/Hamster_Girl_NoBackground.png` |
+| Foreground | 1 | `Assets/Resources/Level01/Foreground.png` |
+| Architecture | 69 | `Assets/Art/Level01/ModularSlices/Bridge_*`, `Camp*`, `Checkpoint_Campfire_*`, `WoodDock_*` |
+| Effects | 130 | `Assets/Art/Combat/HitSpark.png`<br>`Assets/Art/Level01/ModularSources/VFX/BossSlam_Telegraph.png`<br>`Assets/Art/Level01/ModularSources/VFX/LandingDust.png`<br>`Assets/Art/VFX/DizzyStars/DizzyStars_01..08.png`<br>`Assets/Art/VFX/Halo/Halo_Warm_01.png`, `Halo_Cool_01.png` |
+| Other | 512 | `Assets/Art/Combat/Dummy.png`<br>`Assets/Art/Enemies/Hyena/**`, `Assets/Art/Enemies/HyenaBoss/**`, `Assets/Art/Enemies/Pike/**`, `Assets/Art/Hamster/**`, `Assets/Art/HamsterGirl/**` |
+
+**ФАКТ — ограничение авто-классификации:** категории в этой таблице сканер выводит из имени файла, а **не из папки**. Поэтому:
+- `Plants` и `Decorations` показывают **0**, хотя папки `Assets/Art/Level01/Plants` (7 PNG) и `Assets/Art/Level01/Decorations` (2 PNG) существуют и файлы на диске есть — сканер разложил их в `Grass / Vegetation` (пучки травы, цветы), `Trees` (листья) и `Rocks` (камешки);
+- в `Ground / Terrain` попали кадры анимации персонажей (`Hamster/ChargeGround`, `HamsterGirl/ChargeGround`) — они не рельеф;
+- в `Grass / Vegetation` попали 4 фонаря (`CampLantern_*`) — это пропы;
+- `Water 326` включает `CampStump_Seat.png`, `Ground_Seam_Patch.png` — не вода.
+**Правило:** источник истины по составу — **папки** `Assets/Art/**`, а не категории сканера. Колонка «Категория» в `studio_asset_catalog` для поиска годится, для инвентаризации — нет.
+
+## Папки (крупнейшие)
+
+| Папка | Файлов |
+| --- | ---: |
+| `Art/Level01/WaterSlices` | 293 |
+| `Art/Level01/ModularSlices` | 174 |
+| `VFX/Art/ChargeVFX` | 50 |
+| `Art/Hamster/Super/Normalized` | 39 |
+| `Art/Enemies/HyenaBoss/Frames` | 30 |
+| `Art/Enemies/HyenaBoss/Source` | 18 |
+| `Art/HamsterGirl/SingIdle` | 16 |
+| `Resources/Level01` | 16 (+ `Zone1/UI` 2) |
+| `Resources/VFX/GirlLightning` | 15 |
+| `VFX/Art/GirlLightningVFX` | 15 |
+| `Art/Enemies/Hyena/Idle` | 6 (новые, T-0014) |
+| `Art/Level01/Plants` | 7 (новые, T-0014) |
+| `Art/Level01/Decorations` | 2 (новые, T-0014) |
+| `Art/Level01/Hazards` | 2 (новые, T-0014) |
+| `Art/VFX/Halo` | 2 (новые, T-0014) |
+
+## Дубликаты (одинаковый sha256) — 24 группы
+
+- 6 групп: `Assets/Art/Enemies/HyenaBoss/Phases/Phase3/Death/Boss_P3_Death_01..06.png` == `.../Phase3/Hit/Boss_P3_Hit_07..12.png` (кадры смерти = кадры удара).
+- 15 групп: `Assets/Resources/VFX/GirlLightning/lightning_01..15.png` == `Assets/VFX/Art/GirlLightningVFX/lightning_01..15.png` (в списке ниже показаны 01–11 — ограничение вывода; группы 12–15 подтверждены пересчётом sha256: 1198 файлов → 1174 уникальных хеша, 24 группы).
+- 3 группы UI: `Assets/Art/Level01/ModularSources/UI/InteractPrompt.png` == `Assets/Resources/Level01/Zone1/UI/InteractPrompt.png`; `.../UI/RoomTitle_Ribbon.png` == `Assets/Resources/Level01/Zone1/UI/RoomTitle_Ribbon.png`; `Assets/Art/UI/MainMenu/MainMenu_Signboard.png` == `Assets/Resources/UI/PauseMenu_Signboard.png`.
+- **ФАКТ-проверка 2026-11-24 (T-0016):** пересчёт `Get-FileHash SHA256` по всем 1198 PNG → 1174 уникальных, 24 группы дублей. **23 новых файла T-0014 дублей не имеют** (23 уникальных хеша, ни одного совпадения с библиотекой).
+
+## Непригодные и рискованные ассеты (решение Art Director)
+
+| Файл | Что не так | Вердикт |
+| --- | --- | --- |
+| `Assets/Art/Level01/ModularSlices/WaterDeep.png` (**64×64 px, 184 B**) | замер палитры двумя методами (GetPixel + LockBits): **все 4096 пикселей = `#0890C4`**, один уникальный цвет — плоская заливка, а не текстура воды | НЕ использовать как поверхность воды; только как цветовой fill под водой при крайней нужде. **Поправка T-0022 (BUG-008):** ранее был указан путь в `Assets/Resources/Level01/` — такого файла в проекте нет; единственный `WaterDeep.png` лежит в `ModularSlices`. **Поправка T-0025 (BUG-016):** ранее цвет был записан как `#0C9CCC` — это центр бина квантования 24 шага; точное значение `#0890C4` |
+| `Assets/Art/Combat/Ground.png`, `Assets/Art/Level01/ModularSlices/ForestMatte.png` | плоские заливки/заглушки (`#9C5424`+`#9CCC0C`; 64×64 зелёный прямоугольник) | НЕ декор; только техническая заглушка |
+| `Assets/Resources/Level01/Ground.png` (2172×530) | легаси-полоса земли из ранней сборки, крупные камни/корни в масштабе не совпадают с `ModularSlices` (PPU 100, тайл 14 unit) | не ставить в новые комнаты; оставить как архив |
+| `Assets/Art/Level01/ModularSlices/ForestBush.png` vs `ForestBush_Fixed.png` | одна композиция в разных кропах/разрешениях (1024×512 и 2172×724) | использовать `_Fixed`; `ForestBush` — источник |
+| `ForestTree_Large.png` (ModularSlices) vs `ModularSources/Props/ForestTree_Large_01.png`; `ForestTree_Mossy.png` в двух папках | визуальные дубли при разных именах | брать из `ModularSlices` (нарезано и импортировано), `ModularSources` — источник |
+| `Assets/Art/Level01/Hazards/Trap_Spikes_Up.png` | контраст тела `#848484`: к `Ground_Tile` `#9C3C0C` = **1.83:1**, к почве панорамы `#845424` = **1.71:1**, к траве `#9CB40C` = **1.59:1**, к `#B4CC0C` = 2.06:1, к `#6C840C` = 1.14:1 — ниже нормы 3:1 (все значения воспроизводимы, фон указан) | требует доработки (см. `ART_DIRECTION` §8 П.2): сначала нарезка `ModularSources/Structures/WoodStructures_Set.png`, рисование — только если нарезка не даёт ≥3:1; `#3C3C3C` запрещён |
+| `Assets/Art/Enemies/Hyena/Idle/Hyena_Idle_01..06.png` | производные от `Hyena_Run_05`, поза бегущая (задняя лапа поднята) | НЕ Idle; допустимы только как заглушка с записью в `BUG_TRACKER` |
+
+## Состав библиотеки по папкам (ФАКТ — имена проверены на диске 2026-11-24)
+
+**`Assets/Art/Level01/ModularSlices` (174 PNG)** — рабочий модульный набор уровня:
+`Barrel_Broken/Cracked/Intact`, `Barrel_Debris`, `Bridge_Boards_01`, `Bridge_Long_01/02`, `Bridge_Patch_01..05`, `Bridge_Post_01..03`, `Bridge_Rope_01/02`, `Bridge_Section_01..03`, `CampAxe`, `CampBackpack_Blue/Brown/Green`, `CampBanner_Paw`, `CampBarrel_Prop`, `CampBedroll_Blue/Green`, `CampBench`, `CampBook`, `CampCauldron`, `CampChair_Folding/Wood`, `CampChest_Red/Wood`, `CampCrate`, `Campfire_Flame_01..06`, `Campfire_Grill`, `Campfire_Tripod_A/B`, `CampLantern_Cage/Classic/Glow/Red`, `CampLogBench`, `CampMug`, `CampPot_Blue/Iron`, `CampScrolls`, `CampStoneBench`, `CampStump_Seat`, `CampTable_Long/Map/Round`, `CampTarp_Blue/Cream/Red`, `CampTent_Beige/Blue/Green/Red`, `Checkpoint_Campfire_Lit/Unlit`, `Cliff_Chunk_A/B/C`, `Cliff_Small_A/B`, `Crate_Broken/Cracked/Intact`, `Crate_Debris`, `ForestBush`, `ForestBush_Fixed`, `ForestMatte`, `ForestTree_Large`, `ForestTree_Mossy`, `Ground_Cap_Left/Right`, `Ground_Seam_Patch`, `Ground_SingleLayer`, `Ground_Soil_Tile`, `Ground_Tile`, `GroundEdge_CliffA..E`, `GroundEdge_EndShort/EndSoft/EndTiny`, `GroundEdge_GrassStrip_A/B`, `GroundEdge_SlopeA/B`, `GroundFill_Tile`, `GroundTile_Long`, `LakeWater`, `Pit_Inner`, `Pit_U_Wide_A/B`, `PitFloor`, `Platform_End_A..D`, `Platform_Long_A/B`, `Platform_Medium_A/B`, `Platform_Small_A/B/C`, `Platform_Wide_A/B/C`, `Prop_Fern`, `Prop_Flowers`, `Prop_Grass`, `Prop_Lantern`, `Prop_Log`, `Prop_Mushroom`, `Prop_Rock`, `Prop_Sign`, `Prop_Stump`, `Reward_Acorn_01..06`, `Shadow_Soft`, `Shore_Row_A`, `Slope_Down`, `Slope_Up`, `Soil_Strata`, `SteppingStone_01..08`, `Tree_Apple/Autumn/Birch/Birch_02/Birch_03/Bonsai/Dead/Fir/FloweringGreen/Oak/OldHollow/Palm/Sakura/Willow`, `Water_Block`, `Water_Patch_A..D`, `Water_Wave_Thin`, `WaterDeep`, `Waterfall_A`, `Waterfall_Column`, `WaterShore_Edge`, `WaterSurface_Tile`.
+
+**`Assets/Art/Level01/WaterSlices` (293 PNG)** — анимационные наборы и слайсы воды:
+`Cascade_1_01..06`, `Cascade_2_01..06`, `Cascade_3_01..06` (18), `Fall_01..04` (4), `LakeBackdrop_Fade` (1), `Lily_01..03` (3), `Mist_01..27` (27), `Reed_01..03` (3), `ReedRock_01..03` (3), `RiverRock_01..16` (16), `Seabed_01..03` (3), `Shore_01..27` (27), `ShoreEdge_01..03` (3), `Splash1_*` (49), `Splash2_*` (39), `SplashHit_*` (20), `Stone_01..26` (26), `Underwater_01` (1), `Water_01..22` (22), `WaterPlant_01..28` (28).
+**ФАКТ (новое, ранее не отмечено):** в библиотеке **106 кадров брызг** (`Splash1/Splash2/SplashHit`) и **27 кадров тумана** (`Mist`) — этого достаточно для водопада и переправы без новых ассетов.
+
+**`Assets/Art/Level01/ModularSources` (43 PNG)** — исходники-листы (НЕ ставить в сцену, это нарезка):
+`Bridge/BrokenBridge_Set`, `Ground/GroundEdge_Set`, `Ground/GroundSingleLayer_Source_02`, `Ground/PlatformTiles_Bright_02`, `Ground/RockGround_Set`, `Interactables/BreakableBarrel`, `Interactables/BreakableCrate`, `Interactables/Campfire_Set`, `Interactables/Checkpoint_Campfire`, `Interactables/Reward_Acorn`, `Interactables/Reward_Coin`, `Platforms/FloatingPlatform_Set`, `Platforms/WoodDock_Set_01/02`, `Props/CampProps_Set_02`, `Props/ForestBush_Foreground(_Fixed)`, `Props/ForestTree_Large_01`, `Props/ForestTree_Mossy`, `Props/MossyCliffs_Set`, `Props/Trees_Set_02`, `Structures/WoodStructures_Set`, `UI/BossHealth_Frame`, `UI/InteractPrompt`, `UI/RoomTitle_Ribbon`, `VFX/BossSlam_Telegraph`, `VFX/LandingDust`, `VFX/TrapDebris`, `VFX/WaterSplash_Hit`, `VFX/WaterSplash_Set_01/02`, `Water/LilyPad_Set`, `Water/Reeds_Cattails_Set`, `Water/Reeds_Rocks_Set`, `Water/RiverRocks_Set`, `Water/Seabed_Set`, `Water/ShoreTiles_Set`, `Water/StonePaths_Water_Set`, `Water/UnderwaterFloor`, `Water/Waterfall_Column`, `Water/WaterRocksPlants_Set`, `Water/WaterShore_Edge`, `Water/WaterSurface_Tile`.
+
+**`Assets/Resources/Level01` (16 + 2 UI)** — панорамы параллакса и крупные объекты:
+`ArenaFence` 1435×814, `Boss` 1119×1102, `Camp` 1774×887, `CampSeamBush` 500×320, `CampSeamTree` 594×660, `CampWorld` 1766×794, `DirtFill` 560×280, `FinishGate` 1386×964, `Foreground` 1774×887, `Forest` 1774×887, `Ground` 2172×530, `Lake` 1774×887, `Mountains` 1774×887, `Platform` 1426×678, `Props` 1254×1254, `Sky` 1920×1080; UI: `Zone1/UI/InteractPrompt` 512×256, `Zone1/UI/RoomTitle_Ribbon` 2172×724.
+**ФАКТ (новое):** `Lake.png`, `CampSeamBush.png`, `CampSeamTree.png`, `Platform.png`, `DirtFill.png`, `Props.png` в прежних таблицах учтены не были — это резерв оформления границ комнат (seam-кусты/деревья) и фонов зоны II.
+
+**`Assets/Art/Level01/Coins` (8)**: `Coin_01..08.png`.
+**`Assets/Art/Enemies`**: `Hyena/{Idle,Run,Attack,Hurt,Death}` по 6 кадров 320×240 (PPU 130, pivot (0.5,0)), `Hyena/Source` 2 листа; `HyenaBoss/{Phase1,Phase2}/ {Idle,Run,Attack,Hit,Jump}` ×12, `HyenaBoss/Phase3/{Idle,Run,Attack,Hit,Jump,SuperAttack}` ×12 + `Phase3/Death` ×6 (дубли Hit_07..12), `HyenaBoss/Frames` 30, `HyenaBoss/Source` 18; `Pike/Slices` 12, `Pike/Source` 1.
+**`Assets/Art/Combat`**: `Dummy.png`, `Ground.png` (заглушка), `HitSpark.png`.
+**`Assets/Art/UI/MainMenu`**: `Girl_Menu.png`, `Hamster_Menu.png`, `MainMenu_Background.png`, `MainMenu_Signboard.png`.
+**`Assets/Resources/UI/HealthPlates`**: `Girl_HealthFill.png`, `Girl_HealthPlate.png`, `Girl_SuperFill.png`, `Hamster_HealthFill.png`, `Hamster_HealthPlate.png`, `Hamster_SuperFill.png` (по контактному листу Props).
+
+## Новые ассеты T-0014 (23 PNG) — проверка Art Director по файлам
+
+Все 23 файла **существуют на диске**, размеры/формат сверены `System.Drawing`, `.meta` на месте, sha256 уникальны.
+Колонка «Вердикт» — сокращённо; полный разбор с дефектами — `ART_DIRECTION.md` §8.
+
+| # | Файл | px | байт | PPU / pivot / `textureCompression` | Вердикт Art Director |
+| ---: | --- | --- | ---: | --- | --- |
+| 1–3 | `Assets/Art/Level01/Plants/Grass_Tuft_01..03.png` | 48×40 / 56×44 / 40×32 | 2460 / 3236 / 1547 | 100 / (0.5,0.5) / **0 `Uncompressed`** | **принять условно**: палитра совпадает с библиотекой (`#B4CC0C`, `#6C840C`, `#3C540C` — как у `Prop_Grass`), но все три — один и тот же силуэт-«веер» разного размера; ставить с flip/scale и не более 2 подряд |
+| 4–5 | `Assets/Art/Level01/Plants/Flower_White_01/02.png` | 40×48 / 32×40 | 4443 / 3039 | 100 / (0.5,0.5) / **0 `Uncompressed`** | **принять** (белые лепестки `#FCFCFC`/`#E4E4CC`, жёлтый центр — в стиле `Prop_Flowers`) |
+| 6–7 | `Assets/Art/Level01/Plants/Leaf_Green_01.png`, `Leaf_Autumn_01.png` | 32×24 | 962 / 993 | 100 / (0.5,0.5) / **0 `Uncompressed`** | **отклонить** (форма листа не читается: плоский овал/«мазок» без зубца и прожилки) |
+| 8–9 | `Assets/Art/Level01/Decorations/Pebbles_01/02.png` | 48×28 / 40×24 | 2258 / 1756 | 100 / (0.5,0.5) / **0 `Uncompressed`** | **принять** (`#6C6C6C`–`#B4B4B4`, холодный камень как в библиотеке); ставить scale 2–4 |
+| 10–11 | `Assets/Art/Level01/Hazards/Trap_Spikes_Up.png`, `Trap_Spikes_Down.png` | 128×56 / 128×24 | 8255 / 4507 | 100 / (0.5,0) / **0 `Uncompressed`** | **доработать (вето на использование)**: `#848484` к `Ground_Tile` `#9C3C0C` = 1.83:1, к почве `#845424` = 1.71:1 — не читается как опасность; порядок правки — `ART_DIRECTION` §8 П.2 |
+| 12–13 | `Assets/Art/VFX/Halo/Halo_Warm_01.png`, `Halo_Cool_01.png` | 256×256 | 18731 / 18707 | 100 / (0.5,0.5) / **0 `Uncompressed`** | **принять** (плавный градиент `#FCE4CC` / `#E4E4FC`, бандинга не видно); материал — за Animation & VFX |
+| 14–15 | `Assets/Art/Level01/ModularSlices/GroundEdge_GrassStrip_A/B.png` | 256×64 / 256×96 | 19821 / 31232 | 100 / (0,0) / **2 `CompressedHQ`** | **доработать**: рисунок плоский и «графичный» против живописной кромки эталона; виден стык при тайлинге 2× |
+| 16–17 | `Assets/Art/Level01/ModularSlices/Tree_Birch_02/03.png` | 243×428 | 171014 / 168269 | 100 / (0.5,0.5) / **2 `CompressedHQ`** | **принять** (силуэт и палитра `#849C0C`/`#9CB40C`/`#CCCC0C` в пределах исходника, `Tree_Birch_02` содержит плоские тёмно-зелёные «листья-блины» — не критично, но заметно) |
+| 18–23 | `Assets/Art/Enemies/Hyena/Idle/Hyena_Idle_01..06.png` | 320×240 | 44935–46286 | 130 / (0.5,0) / **0 `Uncompressed`** | **отклонить как Idle** (поза Run), допустимо как заглушка с записью в `BUG_TRACKER` |
+
+**Поправка T-0022 (BUG-004, значения импорта).** В первой редакции таблицы в колонке «compress» стояло `2` для растений/декора/шипов и `0` для halo и Idle. Это было измерено **после** batch-прогона Unity (StudioCapture 11:18:15), который нормализовал `.meta`: `alignment` 9→0, `textureCompression` 0→2. Tech Lead откатил меты к HEAD, `git status` по `Assets/**/*.meta` чист; фактические значения — в таблице выше (19 файлов `0 Uncompressed`, 4 файла окружения `2 CompressedHQ`). Значение `2` — это `TextureImporterCompression.CompressedHQ` («High Quality» в инспекторе), **не «None»**; полное перечисление и правило проверки `git status` после batch-прогонов — `ART_DIRECTION.md` §6.
+
+## Чего не хватает библиотеке (актуально на 2026-11-24, после T-0014)
+
+Разделено по типу пробела — это разные работы и разные исполнители:
+**(А)** нет файла в библиотеке → рисовать; **(Б)** файл есть, но не поставлен/не собран в сцене → Level Designer/Animation.
+
+**А. Реальные пробелы библиотеки (рисовать):**
+1. **Idle гиены** — единственный кадр покоя отсутствует; производные от Run не годятся (T-0014 п.1 — БЛОКЕР).
+2. **3 кадра смерти босса** — `Boss_P3_Death_01..06` побитово равны `Boss_P3_Hit_07..12`; нужны «на коленях», «заваливается», «лежит» (T-0014 п.7 — БЛОКЕР).
+3. **Читаемая версия шипов** — текущее тело `#848484` даёт 1.83:1 к `Ground_Tile` и 1.71:1 к почве панорамы (норма ≥3:1). **Порядок:** сначала нарезка `Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png` (в листе есть ловушки в двух состояниях + бревно-маятник, кристаллы, шар на цепи — проверено визуально); рисование — только если нарезка не даёт ≥3:1. Тело `#D8D8D8` (4.81:1) / `#FCFCFC` (6.68:1) / минимум `#B4B4B4` (3.30:1), контур `#0C0C0C` обязателен, `#3C3C3C` запрещён (1.61:1). Согласовано с `ART_DRAW_LIST` A-03.
+4. **Живописная травяная кромка** в стиле эталона Зоны I — текущие стрипы A/B графичнее и светлее; нужен вариант с мягкой тенью и слоистостью.
+5. **Листья-крошка** — перерисовать `Leaf_Green/Leaf_Autumn` (сейчас овалы).
+6. **Варианты берёзы** — есть 3 (01/02/03), для леса нужно не менее 4 силуэтов (ПРЕДЛОЖЕНИЕ: дорисовать 1 живой вариант вместо производных).
+7. **Промежуточный слой дальних холмов** и ночной/погодный вариант фона (вне T-0014, требует Game Director).
+8. **Лианы/лестницы/двери/рычаги** — нет арта; механики комнат 11–16 пока обходятся платформами и оградами.
+
+**Б. Есть в библиотеке, но НЕ собрано в сцене (ФАКТ по 18 кадрам captures/editor/2026-11-24T08-18-15-415Z, док-во `ev-mwufaetz-68z7u6`):**
+1. `Assets/Art/Enemies/HyenaBoss/**` (198 кадров) — в комнате 17 босса нет.
+2. `Assets/Resources/Level01/ArenaFence.png`, `Boss.png`, `FinishGate.png` — не поставлены (17, 18).
+3. `Assets/Art/Level01/ModularSources/UI/BossHealth_Frame.png`, `RoomTitle_Ribbon.png` — `Canvas` в сцене **0** → UI не собран вообще.
+4. Все VFX (128 файлов Effects: `LandingDust`, `BossSlam_Telegraph`, `TrapDebris`, `Mist_*`, `Splash*`) — `ParticleSystem` в сцене **0** → ни один эффект не собран.
+5. `Assets/Resources/Level01/Forest.png`, `Lake.png`, `Mountains.png`, `Sky.png`, `Foreground.png` — в комнатах 13, 17, 18 фон = равномерная заливка `#314D79` (цвет камеры; точный пиксель кадра и `m_BackGroundColor`), панорамы не поставлены.
+6. `MS/Shadow_Soft.png` — мягкая тень под декором не используется нигде (по кадрам 01–18 тени под пропами отсутствуют; в 06 декор «висит»).
+7. `MS/GroundEdge_GrassStrip_A/B.png` (новые) — не поставлены.
+8. `MS/SteppingStone_01..08`, `WS/Stone_01..26` — в комнатах 07–09 стоят частично; `MS/Tree_*` (12 видов) — в зонах III–IV не использованы.
+9. `Assets/Art/Level01/Coins/Coin_01..08.png` — поставлены только в 06–08 (по кадрам); в 12–17 монет нет.
+10. `Assets/Art/Level01/Hazards/Trap_Spikes_*` — не поставлены (и пока не годятся, см. А.3).
+
+## Правила использования
+
+- Не использовать один и тот же спрайт земли на всём уровне без обоснования Art Director; минимум 2–3 варианта земли и 2 варианта воды на зону.
+- Не тайлить `Water_Patch_*` прямоугольниками поверх `Water_Block` — прямоугольные блоки воды в кадре видны (ФАКТ: кадр 06).
+- Мелкий декор ставить с `Shadow_Soft` под низом и scale 2–4; пустой декор без тени «висит в воздухе» (ФАКТ: кадр 06, коричневые овалы над землёй).
+- Для детального просмотра — контактные листы (`studio_asset_view`, 26 листов) и `read_image`; смотреть лист целиком, а не отдельные имена.
+- Новые ассеты создавать только при отсутствии подходящих; не дублировать существующие (список дублей выше).
+
+## Анализ Art Director — ревизия T-0016 (2026-11-24)
+
+> **Чем проверено:** `studio_asset_scan` (force) 2026-11-24T08:18:34Z → 1198 изображений, 92 папки, 24 группы дублей, 0 ошибок; `studio_asset_catalog` (выборки по папкам); прямой перечень папок на диске (`Get-ChildItem`); `System.Drawing` — размеры/формат/палитра; `Get-FileHash` — дубли; `read_image` — **12 контактных листов** (`sheet_Grass-Vegetation_01`, `sheet_Trees_01`, `sheet_Rocks_01`, `sheet_Ground-Terrain_01`, `sheet_Water_01`, `sheet_Architecture_01`, `sheet_Architecture_02`, `sheet_Background_01`, `sheet_Props_01`, `sheet_Effects_02`, `sheet_Effects_03`, `sheet_Foreground_01`), **8 превью T-0014** (`Docs/Evidence/T-0014/01..08`), **18 кадров сцены** (`captures/editor/2026-11-24T08-18-15-415Z/01..18`) и 4 увеличенных кропа кадра 06.
+
+### 1. Числа (ФАКТ)
+
+- 1198 изображений, 92 папки, 0 ошибок, 24 группы дублей (1174 уникальных sha256).
+- Прирост с прошлого скана (+23 файла, +5 папок) — ровно ассеты T-0014; иных изменений библиотеки не было.
+- 293 файла `WaterSlices` (24.6% библиотеки), 174 `ModularSlices`, 512 в «Other» (кадры персонажей).
+- Окружение (рельеф + вода + деревья + камни + архитектура + фон + мелкий декор) ≈ 660 файлов; персонажи/анимации ≈ 470.
+
+### 2. Качество библиотеки окружения (ФАКТ по листам)
+
+- **Рельеф — сильная часть.** 27+ взаимозаменяемых тайлов (`Platform_End_A..D`, `Platform_Long_A/B`, `Platform_Medium_A/B`, `Platform_Small_A/B/C`, `Platform_Wide_A/B/C`, `Slope_Up/Down`, `GroundEdge_SlopeA/B`, `GroundEdge_EndShort/Soft/EndTiny`, `GroundEdge_CliffA..E`, `Pit_*, PitFloor, Pit_Inner`, `Ground_Cap_Left/Right`, `GroundFill_Tile`, `Ground_Soil_Tile`, `GroundTile_Long`, `Soil_Strata`, `FloatingPlatform_Set`). Закрывает комнаты 01–18 по земле.
+- **Деревья — 12 силуэтов + 2 крупных + 4 куста** (`Tree_Apple/Autumn/Birch/Birch_02/Birch_03/Bonsai/Dead/Fir/FloweringGreen/Oak/OldHollow/Palm/Sakura/Willow`, `ForestTree_Large/Mossy`, `ForestBush(_Fixed)`, `ForestBush_Foreground`). Лучшая категория.
+- **Вода — 326 файлов, но это в основном кадры**: `Water_Patch_A..D` (4 варианта поверхности), `Water_Block`, `Water_Wave_Thin`, `WaterSurface_Tile`, `LakeWater`, `WaterShore_Edge`, `Shore_Row_A`, `73`+ слайсов; 3 набора каскадов по 6 кадров, 4 кадра `Fall`, 106 кадров брызг, 27 кадров тумана.
+- **Лагерь/архитектура — фактически готовый блок**: 5 палаток (`CampTent_Beige/Blue/Green/Red` + `CampTarp_Blue/Cream/Red`), костёр 6 кадров + гриль + треноги, фонари 4 вида, 2 сундука, 2 кресла, 3 стола, баннер, чекпоинты (Lit/Unlit), мосты (Section/Long/Patch/Post/Rope), доки, `CampWorld`/`Camp` панорамы, `ArenaFence`, `FinishGate`, `WoodStructures_Set`.
+- **Фон — 5 панорам 1774×887 + `Sky` 1920×1080 + `Mountains`**: достаточно для 4 зон по цветовой температуре, но **нет промежуточного слоя** между `Mountains` и кронами среднего плана.
+- **Мелкий декор — теперь есть** (9 PNG T-0014) + `Prop_Grass/Fern/Flowers/Mushroom/Pebbles`, но **нет травяных полос/тайлов** как отдельного класса — только оверлей-стрипы A/B.
+- **VFX — 128 файлов**, включая 27 туманов и 106 брызг; **ParticleSystem в сцене 0** — весь VFX-потенциал не реализован.
+- **UI — фактически нет**: 4 файла `MainMenu/*`, `BossHealth_Frame`, `InteractPrompt`, `RoomTitle_Ribbon`, 6 плашек здоровья. Кнопок/иконок/панелей нет.
+
+### 3. Вариантность (ФАКТ)
+
+- Земля: ~27 сочетаемых тайлов — достаточно; риск не в количестве, а в **повторе одного тайла на всю комнату** (ФАКТ: кадр 13 — один и тот же рисунок камней/корней повторяется 6×4 блоками).
+- Деревья: 12 видов, но в зонах III–IV в сцене не использованы (кадры 11–18: деревьев нет).
+- Камни: 8 `SteppingStone` + 5 `Cliff_Chunk/Cliff_Small` + 5 `GroundEdge_Cliff` + `Prop_Rock` + 2 `Pebbles`; отдельного декора-камней было 1, стало 3.
+- Трава: `Prop_Grass`, `Prop_Fern`, `Prop_Flowers`, `Prop_Mushroom` + 3 `Grass_Tuft` + 2 `Flower_White` = 9 позиций, из них самостоятельных силуэтов 6.
+
+### 4. Ограничения этой ревизии
+
+- PPT/фильтрация проверены только по `.meta` (PPU 100 для окружения, 130 гиена, 94.3 босс; Bilinear; pivot по роли) — **фактический импорт в Unity не проверялся** (Unity закрыт, batch не запускался).
+- Стиль — оценка по контактным листам и нативным PNG; **в сцене новые ассеты не расставлялись**, поэтому «как они выглядят рядом с эталоном Зоны I» не проверено.
+- Палитра — замер по PNG с квантованием 24 шага (bin center +12); это доминанты, а не точные цвета пикселей. Значения и их статус — `ART_DIRECTION.md` §2.
+- Полного визуального вердикта по уровню нет: VISUAL VERIFIED не заявлен, кадры 01–18 — констатация состояния, а не приёмка.
+
+## Журнал правок документа
+
+| Дата | Задача | Что исправлено | Причина |
+| --- | --- | --- | --- |
+| 2026-11-24 | T-0016 | Каталог восстановлен после перезаписи сканером, состав по папкам, таблица T-0014, непригодные ассеты, пробелы А/Б | Ревизия арта под официальный референс |
+| 2026-11-24 | T-0022 | **BUG-008:** несуществующий путь в `Assets/Resources/Level01/` заменён на реальный `Assets/Art/Level01/ModularSlices/WaterDeep.png` (64×64 px, 184 B) — единственный `WaterDeep.png` в проекте | QA нашёл выдуманный путь |
+| 2026-11-24 | T-0022 | **BUG-014:** добавлена строка «Актуальность каталога»: пересканирован, 1198 изображений (1175→1198), 92 папки, 24 группы дублей; уточнено, где именно осталось устаревшее утверждение | Утверждение «каталог не пересканирован» устарело |
+| 2026-11-24 | T-0022 | **BUG-004:** колонка «compress» в таблице 23 PNG приведена к фактическим `.meta` после откáта (19 файлов `0 Uncompressed`, 4 — `2 CompressedHQ`), `2` больше не читается как «None» | Batch-прогон Unity нормализовал меты, документ это не отражал |
+| 2026-11-24 | T-0022 | **BUG-007/BUG-012:** контраст шипов пересчитан с указанием фона (1.83 / 1.71 / 1.59 / 2.06 / 1.14) и согласован с `ART_DRAW_LIST` A-03 (сначала нарезка, `#3C3C3C` запрещён) | Расхождение арт-документов и невоспроизводимое значение контраста к траве |
+| 2026-11-24 | T-0025 | **BUG-016:** цвет `WaterDeep.png` исправлен на точный **`#0890C4`** (64×64, все 4096 px, два метода: GetPixel и LockBits); прежнее `#0C9CCC` — центр бина квантования 24 шага, отсюда расхождение. Урок: для **плоских одноцветных** файлов брать точное значение, квантование — только для градиентной живописи (у `Lake.png`/`Water_Patch_A.png` доминанты нет: точные топ-цвета занимают 0.1–0.2%, у `WaterDeep.png` — 100%) | Дефект QA: невоспроизводимый HEX в трёх документах |

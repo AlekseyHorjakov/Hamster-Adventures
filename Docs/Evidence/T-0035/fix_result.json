@@ -1,0 +1,16 @@
+{
+ "before_px": 54618,
+ "before_pct": 4.676,
+ "after_px": 805,
+ "after_pct": 0.069,
+ "cleared_px": 53537,
+ "defringe_px": 7527,
+ "milk_px": 0,
+ "rgb_unchanged": true,
+ "size": [
+  1435,
+  814
+ ],
+ "large_components": 4,
+ "final_edge_cleared": 4026
+}

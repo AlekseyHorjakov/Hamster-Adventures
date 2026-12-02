@@ -39,6 +39,18 @@ public class HyenaAI : MonoBehaviour
     [SerializeField] private HitData biteHit;
     [SerializeField] private Hitbox hitbox;
 
+    [Header("Глубина (GD-016)")]
+    [Tooltip("Боевая плоскость арены: гиена сначала выравнивает линию глубины, потом подходит и бьёт")]
+    [SerializeField] private bool depthLaneEnabled;
+    [Tooltip("Допуск боевой линии по глубине, юниты")]
+    [SerializeField] private float depthLineTolerance = DepthLaneNavigator.DefaultTolerance;
+    [Tooltip("Базовая линия пола арены (дальний край)")]
+    [SerializeField] private float depthBaseY;
+    [Tooltip("Глубина полосы арены, юниты (GD-016: 2.5…3.0)")]
+    [SerializeField] private float depthRange = 2.7f;
+    [Tooltip("Множитель скорости по глубине относительно chaseSpeed (GD-021: 0.65)")]
+    [SerializeField] private float depthSpeedScale = 0.65f;
+
     [Header("Анимация")]
     [SerializeField] private Animator animator;
     [SerializeField] private string idleStateName = "Idle";
@@ -106,6 +118,63 @@ public class HyenaAI : MonoBehaviour
         PlayState(idleStateName);
     }
 
+    /// <summary>
+    /// Включает боевую плоскость арены (GD-016) для этого противника: гиена держится
+    /// полосы глубины, сначала выравнивает линию с целью, и только потом бьёт.
+    /// Вызывает контроллер арены при старте боя.
+    /// </summary>
+    public void SetDepthLane(bool active, float baseY, float depth)
+    {
+        depthLaneEnabled = active;
+        depthBaseY = baseY;
+        depthRange = Mathf.Max(0.1f, depth);
+
+        if (body != null)
+        {
+            if (active)
+            {
+                body.gravityScale = 0f;
+                Vector2 position = body.position;
+                position.y = DepthLaneNavigator.ClampDepth(position.y, depthBaseY, depthRange);
+                body.position = position;
+                body.linearVelocity = new Vector2(body.linearVelocity.x, 0f);
+            }
+        }
+
+        if (hitbox != null)
+            hitbox.SetDepthFilterEnabled(active);
+    }
+
+    /// <summary>Боевая плоскость арены включена.</summary>
+    public bool DepthLaneEnabled => depthLaneEnabled;
+
+    /// <summary>Цель стоит на линии глубины гиены.</summary>
+    public bool IsOnBattleLine(Transform target)
+    {
+        if (target == null)
+            return false;
+
+        return DepthLaneNavigator.IsOnLine(
+            transform.position.y, target.transform.position.y, depthLineTolerance);
+    }
+
+    /// <summary>Держит гиену в полосе глубины арены и без гравитации (GD-016).</summary>
+    private void ApplyDepthLaneBounds()
+    {
+        if (body == null)
+            return;
+
+        body.gravityScale = 0f;
+
+        Vector2 position = body.position;
+        float clamped = DepthLaneNavigator.ClampDepth(position.y, depthBaseY, depthRange);
+        if (!Mathf.Approximately(clamped, position.y))
+        {
+            body.position = new Vector2(position.x, clamped);
+            body.linearVelocity = new Vector2(body.linearVelocity.x, 0f);
+        }
+    }
+
     private void FixedUpdate()
     {
         if (dead || body == null)
@@ -121,6 +190,9 @@ public class HyenaAI : MonoBehaviour
                 body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
             }
         }
+
+        if (depthLaneEnabled)
+            ApplyDepthLaneBounds();
 
         // Пока гиена оглушена или летит от удара, не перебиваем физику
         // и не включаем ходьбу поверх анимации получения урона.
@@ -156,9 +228,27 @@ public class HyenaAI : MonoBehaviour
             return;
         }
 
+        // Боевая плоскость арены (GD-016): сначала выравниваем линию глубины,
+        // только потом подходим по X и кусаем — иначе укус уходит в пустоту.
+        if (depthLaneEnabled)
+        {
+            float align = DepthLaneNavigator.AlignDirection(
+                transform.position.y, target.transform.position.y, depthLineTolerance);
+
+            if (align != 0f)
+            {
+                StopHorizontal();
+                body.linearVelocity = new Vector2(0f, align * chaseSpeed * depthSpeedScale);
+                if (Mathf.Abs(dx) > 0.01f)
+                    Face(Mathf.Sign(dx));
+                PlayState(walkStateName);
+                return;
+            }
+        }
+
         // Герой временно оказался на другом ярусе — не теряем его сразу,
         // но и не пытаемся укусить воздух. Ждём, пока он вернётся.
-        if (dy > verticalTolerance)
+        if (!depthLaneEnabled && dy > verticalTolerance)
         {
             StopHorizontal();
             PlayState(idleStateName);
@@ -203,7 +293,7 @@ public class HyenaAI : MonoBehaviour
             }
             else
             {
-                if (dx <= detectionRange && dy <= verticalTolerance)
+                if (dx <= detectionRange && VerticallyRelevant(dy))
                     aggroUntil = Time.time + aggroMemory;
 
                 if (Time.time < aggroUntil)
@@ -229,7 +319,8 @@ public class HyenaAI : MonoBehaviour
             float dy = Mathf.Abs(hero.transform.position.y - transform.position.y);
 
             // Не отвлекаемся на героя с другого яруса, до которого не дотянуться.
-            if (dx > detectionRange || dy > verticalTolerance)
+            // На арене (DepthLane) полоса глубины — часть пола: цель видна в любом её месте.
+            if (dx > detectionRange || !VerticallyRelevant(dy))
                 continue;
 
             if (dx < nearestDistance)
@@ -246,6 +337,15 @@ public class HyenaAI : MonoBehaviour
         }
 
         return nearest;
+    }
+
+    /// <summary>
+    /// Герой «на одном уровне» по вертикали. В Platformer Y — высота, и цель на другом
+    /// ярусе не наша; в DepthLane Y — глубина, там цель видна на всей полосе арены.
+    /// </summary>
+    private bool VerticallyRelevant(float dy)
+    {
+        return depthLaneEnabled || dy <= verticalTolerance;
     }
 
     private void Patrol()
@@ -286,7 +386,9 @@ public class HyenaAI : MonoBehaviour
     /// <summary>Двигает гиену и возвращает false, если впереди обрыв.</summary>
     private bool Move(float direction, float speed)
     {
-        if (!HasGroundAhead(direction))
+        // На арене пол — плоскость без обрывов (Y ограничен ArenaBoundary),
+        // поэтому проверка «есть ли пол впереди» в DepthLane не нужна.
+        if (!depthLaneEnabled && !HasGroundAhead(direction))
         {
             StopHorizontal();
             return false;
@@ -366,7 +468,7 @@ public class HyenaAI : MonoBehaviour
             }
 
             float distance = Mathf.Abs(target.transform.position.x - transform.position.x);
-            if (distance > attackLungeStopDistance && HasGroundAhead(facing))
+            if (distance > attackLungeStopDistance && (depthLaneEnabled || HasGroundAhead(facing)))
                 body.linearVelocity = new Vector2(facing * attackLungeSpeed, body.linearVelocity.y);
             else
                 StopHorizontal();

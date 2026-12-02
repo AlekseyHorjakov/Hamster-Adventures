@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 12:32:42Z" end-time="2026-11-27 12:32:42Z" duration="0,1491735">
+  <test-suite type="TestSuite" id="1022" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-11-27 12:32:42Z" end-time="2026-11-27 12:32:42Z" duration="0.149174" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1040" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-11-27 12:32:42Z" end-time="2026-11-27 12:32:42Z" duration="0.138111" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17240" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1026" name="DepthLanePlayModeTests" fullname="DepthLanePlayModeTests" classname="DepthLanePlayModeTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-11-27 12:32:42Z" end-time="2026-11-27 12:32:42Z" duration="0.135682" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1033" name="InputDiagnostics_Snapshot" fullname="DepthLanePlayModeTests.InputDiagnostics_Snapshot" methodname="InputDiagnostics_Snapshot" classname="DepthLanePlayModeTests" runstate="Runnable" seed="1875429810" result="Failed" label="Error" start-time="2026-11-27 12:32:42Z" end-time="2026-11-27 12:32:42Z" duration="0.119411" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+            <stack-trace><![CDATA[  at DepthLanePlayModeTests+<InputDiagnostics_Snapshot>d__10.MoveNext () [0x0022a] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\DepthLanePlayModeTests.cs:234 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@80f691d4262b\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52 ]]></stack-trace>
+          </failure>
+          <output><![CDATA[[DepthLaneTest] устройства Input System до добавления: all=[] keyboards=0
+[DepthLaneTest] устройства Input System до добавления: all=[] keyboards=0
+[DepthLaneTest] устройства Input System после добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] устройства Input System после добавления: all=[FastKeyboard] keyboards=1
+[Diag] updateMode=ProcessEventsInDynamicUpdate devices=[FastKeyboard]
+[Diag] updateMode=ProcessEventsInDynamicUpdate devices=[FastKeyboard]
+[Diag] move.enabled=True controls=4 activeControl= issue=
+[Diag] move.enabled=True controls=4 activeControl= issue=
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

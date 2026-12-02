@@ -12,7 +12,11 @@ public class Hitbox : MonoBehaviour
     [SerializeField] private LayerMask targetMask = ~0;
     [SerializeField] private bool centerOnRootCollider;
 
+    [Tooltip("Ручное включение боевой линии для персонажей без HamsterMovement (враги на арене)")]
+    [SerializeField] private bool depthFilterEnabled;
+
     private readonly HashSet<Health> alreadyHit = new HashSet<Health>();
+    private HamsterMovement ownerMovement;
     private HitData data;
     private Vector2 offset;
     private int facing = 1;
@@ -30,6 +34,36 @@ public class Hitbox : MonoBehaviour
             hitData.hitboxOffset.y * geometryOffsetMultiplier);
         alreadyHit.Clear();
         active = true;
+
+        // Боевая линия (GD-016): у героев режим берём из HamsterMovement,
+        // у врагов его нет — там фильтр включает контроллер арены.
+        ownerMovement = ResolveOwner().GetComponent<HamsterMovement>();
+    }
+
+    /// <summary>
+    /// Включает фильтрацию цели по боевой линии для персонажей без HamsterMovement
+    /// (враги на арене). У героев фильтр включается сам в режиме DepthLane.
+    /// </summary>
+    public void SetDepthFilterEnabled(bool enabled)
+    {
+        depthFilterEnabled = enabled;
+    }
+
+    /// <summary>Фильтрация по боевой линии сейчас действует.</summary>
+    public bool DepthFilterActive =>
+        depthFilterEnabled ||
+        (ownerMovement != null && ownerMovement.Mode == MovementMode.DepthLane);
+
+    /// <summary>Допуск боевой линии текущего удара (из HitData).</summary>
+    public float DepthTolerance => data != null ? data.depthTolerance : 0f;
+
+    /// <summary>
+    /// Стоит ли цель на боевой линии атакующего: |Δy| не больше допуска из HitData.
+    /// Сравниваются корни персонажей — на арене Y корня и есть линия глубины.
+    /// </summary>
+    public bool IsOnBattleLine(Vector3 attackerPosition, Vector3 targetPosition)
+    {
+        return Mathf.Abs(targetPosition.y - attackerPosition.y) <= DepthTolerance;
     }
 
     public void SetDamageMultiplier(float multiplier)
@@ -81,6 +115,11 @@ public class Hitbox : MonoBehaviour
                 continue;
 
             if (health.transform == owner || health.transform.IsChildOf(owner))
+                continue;
+
+            // Боевая линия арены (GD-016): цель на другой линии глубины — промах,
+            // ни урона, ни искр. В платформенном режиме условие всегда false.
+            if (DepthFilterActive && !IsOnBattleLine(origin, health.transform.position))
                 continue;
 
             if (!alreadyHit.Add(health))

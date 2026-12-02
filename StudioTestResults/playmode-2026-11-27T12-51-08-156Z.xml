@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 12:51:26Z" end-time="2026-11-27 12:51:26Z" duration="0,2127799">
+  <test-suite type="TestSuite" id="1035" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-11-27 12:51:26Z" end-time="2026-11-27 12:51:26Z" duration="0.212780" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1066" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-11-27 12:51:26Z" end-time="2026-11-27 12:51:26Z" duration="0.205238" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13740" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1040" name="BattleLinePlayModeTests" fullname="BattleLinePlayModeTests" classname="BattleLinePlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-27 12:51:26Z" end-time="2026-11-27 12:51:26Z" duration="0.202859" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1044" name="DepthLane_HeroOwnedHitbox_EnablesFilterAutomatically" fullname="BattleLinePlayModeTests.DepthLane_HeroOwnedHitbox_EnablesFilterAutomatically" methodname="DepthLane_HeroOwnedHitbox_EnablesFilterAutomatically" classname="BattleLinePlayModeTests" runstate="Runnable" seed="763029956" result="Passed" start-time="2026-11-27 12:51:26Z" end-time="2026-11-27 12:51:26Z" duration="0.041300" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[HamsterMovement] SpriteRenderer не найден у BattleLineAttacker — разворот персонажа работать не будет
+[HamsterMovement] SpriteRenderer не найден у BattleLineAttacker — разворот персонажа работать не будет
+]]></output>
+        </test-case>
+        <test-case id="1043" name="DepthLane_Hitbox_DamagesOnlyTargetsOnBattleLine" fullname="BattleLinePlayModeTests.DepthLane_Hitbox_DamagesOnlyTargetsOnBattleLine" methodname="DepthLane_Hitbox_DamagesOnlyTargetsOnBattleLine" classname="BattleLinePlayModeTests" runstate="Runnable" seed="795062375" result="Passed" start-time="2026-11-27 12:51:26Z" end-time="2026-11-27 12:51:26Z" duration="0.066788" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1041" name="HitData_DefaultDepthTolerance_Is_055" fullname="BattleLinePlayModeTests.HitData_DefaultDepthTolerance_Is_055" methodname="HitData_DefaultDepthTolerance_Is_055" classname="BattleLinePlayModeTests" runstate="Runnable" seed="1847751983" result="Passed" start-time="2026-11-27 12:51:26Z" end-time="2026-11-27 12:51:26Z" duration="0.002424" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1042" name="Platformer_Hitbox_DamagesEveryTargetInBox" fullname="BattleLinePlayModeTests.Platformer_Hitbox_DamagesEveryTargetInBox" methodname="Platformer_Hitbox_DamagesEveryTargetInBox" classname="BattleLinePlayModeTests" runstate="Runnable" seed="1554726669" result="Passed" start-time="2026-11-27 12:51:26Z" end-time="2026-11-27 12:51:26Z" duration="0.076962" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

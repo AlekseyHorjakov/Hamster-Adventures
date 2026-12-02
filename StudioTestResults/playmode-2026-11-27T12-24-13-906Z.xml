@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 12:25:55Z" end-time="2026-11-27 12:25:55Z" duration="0,3188473">
+  <test-suite type="TestSuite" id="1021" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="12" result="Failed" site="Child" start-time="2026-11-27 12:25:55Z" end-time="2026-11-27 12:25:55Z" duration="0.318847" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1017" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="12" result="Failed" site="Child" start-time="2026-11-27 12:25:55Z" end-time="2026-11-27 12:25:55Z" duration="0.287725" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16332" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1004" name="DepthLanePlayModeTests" fullname="DepthLanePlayModeTests" classname="DepthLanePlayModeTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-11-27 12:25:55Z" end-time="2026-11-27 12:25:55Z" duration="0.283225" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1009" name="DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" fullname="DepthLanePlayModeTests.DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" methodname="DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" classname="DepthLanePlayModeTests" runstate="Runnable" seed="692701587" result="Failed" start-time="2026-11-27 12:25:55Z" end-time="2026-11-27 12:25:55Z" duration="0.050989" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Rigidbody2D добавлен через RequireComponent
+  Expected: not null
+  But was:  null
+]]></message>
+            <stack-trace><![CDATA[at DepthLanePlayModeTests.CreateHamster (System.String name, UnityEngine.Vector2 position, System.String modeName) [0x00087] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\DepthLanePlayModeTests.cs:477
+at DepthLanePlayModeTests+<DepthLane_DepthMovesByInput_StaysOnArena_NoGravity>d__6.MoveNext () [0x00022] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\DepthLanePlayModeTests.cs:129
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@80f691d4262b\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Adding component failed. Add required component of type 'BoxCollider2D' or 'CapsuleCollider2D' or 'CircleCollider2D' or 'CompositeCollider2D' or 'CustomCollider2D' or 'EdgeCollider2D' or 'PolygonCollider2D' or 'TilemapCollider2D' to the game object 'DepthProbe' first.
+]]></output>
+        </test-case>
+        <test-case id="1007" name="Input_HamsterGirlMap_DepthOnArrows_JumpOnEnter_AttackOnL" fullname="DepthLanePlayModeTests.Input_HamsterGirlMap_DepthOnArrows_JumpOnEnter_AttackOnL" methodname="Input_HamsterGirlMap_DepthOnArrows_JumpOnEnter_AttackOnL" classname="DepthLanePlayModeTests" runstate="Runnable" seed="665827277" result="Failed" start-time="2026-11-27 12:25:55Z" end-time="2026-11-27 12:25:55Z" duration="0.166184" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  ↑ ведёт в глубину у P2 (глубина)
+  Expected: 1.0d +/- 0.05000000074505806d
+  But was:  0.0d
+]]></message>
+            <stack-trace><![CDATA[at DepthLanePlayModeTests+<AssertAxis>d__15.MoveNext () [0x00123] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\DepthLanePlayModeTests.cs:349
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@80f691d4262b\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[DepthLaneTest] виртуальная клавиатура добавлена: устройств = 0
+[DepthLaneTest] ↑ ведёт в глубину у P2: key=UpArrow Move2D=(0.00, 0.00) Move=0
+]]></output>
+        </test-case>
+        <test-case id="1006" name="Input_HamsterMap_TwoAxes_JumpOnSpace_AttackOnF" fullname="DepthLanePlayModeTests.Input_HamsterMap_TwoAxes_JumpOnSpace_AttackOnF" methodname="Input_HamsterMap_TwoAxes_JumpOnSpace_AttackOnF" classname="DepthLanePlayModeTests" runstate="Runnable" seed="133387716" result="Failed" start-time="2026-11-27 12:25:55Z" end-time="2026-11-27 12:25:55Z" duration="0.020327" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  D ведёт вправо по X (X)
+  Expected: 1.0d +/- 0.05000000074505806d
+  But was:  0.0d
+]]></message>
+            <stack-trace><![CDATA[at DepthLanePlayModeTests+<AssertAxis>d__15.MoveNext () [0x000f2] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\DepthLanePlayModeTests.cs:348
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@80f691d4262b\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[DepthLaneTest] виртуальная клавиатура добавлена: устройств = 0
+[DepthLaneTest] D ведёт вправо по X: key=D Move2D=(0.00, 0.00) Move=0
+]]></output>
+        </test-case>
+        <test-case id="1005" name="InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL" fullname="DepthLanePlayModeTests.InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL" methodname="InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL" classname="DepthLanePlayModeTests" runstate="Runnable" seed="2016315138" result="Passed" start-time="2026-11-27 12:25:55Z" end-time="2026-11-27 12:25:55Z" duration="0.011789" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

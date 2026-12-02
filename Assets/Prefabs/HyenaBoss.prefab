@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 5094590577788609225}
   - component: {fileID: 2535666938360810421}
   - component: {fileID: 3643257839393307206}
+  - component: {fileID: 7317520000000000044}
   m_Layer: 0
   m_Name: HyenaBoss
   m_TagString: Untagged
@@ -442,3 +443,20 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   centerOnRootCollider: 0
+--- !u!114 &7317520000000000044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5205306537825221941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d65c5b8b910342f0b560604d5e127cf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DepthSorter
+  movement: {fileID: 0}
+  depthLaneActive: 0
+  sortingLayerName: Characters
+  orderScale: 100
+  orderOffset: 0

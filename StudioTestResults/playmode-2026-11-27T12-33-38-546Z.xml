@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 12:33:59Z" end-time="2026-11-27 12:34:00Z" duration="0,1435246">
+  <test-suite type="TestSuite" id="1022" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-27 12:33:59Z" end-time="2026-11-27 12:34:00Z" duration="0.143525" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1040" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-27 12:33:59Z" end-time="2026-11-27 12:34:00Z" duration="0.135179" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15244" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1026" name="DepthLanePlayModeTests" fullname="DepthLanePlayModeTests" classname="DepthLanePlayModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-27 12:33:59Z" end-time="2026-11-27 12:34:00Z" duration="0.133063" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1033" name="InputDiagnostics_Snapshot" fullname="DepthLanePlayModeTests.InputDiagnostics_Snapshot" methodname="InputDiagnostics_Snapshot" classname="DepthLanePlayModeTests" runstate="Runnable" seed="1557021099" result="Passed" start-time="2026-11-27 12:33:59Z" end-time="2026-11-27 12:34:00Z" duration="0.117030" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[DepthLaneTest] устройства Input System до добавления: all=[] keyboards=0
+[DepthLaneTest] устройства Input System до добавления: all=[] keyboards=0
+[DepthLaneTest] устройства Input System после добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] устройства Input System после добавления: all=[FastKeyboard] keyboards=1
+[Diag] updateMode=ProcessEventsInDynamicUpdate devices=[FastKeyboard]
+[Diag] updateMode=ProcessEventsInDynamicUpdate devices=[FastKeyboard]
+[Diag] Move binding name=WASD path=2DVector composite=True part=False effective=2DVector
+[Diag] Move binding name=WASD path=2DVector composite=True part=False effective=2DVector
+[Diag] Move binding name=up path=<Keyboard>/w composite=False part=True effective=<Keyboard>/w
+[Diag] Move binding name=up path=<Keyboard>/w composite=False part=True effective=<Keyboard>/w
+[Diag] Move binding name=down path=<Keyboard>/s composite=False part=True effective=<Keyboard>/s
+[Diag] Move binding name=down path=<Keyboard>/s composite=False part=True effective=<Keyboard>/s
+[Diag] Move binding name=left path=<Keyboard>/a composite=False part=True effective=<Keyboard>/a
+[Diag] Move binding name=left path=<Keyboard>/a composite=False part=True effective=<Keyboard>/a
+[Diag] Move binding name=right path=<Keyboard>/d composite=False part=True effective=<Keyboard>/d
+[Diag] Move binding name=right path=<Keyboard>/d composite=False part=True effective=<Keyboard>/d
+[Diag] Move: enabled=True controls=[Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d] activeControl=
+[Diag] Move: enabled=True controls=[Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d] activeControl=
+[Diag] Move после W: enabled=True controls=[Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d] activeControl=
+[Diag] Move после W: enabled=True controls=[Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d] activeControl=
+[Diag] keyboard device=Keyboard:/Keyboard anyKey=True space=<нет> w=<нет>
+[Diag] keyboard device=Keyboard:/Keyboard anyKey=True space=<нет> w=<нет>
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

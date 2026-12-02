@@ -55,4 +55,9 @@ public class HitData : ScriptableObject
     [Header("Зона удара")]
     public Vector2 hitboxSize = new Vector2(1.4f, 1.1f);
     public Vector2 hitboxOffset = new Vector2(0.9f, 0f);
+
+    [Header("Боевая линия (DepthLane, GD-016)")]
+    [Tooltip("Допуск по глубине: если |Δy| цели и атакующего больше — промах, урона нет. " +
+             "Используется только в режиме DepthLane; в платформенном режиме не влияет ни на что")]
+    public float depthTolerance = 0.55f;
 }

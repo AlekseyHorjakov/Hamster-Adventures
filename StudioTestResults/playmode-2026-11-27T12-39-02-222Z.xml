@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 12:39:22Z" end-time="2026-11-27 12:39:26Z" duration="4,2590088">
+  <test-suite type="TestSuite" id="1022" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-27 12:39:22Z" end-time="2026-11-27 12:39:26Z" duration="4.259009" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1040" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-27 12:39:22Z" end-time="2026-11-27 12:39:26Z" duration="4.250361" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17628" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1026" name="DepthLanePlayModeTests" fullname="DepthLanePlayModeTests" classname="DepthLanePlayModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-27 12:39:22Z" end-time="2026-11-27 12:39:26Z" duration="4.248099" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1031" name="DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" fullname="DepthLanePlayModeTests.DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" methodname="DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" classname="DepthLanePlayModeTests" runstate="Runnable" seed="895751223" result="Passed" start-time="2026-11-27 12:39:22Z" end-time="2026-11-27 12:39:25Z" duration="2.627560" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1032" name="DepthLane_JumpIsVisualOffset_Airborne_DepthFrozen_LandingRestoresGrounded" fullname="DepthLanePlayModeTests.DepthLane_JumpIsVisualOffset_Airborne_DepthFrozen_LandingRestoresGrounded" methodname="DepthLane_JumpIsVisualOffset_Airborne_DepthFrozen_LandingRestoresGrounded" classname="DepthLanePlayModeTests" runstate="Runnable" seed="1105422125" result="Passed" start-time="2026-11-27 12:39:25Z" end-time="2026-11-27 12:39:26Z" duration="1.604925" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

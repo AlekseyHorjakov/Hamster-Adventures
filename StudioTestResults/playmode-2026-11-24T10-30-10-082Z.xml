@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-24 10:30:23Z" end-time="2026-11-24 10:30:37Z" duration="14,1549022">
+  <test-suite type="TestSuite" id="1011" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-11-24 10:30:23Z" end-time="2026-11-24 10:30:37Z" duration="14.154902" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1018" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-11-24 10:30:23Z" end-time="2026-11-24 10:30:37Z" duration="14.147511" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="1688" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1012" name="PikeLeapPlayModeTests" fullname="PikeLeapPlayModeTests" classname="PikeLeapPlayModeTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-11-24 10:30:23Z" end-time="2026-11-24 10:30:33Z" duration="10.003987" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1013" name="Pike_TakesHalfHealth_FromHeroInCrossing" fullname="PikeLeapPlayModeTests.Pike_TakesHalfHealth_FromHeroInCrossing" methodname="Pike_TakesHalfHealth_FromHeroInCrossing" classname="PikeLeapPlayModeTests" runstate="Runnable" seed="610443709" result="Failed" start-time="2026-11-24 10:30:23Z" end-time="2026-11-24 10:30:33Z" duration="9.989288" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  щука не сняла половину здоровья: start=100, min=60
+  Expected: True
+  But was:  False
+]]></message>
+            <stack-trace><![CDATA[at PikeLeapPlayModeTests+<Pike_TakesHalfHealth_FromHeroInCrossing>d__1.MoveNext () [0x0029c] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\PikeLeapPlayModeTests.cs:69
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@80f691d4262b\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 2 (включая неактивные), подписок: 10
+[Audio] босс найден (HyenaBossController) на объектах: 2 (включая неактивные), подписок: 10
+[PikeTest] start=100,0 min=60,0 max=100,0
+[PikeTest] start=100,0 min=60,0 max=100,0
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1014" name="Zone1PlayModeTests" fullname="Zone1PlayModeTests" classname="Zone1PlayModeTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-11-24 10:30:33Z" end-time="2026-11-24 10:30:37Z" duration="4.141680" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1015" name="ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd" fullname="Zone1PlayModeTests.ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd" methodname="ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd" classname="Zone1PlayModeTests" runstate="Runnable" seed="1770964204" result="Failed" start-time="2026-11-24 10:30:33Z" end-time="2026-11-24 10:30:36Z" duration="2.792675" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Возврат 02 → 01 обновляет комнату
+  Expected: 1
+  But was:  2
+]]></message>
+            <stack-trace><![CDATA[at Zone1PlayModeTests.AssertRoom (UnityEngine.Component flow, System.Int32 roomId, System.String message) [0x00034] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\Zone1PlayModeTests.cs:291
+at Zone1PlayModeTests+<ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd>d__3.MoveNext () [0x0056a] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\Zone1PlayModeTests.cs:107
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@80f691d4262b\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 2 (включая неактивные), подписок: 10
+[Audio] босс найден (HyenaBossController) на объектах: 2 (включая неактивные), подписок: 10
+]]></output>
+        </test-case>
+        <test-case id="1017" name="ZoneOne_SoloGirl_StartsInCamp" fullname="Zone1PlayModeTests.ZoneOne_SoloGirl_StartsInCamp" methodname="ZoneOne_SoloGirl_StartsInCamp" classname="Zone1PlayModeTests" runstate="Runnable" seed="172116079" result="Passed" start-time="2026-11-24 10:30:36Z" end-time="2026-11-24 10:30:37Z" duration="0.669692" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 2 (включая неактивные), подписок: 10
+[Audio] босс найден (HyenaBossController) на объектах: 2 (включая неактивные), подписок: 10
+]]></output>
+        </test-case>
+        <test-case id="1016" name="ZoneOne_SoloHamster_StartsInCamp" fullname="Zone1PlayModeTests.ZoneOne_SoloHamster_StartsInCamp" methodname="ZoneOne_SoloHamster_StartsInCamp" classname="Zone1PlayModeTests" runstate="Runnable" seed="1059779241" result="Passed" start-time="2026-11-24 10:30:37Z" end-time="2026-11-24 10:30:37Z" duration="0.675843" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 2 (включая неактивные), подписок: 10
+[Audio] босс найден (HyenaBossController) на объектах: 2 (включая неактивные), подписок: 10
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

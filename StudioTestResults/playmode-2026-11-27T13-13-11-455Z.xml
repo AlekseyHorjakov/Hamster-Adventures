@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 13:13:40Z" end-time="2026-11-27 13:13:40Z" duration="0,0778589">
+  <test-suite type="TestSuite" id="1050" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="34" result="Failed" site="Child" start-time="2026-11-27 13:13:40Z" end-time="2026-11-27 13:13:40Z" duration="0.077859" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1096" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="34" result="Failed" site="Child" start-time="2026-11-27 13:13:40Z" end-time="2026-11-27 13:13:40Z" duration="0.069359" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="4296" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1086" name="InputGamepadPlayModeTests" fullname="InputGamepadPlayModeTests" classname="InputGamepadPlayModeTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-11-27 13:13:40Z" end-time="2026-11-27 13:13:40Z" duration="0.066023" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1087" name="InputAsset_HasGamepadAndKeyboardBindings_InBothMaps" fullname="InputGamepadPlayModeTests.InputAsset_HasGamepadAndKeyboardBindings_InBothMaps" methodname="InputAsset_HasGamepadAndKeyboardBindings_InBothMaps" classname="InputGamepadPlayModeTests" runstate="Runnable" seed="1749413914" result="Failed" start-time="2026-11-27 13:13:40Z" end-time="2026-11-27 13:13:40Z" duration="0.023841" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  HamsterGirl: клавиатура W сохранена
+  Expected: collection containing "<Keyboard>/w"
+  But was:  < "2DVector", "<Keyboard>/upArrow", "<Keyboard>/downArrow", "<Keyboard>/h", "<Keyboard>/k", "<Gamepad>/leftStick", "<Gamepad>/dpad" >
+]]></message>
+            <stack-trace><![CDATA[at NUnit.Framework.CollectionAssert.Contains (System.Collections.IEnumerable collection, System.Object actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at InputGamepadPlayModeTests.InputAsset_HasGamepadAndKeyboardBindings_InBothMaps () [0x00095] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\InputGamepadPlayModeTests.cs:41
+]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1088" name="Reader_DeviceMode_FiltersBindingsByGroup" fullname="InputGamepadPlayModeTests.Reader_DeviceMode_FiltersBindingsByGroup" methodname="Reader_DeviceMode_FiltersBindingsByGroup" classname="InputGamepadPlayModeTests" runstate="Runnable" seed="184640956" result="Failed" start-time="2026-11-27 13:13:40Z" end-time="2026-11-27 13:13:40Z" duration="0.015055" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Any: клавиатура участвует (прежнее поведение)
+  Expected: True
+  But was:  False
+]]></message>
+            <stack-trace><![CDATA[at InputGamepadPlayModeTests+<Reader_DeviceMode_FiltersBindingsByGroup>d__3.MoveNext () [0x0009c] in D:\dev\Hamster-Adventures\Hamster Adventures\Assets\Tests\PlayMode\InputGamepadPlayModeTests.cs:74
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@80f691d4262b\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[GamepadTest] Any: []
+[GamepadTest] Any: []
+]]></output>
+        </test-case>
+        <test-case id="1089" name="Router_SplitsKeyboardAndGamepadForCoop" fullname="InputGamepadPlayModeTests.Router_SplitsKeyboardAndGamepadForCoop" methodname="Router_SplitsKeyboardAndGamepadForCoop" classname="InputGamepadPlayModeTests" runstate="Runnable" seed="67536416" result="Passed" start-time="2026-11-27 13:13:40Z" end-time="2026-11-27 13:13:40Z" duration="0.011299" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -3,8 +3,8 @@ guid: 75a7361bb52269f42b5744e7ce394cb1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 829982804358081170
-    second: Boss_P3_Death_02_0
+      213: -4242593917150041741
+    second: Boss_P1_Idle_01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Boss_P3_Death_02_0
+      name: Boss_P1_Idle_01_0
       rect:
         serializedVersion: 2
-        x: 20
+        x: 4
         y: 0
-        width: 326
-        height: 236
+        width: 177
+        height: 265
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 29a227f86f0b48b00800000000000000
-      internalID: 829982804358081170
+      spriteID: 379e9028f474f15c0800000000000000
+      internalID: -4242593917150041741
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Boss_P3_Death_02_0: 829982804358081170
+      Boss_P1_Idle_01_0: -4242593917150041741
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

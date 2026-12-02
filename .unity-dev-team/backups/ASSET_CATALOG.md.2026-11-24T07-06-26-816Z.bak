@@ -1,0 +1,52 @@
+# ASSET_CATALOG — каталог библиотеки ассетов
+
+**Назначение:** честная карта того, что уже нарисовано и где это лежит, чтобы уровень собирался из существующего арта, а не из фантазий.
+**Ведёт:** Art Director. **Источник:** `studio_asset_scan`. **Читают:** Level Designer, 2D Artist, Animation & VFX. **Обновлено:** 2026-11-24. **Статус:** шаблон v2.
+
+## 1. Методика сканирования
+
+1. Обход `Assets/` рекурсивно; расширения: `.png`, `.jpg`, `.jpeg`, `.psd`, `.tga`. Прочее не считается артом.
+2. Для каждого файла: относительный путь, папка, ширина×высота, режим цвета, наличие альфы, размер в байтах; ошибки чтения — в отдельный список, без потери файла.
+3. Группировка по папкам и по верхним группам (`Art`, `Resources`, `VFX`, `Welcome`), подсчёт количества.
+4. Контактные листы: сетка 8×128 px с подписями — по одному листу на группу; лист не заменяет каталог.
+5. Результат: машинный `asset-catalog.json` + `summary.json` (всего изображений, папок, топ-группы, крупнейшие файлы, листы, ошибки).
+6. Непросканированная библиотека не считается изученной: без каталога уровень не начинается.
+
+## 2. Категории библиотеки
+
+| Категория | Папки проекта | Кол-во | Варианты | Где использовать |
+| --- | --- | --- | --- | --- |
+| Ground / Terrain | `Art/Level01/ModularSources/Ground` (4), `Resources/Level01/Ground.png`, `DirtFill.png` | 27 (25 слайсов + 2 панорамы) | Ground*, GroundEdge*, Cliff*, Slope_Up/Down, PitFloor | пол, склоны, ямы, подземный слой |
+| Grass / Vegetation | отдельной папки нет; частично `GroundEdge_SlopeA/B`, `ForestBush` | 0 наборов | — | ПРОБЕЛ: газон и луговой декор подтвердить у Art Director |
+| Trees | `ModularSources/Props` + `Resources/Level01/CampSeamTree.png` | 4 источника, 12 слайсов | ForestTree_Large_01, ForestTree_Mossy, Trees_Set_02, Tree_* | дальний и средний план, кулисы комнат |
+| Rocks | `ModularSources/Water` (RiverRocks_Set, WaterRocksPlants_Set), `Props/MossyCliffs_Set` | 4 источника | RiverRock_01–16, Cliff_Chunk_A/B | берега, обрывы, декор в воде |
+| Water | `Art/Level01/WaterSlices` (293 PNG / 139 слайсов), `ModularSources/Water` (12) | 293 PNG | Water_01–49, Shore_01–14, Fall_01–04, Seabed_01–03 | вода, берега, водопад, брызги |
+| Plants | `WaterSlices` (WaterPlant_*, Lily_*, Reed_*) | 28+ слайсов | WaterPlant_01–28, Lily_01–03, Reed_01–03 | мелководье, берега, кувшинки |
+| Props | `ModularSlices` (Prop_*), `ModularSources/Interactables` (6) | 9+6 | Barrel/Crate (intact/cracked/broken), Campfire, Checkpoint | бой, награды, укрытия |
+| Decorations | `ModularSlices` (CampTent, CampLantern, CampTable, CampTarp, CampBackpack) | 5 групп | Camp* | стоянки, лагерь, передышка |
+| Background | `Resources/Level01` (16 файлов) | 16 | Sky, Mountains, Lake, Forest, CampWorld, Camp | дальний план, панорамы зон |
+| Foreground | `Resources/Level01/Foreground.png`, `Props/ForestBush_Foreground*` | 3 | Foreground, ForestBush_Foreground, _Fixed | передний план, обрез кадра |
+| Architecture | `ModularSources/Structures` (1), `Bridge` (1), `Resources/Level01` (ArenaFence, FinishGate) | 4 | WoodStructures_Set, Bridge_Section_01–03, ворота | мосты, заборы, арена, финиш |
+| Effects | `Art/VFX` (32) + `Resources/VFX` (40) = 76 | 76 | WaterSplash_*, TrapDebris, LandingDust, BossSlam_Telegraph | брызги, пыль, ловушки, телеграф босса |
+| Other | `Art/Enemies` (285), `Hamster` (141), `HamsterGirl` (73), `UI` (3), `Coins` (8) | 510 | HyenaBoss кадры, листы героев, UI, монеты | персонажи, UI, награды |
+
+## 3. Правила использования
+
+- **Не использовать один спрайт на весь уровень.** В одной комнате один слайс — не более 3 повторов подряд; на 10 unit поверхности минимум 2 разных варианта (слайс, зеркало с изменением высоты, другой край).
+- Панораму нельзя тайлить по вертикали; вода — блоки `Water_01–04` + волна сверху, не растянутый лист.
+- Перед постановкой проверяются альфа, размер и пивот; «похоже по названию» — не доказательство пригодности.
+- Любое использование ассета в сцене ссылается на строку этого каталога; ассет вне каталога согласуется Art Director.
+
+## 4. Машинный каталог и контактные листы
+
+| Что | Где лежит |
+| --- | --- |
+| Каталог (production) | `Docs/AssetCatalog/asset-catalog.json` + `summary.json` — создаёт `studio_asset_scan` |
+| Контактные листы | `Docs/AssetCatalog/sheets/sheet_<группа>.png` |
+| Эталонный прогон | `default-workspace/audit/asset-catalog-sample/` — 1175 изображений, 87 папок, ошибок 0 |
+
+## 5. Правило достоверности
+
+- **ФАКТ** — строка из `summary.json`/`asset-catalog.json` последнего прогона; подтверждение = путь к файлу + дата прогона.
+- **ПРЕДЛОЖЕНИЕ/ПРОБЕЛ** — категория не найдена или количество не измерено: пишется честно, без догадок.
+- Количества берутся только из машинного каталога; ссылки на ассеты оформляются относительным путём от корня проекта, чтобы их можно было проверить.

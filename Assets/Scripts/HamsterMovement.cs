@@ -3,6 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Режим движения героя.
+/// Platformer — исходный платформенный режим (Y = высота, работает гравитация).
+/// DepthLane — боевая плоскость арены по GD-016: X поперёк экрана, Y — глубина,
+/// гравитации нет, прыжок — вертикальный оффсет визуального узла + состояние Airborne,
+/// линия глубины при прыжке не меняется.
+/// </summary>
+public enum MovementMode
+{
+    Platformer = 0,
+    DepthLane = 1
+}
+
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
 public class HamsterMovement : MonoBehaviour
@@ -27,8 +40,12 @@ public class HamsterMovement : MonoBehaviour
     [Header("Controls")]
     [SerializeField] private Key leftKey = Key.A;
     [SerializeField] private Key rightKey = Key.D;
-    [SerializeField] private Key jumpKey = Key.W;
+    [Tooltip("Прыжок. GD-017: у P1 Space, у P2 Enter (в asset'е; здесь — fallback без asset'а)")]
+    [SerializeField] private Key jumpKey = Key.Space;
     [SerializeField] private Key attackKey = Key.J;
+    [Tooltip("Fallback-клавиши глубины, когда PlayerInputReader не назначен (GD-017: W/S)")]
+    [SerializeField] private Key depthUpKey = Key.W;
+    [SerializeField] private Key depthDownKey = Key.S;
 
     [Tooltip("Новый ввод из InputActionAsset; если пусто — старые клавиши выше")]
     [SerializeField] private PlayerInputReader input;
@@ -65,6 +82,25 @@ public class HamsterMovement : MonoBehaviour
     [SerializeField] private float maxCameraSize = 15f;
     [SerializeField] private float screenMargin = 4f;
 
+    [Header("Depth Lane (GD-016)")]
+    [Tooltip("Platformer — прежнее платформенное поведение (по умолчанию). " +
+             "DepthLane — боевая плоскость арены: X поперёк экрана, Y глубина, гравитации нет")]
+    [SerializeField] private MovementMode movementMode = MovementMode.Platformer;
+    [Tooltip("Y базовой линии пола арены (дальний край плоскости)")]
+    [SerializeField] private float depthLaneBaseY = 0f;
+    [Tooltip("Глубина арены в юнитах. GD-016: 2.5…3.0")]
+    [SerializeField] private float depthLaneDepth = 2.7f;
+    [Tooltip("Множитель скорости по глубине относительно moveSpeed (ПРЕДЛОЖЕНИЕ, не согласовано GD)")]
+    [SerializeField] private float depthSpeedScale = 0.65f;
+    [Tooltip("Ускорение разгона/торможения по глубине")]
+    [SerializeField] private float depthAcceleration = 40f;
+    [Tooltip("Высота визуального прыжка в юнитах (оффсет визуального узла, GD-016)")]
+    [SerializeField] private float depthJumpHeight = 1.6f;
+    [Tooltip("Гравитация визуального прыжка, юниты/с²")]
+    [SerializeField] private float depthJumpGravity = 26f;
+    [Tooltip("Визуальный узел для оффсета прыжка; если пусто — SpriteRenderer")]
+    [SerializeField] private Transform visualRoot;
+
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
@@ -72,6 +108,17 @@ public class HamsterMovement : MonoBehaviour
     private Camera mainCamera;
 
     private float moveInput;
+    /// <summary>Ввод по глубине (-1…1). Имеет смысл только в DepthLane.</summary>
+    private float depthInput;
+    /// <summary>Герой в визуальном прыжке (DepthLane): глубина «заморожена», оффсет растёт.</summary>
+    private bool airborne;
+    /// <summary>Текущий вертикальный оффсет визуального узла (DepthLane).</summary>
+    private float visualOffset;
+    /// <summary>Скорость оффсета визуального узла (DepthLane).</summary>
+    private float visualVelocity;
+    /// <summary>Компонент, который применяет оффсет к визуальному узлу последним по порядку.</summary>
+    private DepthLaneVisualOffset visualOffsetApplier;
+
     private float runtimeSpeedMultiplier = 1f;
     private float runtimeJumpMultiplier = 1f;
     private int jumpsRemaining;
@@ -139,14 +186,19 @@ public class HamsterMovement : MonoBehaviour
         baseGravityScale = rb != null && rb.gravityScale > 0.001f ? rb.gravityScale : 2.5f;
         jumpsRemaining = maxJumps;
         LastInputTime = Time.time;
+
+        if (movementMode == MovementMode.DepthLane)
+            EnsureVisualOffsetApplier();
     }
 
     private void Update()
     {
         ReadMovementInput();
+        ReadDepthInput();
         ReadJumpInput();
         TryBufferedJump();
         HandleJumpCut();
+        UpdateDepthJump();
         ReadAttackInput();
         UpdateAnimation();
         UpdateMotionEvents();
@@ -156,7 +208,7 @@ public class HamsterMovement : MonoBehaviour
             ? input.AnyPressed
             : Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
 
-        if (anyKey || Mathf.Abs(moveInput) > 0.01f || attackHeld)
+        if (anyKey || Mathf.Abs(moveInput) > 0.01f || Mathf.Abs(depthInput) > 0.01f || attackHeld)
             LastInputTime = Time.time;
     }
 
@@ -167,9 +219,15 @@ public class HamsterMovement : MonoBehaviour
         if (controlLocked)
             return;
 
-        if (input != null)
+        // Отладочный оверрайд работает независимо от источника ввода:
+        // им пользуется RuntimeSceneBootstrap и PlayMode-тесты.
+        if (DebugMoveOverride != 0f)
         {
-            moveInput = DebugMoveOverride != 0f ? Mathf.Sign(DebugMoveOverride) : Mathf.Clamp(input.Move, -1f, 1f);
+            moveInput = Mathf.Sign(DebugMoveOverride);
+        }
+        else if (input != null)
+        {
+            moveInput = Mathf.Clamp(input.Move, -1f, 1f);
         }
         else if (Keyboard.current != null)
         {
@@ -186,6 +244,42 @@ public class HamsterMovement : MonoBehaviour
             else if (moveInput > 0f)
                 spriteRenderer.flipX = false;
         }
+    }
+
+    /// <summary>
+    /// Ввод по глубине (GD-017: W/S и ↑/↓). Читается только в DepthLane —
+    /// платформенный режим не должен даже запрашивать вторую ось.
+    /// Блокируется вместе с управлением и на время рывка удара (external control).
+    /// </summary>
+    private void ReadDepthInput()
+    {
+        depthInput = 0f;
+
+        if (movementMode != MovementMode.DepthLane)
+            return;
+
+        if (controlLocked || externalHorizontalControl)
+            return;
+
+        if (DebugDepthOverride != 0f)
+        {
+            depthInput = Mathf.Sign(DebugDepthOverride);
+            return;
+        }
+
+        if (input != null)
+        {
+            depthInput = Mathf.Clamp(input.Move2D.y, -1f, 1f);
+            return;
+        }
+
+        if (Keyboard.current == null)
+            return;
+
+        if (Keyboard.current[depthUpKey].isPressed)
+            depthInput = 1f;
+        else if (Keyboard.current[depthDownKey].isPressed)
+            depthInput = -1f;
     }
 
     private void ReadJumpInput()
@@ -211,6 +305,25 @@ public class HamsterMovement : MonoBehaviour
         if (jumpLocked || Time.time > jumpBufferedUntil || jumpsRemaining <= 0)
             return;
 
+        // DepthLane (GD-016): прыжок — оффсет визуального узла, глубина не меняется,
+        // физическое тело остаётся на своей линии, гравитации нет.
+        if (movementMode == MovementMode.DepthLane)
+        {
+            airborne = true;
+            isGrounded = false;
+            visualVelocity = Mathf.Sqrt(
+                2f * Mathf.Max(0.01f, depthJumpGravity) * Mathf.Max(0.01f, depthJumpHeight)
+            ) * runtimeJumpMultiplier;
+
+            jumpsRemaining--;
+            coyoteUntil = 0f;
+            jumpBufferedUntil = 0f;
+            jumpStartedAt = Time.time;
+            jumpCutArmed = true;
+            Jumped?.Invoke();
+            return;
+        }
+
         // Не разрешаем прыгать за верхнюю границу области, доступной обоим игрокам.
         if (partner != null &&
             transform.position.y >= partner.position.y + GetMaxVerticalSeparation() * 0.5f)
@@ -232,8 +345,61 @@ public class HamsterMovement : MonoBehaviour
         Jumped?.Invoke();
     }
 
+    /// <summary>
+    /// Интегратор визуального прыжка DepthLane. Живёт в Update: оффсет — презентация,
+    /// физическое тело при этом продолжает скользить по линии глубины как обычно.
+    /// Приземление возвращает Grounded и сообщает Landed (звук/пыль/камера читают его).
+    /// </summary>
+    private void UpdateDepthJump()
+    {
+        if (movementMode != MovementMode.DepthLane)
+            return;
+
+        if (!airborne)
+        {
+            visualOffset = 0f;
+            visualVelocity = 0f;
+            return;
+        }
+
+        visualVelocity -= Mathf.Max(0.01f, depthJumpGravity) * Time.deltaTime;
+        visualOffset += visualVelocity * Time.deltaTime;
+
+        if (visualOffset > 0f)
+            return;
+
+        float impactSpeed = Mathf.Abs(visualVelocity);
+        visualOffset = 0f;
+        visualVelocity = 0f;
+        airborne = false;
+        isGrounded = true;
+        jumpsRemaining = maxJumps;
+        jumpCutArmed = false;
+
+        if (impactSpeed >= landingFeedbackThreshold)
+            Landed?.Invoke(impactSpeed);
+    }
+
     private void HandleJumpCut()
     {
+        if (movementMode == MovementMode.DepthLane)
+        {
+            if (!airborne || !jumpCutArmed || !jumpReleasedThisFrame)
+                return;
+
+            if (Time.time - jumpStartedAt > jumpCutWindow)
+            {
+                jumpCutArmed = false;
+                return;
+            }
+
+            if (visualVelocity > 0.05f)
+                visualVelocity *= jumpCutMultiplier;
+
+            jumpCutArmed = false;
+            return;
+        }
+
         if (rb == null)
             return;
 
@@ -303,13 +469,44 @@ public class HamsterMovement : MonoBehaviour
     /// <summary>Стоит ли герой на земле. Только для диагностики.</summary>
     public bool Grounded => isGrounded;
 
-    public bool IsRising => rb != null && rb.linearVelocity.y > 0.05f;
-    public bool IsFalling => rb != null && rb.linearVelocity.y < -0.05f;
+    /// <summary>Визуальный прыжок DepthLane: герой в воздухе, глубина заморожена.</summary>
+    public bool Airborne => airborne;
+
+    /// <summary>Текущий оффсет визуального узла по Y в DepthLane (0 в стойке).</summary>
+    public float VisualOffset => visualOffset;
+
+    /// <summary>Текущий ввод по глубине (-1…1). Только для диагностики.</summary>
+    public float DepthInput => depthInput;
+
+    /// <summary>Текущая координата глубины (Y тела). Только для диагностики.</summary>
+    public float DepthPosition => rb != null ? rb.position.y : 0f;
+
+    /// <summary>Включённый режим движения.</summary>
+    public MovementMode Mode => movementMode;
+
+    public bool IsRising => movementMode == MovementMode.DepthLane
+        ? airborne && visualVelocity > 0.05f
+        : rb != null && rb.linearVelocity.y > 0.05f;
+
+    public bool IsFalling => movementMode == MovementMode.DepthLane
+        ? airborne && visualVelocity < -0.05f
+        : rb != null && rb.linearVelocity.y < -0.05f;
+
     public float HorizontalSpeed => rb != null ? rb.linearVelocity.x : 0f;
-    public float VerticalSpeed => rb != null ? rb.linearVelocity.y : 0f;
+
+    /// <summary>
+    /// Вертикальная скорость. В DepthLane это скорость визуального прыжка,
+    /// а не скорость по глубине: презентация (наклон, сквош) читает именно её.
+    /// </summary>
+    public float VerticalSpeed => movementMode == MovementMode.DepthLane
+        ? visualVelocity
+        : rb != null ? rb.linearVelocity.y : 0f;
 
     /// <summary>Отладочное управление движением (0 = обычный ввод).</summary>
     public float DebugMoveOverride;
+
+    /// <summary>Отладочное управление глубиной (0 = обычный ввод). Работает в DepthLane.</summary>
+    public float DebugDepthOverride;
 
 
     /// <summary>Когда последний раз был хоть какой-то ввод. Нужно особому бездействию.</summary>
@@ -335,6 +532,82 @@ public class HamsterMovement : MonoBehaviour
     public void DebugJump()
     {
         jumpBufferedUntil = Time.time + 0.25f;
+    }
+
+    /// <summary>
+    /// Переключает режим движения во время игры (арена переводит героя в DepthLane,
+    /// обычные участки — обратно в Platformer). Идемпотентно.
+    /// </summary>
+    public void SetMovementMode(MovementMode mode)
+    {
+        if (movementMode == mode)
+            return;
+
+        movementMode = mode;
+        airborne = false;
+        visualVelocity = 0f;
+        visualOffset = 0f;
+        depthInput = 0f;
+        isGrounded = mode == MovementMode.Platformer ? isGrounded : true;
+
+        if (rb != null)
+        {
+            rb.gravityScale = mode == MovementMode.DepthLane ? 0f : baseGravityScale;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+
+            if (mode == MovementMode.DepthLane)
+            {
+                float minY = depthLaneBaseY;
+                float maxY = depthLaneBaseY + Mathf.Max(0.01f, depthLaneDepth);
+                rb.position = new Vector2(rb.position.x, Mathf.Clamp(rb.position.y, minY, maxY));
+            }
+        }
+
+        if (mode == MovementMode.DepthLane)
+            EnsureVisualOffsetApplier();
+    }
+
+    /// <summary>
+    /// Задаёт геометрию полосы глубины (базовая линия пола и глубина арены).
+    /// Вызывает контроллер арены/Level Designer при входе на арену.
+    /// </summary>
+    public void ConfigureDepthLane(float baseY, float depth)
+    {
+        depthLaneBaseY = baseY;
+        depthLaneDepth = Mathf.Max(0.1f, depth);
+
+        if (movementMode != MovementMode.DepthLane || rb == null)
+            return;
+
+        rb.position = new Vector2(
+            rb.position.x,
+            Mathf.Clamp(rb.position.y, depthLaneBaseY, depthLaneBaseY + depthLaneDepth)
+        );
+    }
+
+    /// <summary>
+    /// Создаёт компонент, который применяет оффсет прыжка к визуальному узлу.
+    /// Нужен отдельный компонент с высоким порядком выполнения: CharacterMotionVisual
+    /// тоже пишет localPosition визуала в LateUpdate (наклон/сквош), и без явного
+    /// порядка результат зависел бы от порядка компонентов на объекте.
+    /// </summary>
+    private void EnsureVisualOffsetApplier()
+    {
+        if (visualOffsetApplier != null)
+            return;
+
+        Transform node = visualRoot != null
+            ? visualRoot
+            : spriteRenderer != null ? spriteRenderer.transform : null;
+
+        if (node == null)
+            return;
+
+        visualOffsetApplier = gameObject.GetComponent<DepthLaneVisualOffset>();
+        if (visualOffsetApplier == null)
+            visualOffsetApplier = gameObject.AddComponent<DepthLaneVisualOffset>();
+
+        visualOffsetApplier.Bind(this, node);
     }
 
     public void SetControlLocked(bool locked)
@@ -395,7 +668,16 @@ public class HamsterMovement : MonoBehaviour
             return;
 
         float horizontalSpeed = rb != null ? Mathf.Abs(rb.linearVelocity.x) : 0f;
-        bool moving = horizontalSpeed > 0.15f || Mathf.Abs(moveInput) > 0.01f;
+
+        // В DepthLane шаг по глубине — тоже движение: иначе анимация ходьбы
+        // молчит, пока герой идёт «вглубь» экрана.
+        float motionSpeed = horizontalSpeed;
+        if (movementMode == MovementMode.DepthLane && rb != null)
+            motionSpeed = Mathf.Max(horizontalSpeed, Mathf.Abs(rb.linearVelocity.y));
+
+        bool moving = motionSpeed > 0.15f
+                      || Mathf.Abs(moveInput) > 0.01f
+                      || Mathf.Abs(depthInput) > 0.01f;
 
         animator.SetBool(IsMovingHash, moving);
         animator.SetBool(IsGroundedHash, isGrounded);
@@ -408,7 +690,11 @@ public class HamsterMovement : MonoBehaviour
             return;
 
         float horizontal = rb.linearVelocity.x;
-        bool moving = Mathf.Abs(horizontal) > 0.2f;
+
+        // StartedMoving/StoppedMoving (шаги, звук) в DepthLane учитывают и глубину;
+        // DirectionChanged остаётся событием разворота по X.
+        bool moving = Mathf.Abs(horizontal) > 0.2f
+                      || (movementMode == MovementMode.DepthLane && Mathf.Abs(rb.linearVelocity.y) > 0.2f);
 
         if (moving && !wasMoving)
             StartedMoving?.Invoke();
@@ -435,6 +721,12 @@ public class HamsterMovement : MonoBehaviour
 
         previousVerticalVelocity = rb.linearVelocity.y;
 
+        if (movementMode == MovementMode.DepthLane)
+        {
+            FixedUpdateDepthLane();
+            return;
+        }
+
         // Опора пересчитывается до логики прыжка: grounded не должен залипнуть,
         // если Unity почему-то не прислала OnCollisionExit2D.
         RefreshGroundContacts();
@@ -446,6 +738,62 @@ public class HamsterMovement : MonoBehaviour
 
         TryStepUp();
         ApplyGravityFeel();
+    }
+
+    /// <summary>
+    /// Физика боевой плоскости (GD-016). Гравитации нет, опора всегда есть,
+    /// Y — глубина и ограничен полосой [depthLaneBaseY, depthLaneBaseY + depthLaneDepth].
+    /// Прыжок здесь не трогает тело: он живёт в UpdateDepthJump как оффсет визуала.
+    /// </summary>
+    private void FixedUpdateDepthLane()
+    {
+        isGrounded = !airborne;
+        rb.gravityScale = 0f;
+
+        if (!externalHorizontalControl)
+            UpdateHorizontalMovement();
+
+        UpdateDepthLaneDepthMovement();
+    }
+
+    private void UpdateDepthLaneDepthMovement()
+    {
+        float minY = depthLaneBaseY;
+        float maxY = depthLaneBaseY + Mathf.Max(0.01f, depthLaneDepth);
+
+        if (hitReaction != null && hitReaction.IsReacting)
+        {
+            // Отброс гасим по обеим осям: в DepthLane Y — не высота, а глубина.
+            float slowedDepth = Mathf.MoveTowards(
+                rb.linearVelocity.y,
+                0f,
+                knockbackGroundDeceleration * Time.fixedDeltaTime
+            );
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, slowedDepth);
+        }
+        else if (airborne)
+        {
+            // GD-016: линия глубины при прыжке не меняется.
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        }
+        else
+        {
+            float targetDepthSpeed = depthInput * moveSpeed * depthSpeedScale * runtimeSpeedMultiplier;
+            float newDepthSpeed = Mathf.MoveTowards(
+                rb.linearVelocity.y,
+                targetDepthSpeed,
+                depthAcceleration * Time.fixedDeltaTime
+            );
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, newDepthSpeed);
+        }
+
+        Vector2 position = rb.position;
+        if (position.y < minY || position.y > maxY)
+        {
+            position.y = Mathf.Clamp(position.y, minY, maxY);
+            rb.position = position;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        }
     }
 
     private void UpdateHorizontalMovement()
@@ -499,7 +847,10 @@ public class HamsterMovement : MonoBehaviour
                 (distanceY > 0f && rb.linearVelocity.y > 0f) ||
                 (distanceY < 0f && rb.linearVelocity.y < 0f);
 
-            if (Mathf.Abs(distanceY) >= maxVerticalSeparation * 0.5f &&
+            // В DepthLane Y — глубина, а не высота: вертикальная «дистанция до напарника»
+            // здесь не ограничивает движение, иначе герой не смог бы идти по глубине.
+            if (movementMode == MovementMode.Platformer &&
+                Mathf.Abs(distanceY) >= maxVerticalSeparation * 0.5f &&
                 movingAwayVertically)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
@@ -627,6 +978,9 @@ public class HamsterMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (movementMode == MovementMode.DepthLane)
+            return;
+
         if (IgnoreEnemyContact(collision))
             return;
 
@@ -635,6 +989,9 @@ public class HamsterMovement : MonoBehaviour
 
     private void OnCollisionStay2D(Collision2D collision)
     {
+        if (movementMode == MovementMode.DepthLane)
+            return;
+
         if (IgnoreEnemyContact(collision))
             return;
 

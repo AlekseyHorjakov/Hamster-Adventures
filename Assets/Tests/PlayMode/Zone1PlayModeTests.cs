@@ -161,12 +161,16 @@ public sealed class Zone1PlayModeTests
         Assert.IsNotNull(crate, "Разрушаемый ящик найден");
         Component crateHealth = crate.GetComponent(healthType);
         Collider2D crateCollider = crate.GetComponent<Collider2D>();
+        // В уровне есть заранее расставленные жёлуди-подборы (масштаб 0.221), поэтому
+        // проверяем именно награду, появившуюся из ящика: снимок до и после разрушения.
+        Component[] rewardsBefore = FindComponents("RewardPickup");
         healthType.GetMethod("Kill", BindingFlags.Public | BindingFlags.Instance).Invoke(crateHealth, null);
         yield return null;
         Assert.IsFalse(crateCollider.enabled, "Ящик отключает коллайдер после разрушения");
-        Component[] rewards = FindComponents("RewardPickup");
-        Assert.IsTrue(rewards.Length > 0, "Из ящика появляется награда");
-        SpriteRenderer acornRenderer = rewards[0].GetComponent<SpriteRenderer>();
+        Component[] rewardsAfter = FindComponents("RewardPickup");
+        Component[] spawnedRewards = rewardsAfter.Where(reward => !rewardsBefore.Contains(reward)).ToArray();
+        Assert.AreEqual(1, spawnedRewards.Length, "Из ящика появляется ровно одна награда");
+        SpriteRenderer acornRenderer = spawnedRewards[0].GetComponent<SpriteRenderer>();
         Assert.IsNotNull(acornRenderer, "У награды есть спрайт");
         Assert.Greater(acornRenderer.bounds.size.y, 1.5f, "Жёлудь сопоставим по размеру с головой героя");
 

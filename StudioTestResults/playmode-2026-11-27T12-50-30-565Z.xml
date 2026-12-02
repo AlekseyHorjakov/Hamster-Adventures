@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0,406463">
+  <test-suite type="TestSuite" id="1035" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0.406463" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1066" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0.399039" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14088" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1036" name="ArenaBoundaryPlayModeTests" fullname="ArenaBoundaryPlayModeTests" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0.227445" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1037" name="Arena_ClampsPlayerToFloor_AndRaisesEnterEvent" fullname="ArenaBoundaryPlayModeTests.Arena_ClampsPlayerToFloor_AndRaisesEnterEvent" methodname="Arena_ClampsPlayerToFloor_AndRaisesEnterEvent" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" seed="1952502956" result="Passed" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0.211470" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[ArenaTest] hero=(5010.00, 1.00) tracked=0 enters=1 clears=1 hasPlayers=False
+[ArenaTest] hero=(5010.00, 1.00) tracked=0 enters=1 clears=1 hasPlayers=False
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1040" name="BattleLinePlayModeTests" fullname="BattleLinePlayModeTests" classname="BattleLinePlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0.168493" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1044" name="DepthLane_HeroOwnedHitbox_EnablesFilterAutomatically" fullname="BattleLinePlayModeTests.DepthLane_HeroOwnedHitbox_EnablesFilterAutomatically" methodname="DepthLane_HeroOwnedHitbox_EnablesFilterAutomatically" classname="BattleLinePlayModeTests" runstate="Runnable" seed="213470575" result="Passed" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0.019679" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[HamsterMovement] SpriteRenderer не найден у BattleLineAttacker — разворот персонажа работать не будет
+[HamsterMovement] SpriteRenderer не найден у BattleLineAttacker — разворот персонажа работать не будет
+]]></output>
+        </test-case>
+        <test-case id="1043" name="DepthLane_Hitbox_DamagesOnlyTargetsOnBattleLine" fullname="BattleLinePlayModeTests.DepthLane_Hitbox_DamagesOnlyTargetsOnBattleLine" methodname="DepthLane_Hitbox_DamagesOnlyTargetsOnBattleLine" classname="BattleLinePlayModeTests" runstate="Runnable" seed="1890711248" result="Passed" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0.067151" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1041" name="HitData_DefaultDepthTolerance_Is_055" fullname="BattleLinePlayModeTests.HitData_DefaultDepthTolerance_Is_055" methodname="HitData_DefaultDepthTolerance_Is_055" classname="BattleLinePlayModeTests" runstate="Runnable" seed="2128726927" result="Passed" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0.002386" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1042" name="Platformer_Hitbox_DamagesEveryTargetInBox" fullname="BattleLinePlayModeTests.Platformer_Hitbox_DamagesEveryTargetInBox" methodname="Platformer_Hitbox_DamagesEveryTargetInBox" classname="BattleLinePlayModeTests" runstate="Runnable" seed="1292712950" result="Passed" start-time="2026-11-27 12:50:51Z" end-time="2026-11-27 12:50:51Z" duration="0.076688" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

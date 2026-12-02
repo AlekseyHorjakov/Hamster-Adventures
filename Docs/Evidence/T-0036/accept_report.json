@@ -1,0 +1,40 @@
+{
+ "P3_Death": {
+  "sheet": [
+   1536,
+   1024
+  ],
+  "frames": 12,
+  "existing": 6,
+  "identical": false,
+  "max_diff": 67.772,
+  "dest": "Phase3/Death",
+  "prefix": "Boss_P3_Death",
+  "written": 12
+ },
+ "P3_SuperAttack": {
+  "sheet": [
+   1536,
+   1024
+  ],
+  "frames": 12,
+  "existing": 12,
+  "identical": false,
+  "max_diff": 12.644,
+  "dest": "Phase3/SuperAttack",
+  "prefix": "Boss_P3_SuperAttack",
+  "written": 12
+ },
+ "P2_Jump": {
+  "sheet": [
+   1448,
+   1086
+  ],
+  "frames": 12,
+  "existing": 12,
+  "identical": true,
+  "max_diff": 0.0,
+  "dest": "Phase2/Jump",
+  "prefix": "Boss_P2_Jump"
+ }
+}

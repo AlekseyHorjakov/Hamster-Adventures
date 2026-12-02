@@ -1,0 +1,3880 @@
+[
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   16,
+   108,
+   382,
+   200
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_Plate_Stone_A.png",
+  "guid": "e8d8192ac2064bf2828121619ebad7b4",
+  "w": 382,
+  "h": 200
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   409,
+   105,
+   374,
+   202
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_Plate_Stone_B.png",
+  "guid": "13ff3025f3c3454f8ee0a7fdf528a7a4",
+  "w": 374,
+  "h": 202
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   788,
+   32,
+   378,
+   274
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_Plate_Stone_C.png",
+  "guid": "7ea6464aaef240869ba5a29cbdf7383b",
+  "w": 378,
+  "h": 274
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   1195,
+   12,
+   312,
+   262
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Prop_Spikes_Stand_A.png",
+  "guid": "5571eb0f65ab42c9b14c314c95cf9509",
+  "w": 312,
+  "h": 262
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   10,
+   399,
+   375,
+   144
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_Plate_Wood_A.png",
+  "guid": "b02e0dffba054af89afbc26deb6208cb",
+  "w": 375,
+  "h": 144
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   402,
+   366,
+   368,
+   177
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_Plate_Wood_B.png",
+  "guid": "14e39ba739374480b41fda4594b1563d",
+  "w": 368,
+  "h": 177
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   784,
+   318,
+   371,
+   224
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_Plate_Wood_C.png",
+  "guid": "c8535d09336941fca86d1880a8bac792",
+  "w": 371,
+  "h": 224
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   1189,
+   284,
+   306,
+   188
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Prop_Spikes_Bone_A.png",
+  "guid": "44c8cef0810f48eb8276310e5dd19678",
+  "w": 306,
+  "h": 188
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   1190,
+   479,
+   317,
+   196
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Prop_Spikes_Ice_A.png",
+  "guid": "ab62b79cc3d8488abeeedbd14ad77cc5",
+  "w": 317,
+  "h": 196
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   12,
+   587,
+   382,
+   388
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_LogSwing_A.png",
+  "guid": "247fe64c57ce46e6abc2d5a9052a5e8f",
+  "w": 382,
+  "h": 388
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   399,
+   588,
+   384,
+   388
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_LogSwing_B.png",
+  "guid": "c92aebbf7d634e5689ef1d5ab2e3d3fb",
+  "w": 384,
+  "h": 388
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   801,
+   588,
+   362,
+   386
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_LogSwing_C.png",
+  "guid": "d946a6701b564072be7916d49ec205ed",
+  "w": 362,
+  "h": 386
+ },
+ {
+  "set": "WoodStructures",
+  "source": "Assets/Art/Level01/ModularSources/Structures/WoodStructures_Set.png",
+  "rect": [
+   1186,
+   676,
+   338,
+   335
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodStructures/Trap_Ball_Chain_A.png",
+  "guid": "ff5fa8db52e94f169d0fd6312d05e8d0",
+  "w": 338,
+  "h": 335
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   28,
+   241,
+   109,
+   59
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_01.png",
+  "guid": "f7ab90a2eabc4a14b14ed648e4829e0e",
+  "w": 109,
+  "h": 59
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   42,
+   71,
+   146,
+   93
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_02.png",
+  "guid": "3006c5ec56664aeb983b42329763857f",
+  "w": 146,
+  "h": 93
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   154,
+   236,
+   333,
+   62
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_03.png",
+  "guid": "d8215faa9fc74aa68ac60a864573e05a",
+  "w": 333,
+  "h": 62
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   173,
+   73,
+   448,
+   103
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_04.png",
+  "guid": "63a2cd463efd4b459beae5ff38357c3d",
+  "w": 448,
+  "h": 103
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   498,
+   222,
+   353,
+   103
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_05.png",
+  "guid": "d0b43b8a8e86439ba903b8a20cbbc71d",
+  "w": 353,
+  "h": 103
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   632,
+   51,
+   893,
+   145
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_06.png",
+  "guid": "71b51d9b54d24af6989e43bb0a50e69c",
+  "w": 893,
+  "h": 145
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   871,
+   217,
+   252,
+   134
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_07.png",
+  "guid": "e55bb93b541f49f6be95aa8f6919c926",
+  "w": 252,
+  "h": 134
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   1139,
+   226,
+   378,
+   117
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_08.png",
+  "guid": "2cd8c86a67604ca2a8064b53c7a60967",
+  "w": 378,
+  "h": 117
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   28,
+   365,
+   251,
+   108
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_09.png",
+  "guid": "416fb9ef4b454d1090de4144a806b5aa",
+  "w": 251,
+  "h": 108
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   43,
+   520,
+   210,
+   62
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_10.png",
+  "guid": "3480193ec376434987ce42ac5416d30b",
+  "w": 210,
+  "h": 62
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   243,
+   514,
+   182,
+   81
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_11.png",
+  "guid": "4be07930c6c6419aa3b4b62eda2aa88b",
+  "w": 182,
+  "h": 81
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   287,
+   348,
+   81,
+   107
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_12.png",
+  "guid": "de6284d9767c438ebfdee4c2852380e8",
+  "w": 81,
+  "h": 107
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   372,
+   350,
+   165,
+   111
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_13.png",
+  "guid": "b90b221d17af4a4aabcd1e15b8d044b2",
+  "w": 165,
+  "h": 111
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   457,
+   491,
+   120,
+   106
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_14.png",
+  "guid": "d04dc05177a844eb9166e9b8aaa79ae3",
+  "w": 120,
+  "h": 106
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   562,
+   350,
+   72,
+   112
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_15.png",
+  "guid": "2b870f314a724c22a9ee1fc9eec1026c",
+  "w": 72,
+  "h": 112
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   605,
+   493,
+   354,
+   109
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_16.png",
+  "guid": "b801475986c14ad9800032c4f5df23e9",
+  "w": 354,
+  "h": 109
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   647,
+   365,
+   76,
+   97
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_17.png",
+  "guid": "7d55ae87f78849f4904b00b4d8e75c17",
+  "w": 76,
+  "h": 97
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   729,
+   393,
+   71,
+   69
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_18.png",
+  "guid": "acf8fdeb0a5e4776aa0a603d332570f2",
+  "w": 71,
+  "h": 69
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   811,
+   381,
+   59,
+   79
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_19.png",
+  "guid": "b1dcb872a7cd435c94343bf6cfb2123d",
+  "w": 59,
+  "h": 79
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   872,
+   397,
+   53,
+   62
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_20.png",
+  "guid": "d15cb255bf414989a9cfc36e77edf9a5",
+  "w": 53,
+  "h": 62
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   940,
+   356,
+   167,
+   105
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_21.png",
+  "guid": "d4b89fd8e2844979925f7a20145c4900",
+  "w": 167,
+  "h": 105
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   966,
+   514,
+   208,
+   97
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_22.png",
+  "guid": "a15e8a8c560947e284b6bee8830866bf",
+  "w": 208,
+  "h": 97
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   1113,
+   373,
+   193,
+   93
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_23.png",
+  "guid": "68262d7f949745a987f6e44f1051c7c0",
+  "w": 193,
+  "h": 93
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   1171,
+   502,
+   338,
+   114
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_24.png",
+  "guid": "969c505461d84d97a9955eb57e144763",
+  "w": 338,
+  "h": 114
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   1299,
+   363,
+   207,
+   108
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_25.png",
+  "guid": "fd2087157ed54fa0ad03e3ac21cbc2b5",
+  "w": 207,
+  "h": 108
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   19,
+   803,
+   444,
+   148
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_26.png",
+  "guid": "b194a5936bf4402a86910a4679c23ca9",
+  "w": 444,
+  "h": 148
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   50,
+   638,
+   72,
+   111
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_27.png",
+  "guid": "7ab80e1b5e864dee9dd602061f0f9179",
+  "w": 72,
+  "h": 111
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   125,
+   651,
+   91,
+   95
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_28.png",
+  "guid": "71df38cbc36744faa1dc16fc28214bd9",
+  "w": 91,
+  "h": 95
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   224,
+   661,
+   59,
+   85
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_29.png",
+  "guid": "df95043574414b878b52e0a6a527120f",
+  "w": 59,
+  "h": 85
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   292,
+   637,
+   174,
+   109
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_30.png",
+  "guid": "8696386ec4b74096a7762384798351be",
+  "w": 174,
+  "h": 109
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   461,
+   800,
+   403,
+   89
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_31.png",
+  "guid": "96ff64cfe7414c949c11efd3780e1366",
+  "w": 403,
+  "h": 89
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   512,
+   636,
+   222,
+   106
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_32.png",
+  "guid": "e012ffb244a14deaa6161fc8b8e963e2",
+  "w": 222,
+  "h": 106
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   756,
+   676,
+   84,
+   63
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_33.png",
+  "guid": "df6197e6d7fb47ba8a0c15d826a4d513",
+  "w": 84,
+  "h": 63
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   843,
+   664,
+   132,
+   74
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_34.png",
+  "guid": "3f15b3f9dcd54729abffde36f43bfbd2",
+  "w": 132,
+  "h": 74
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   865,
+   796,
+   296,
+   129
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_35.png",
+  "guid": "4e74f865c0c84f03a2110f7fbfb74094",
+  "w": 296,
+  "h": 129
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   984,
+   645,
+   527,
+   110
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_36.png",
+  "guid": "1bff4852da1c4ecb991feb2c2ec9a45b",
+  "w": 527,
+  "h": 110
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_01.png",
+  "rect": [
+   1194,
+   781,
+   279,
+   144
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock01_37.png",
+  "guid": "4a15a621469c4160b9dbdb05809286e6",
+  "w": 279,
+  "h": 144
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   38,
+   67,
+   233,
+   217
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_01.png",
+  "guid": "04af622769ed4eedb105a1bd550dd79d",
+  "w": 233,
+  "h": 217
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   298,
+   62,
+   346,
+   213
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_02.png",
+  "guid": "53e2d2f63973497f89a690e913462ea0",
+  "w": 346,
+  "h": 213
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   675,
+   62,
+   513,
+   216
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_03.png",
+  "guid": "0a38ecec37694e67aaaa5b02d09cf379",
+  "w": 513,
+  "h": 216
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   1211,
+   61,
+   295,
+   236
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_04.png",
+  "guid": "eebd99c38d6a424db6f20ed6414ebf15",
+  "w": 295,
+  "h": 236
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   30,
+   327,
+   285,
+   218
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_05.png",
+  "guid": "f7c14e4ac2e4482aaffb367449c50197",
+  "w": 285,
+  "h": 218
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   345,
+   321,
+   297,
+   223
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_06.png",
+  "guid": "9b15b08249d94d1a9d7b76da64300f84",
+  "w": 297,
+  "h": 223
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   672,
+   316,
+   228,
+   231
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_07.png",
+  "guid": "f9e1e70bc0a143af82d3268e7c8fd2d3",
+  "w": 228,
+  "h": 231
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   913,
+   322,
+   281,
+   238
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_08.png",
+  "guid": "97e854a0afdf4fd29e03c45316469915",
+  "w": 281,
+  "h": 238
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   1211,
+   320,
+   296,
+   214
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_09.png",
+  "guid": "a3e8596c2791440083088ca678b94038",
+  "w": 296,
+  "h": 214
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   30,
+   792,
+   367,
+   187
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_10.png",
+  "guid": "0574422e2c2845a0b72c6b886b7d42d3",
+  "w": 367,
+  "h": 187
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   42,
+   587,
+   63,
+   172
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_11.png",
+  "guid": "d713699297be4aa38e34f082aa921822",
+  "w": 63,
+  "h": 172
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   160,
+   577,
+   74,
+   183
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_12.png",
+  "guid": "e84d5a5d6142484b8d32a85b2af1897f",
+  "w": 74,
+  "h": 183
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   268,
+   573,
+   120,
+   185
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_13.png",
+  "guid": "ec22f91c744b45fd9daa6649dac047b7",
+  "w": 120,
+  "h": 185
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   420,
+   790,
+   267,
+   181
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_14.png",
+  "guid": "87d02f45f3ff4f369349b15cd036ae89",
+  "w": 267,
+  "h": 181
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   422,
+   581,
+   78,
+   179
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_15.png",
+  "guid": "ed39f78638ec4c7b8ba7510c21a582f5",
+  "w": 78,
+  "h": 179
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   540,
+   576,
+   110,
+   182
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_16.png",
+  "guid": "54559cebe70b4d16ab76f67def232d4f",
+  "w": 110,
+  "h": 182
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   673,
+   631,
+   161,
+   110
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_17.png",
+  "guid": "3b184485fe0840f2808281ed6501110b",
+  "w": 161,
+  "h": 110
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   707,
+   791,
+   93,
+   189
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_18.png",
+  "guid": "d70224cb408d46b78514b0ce5d366345",
+  "w": 93,
+  "h": 189
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   817,
+   781,
+   167,
+   196
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_19.png",
+  "guid": "5e9d8c3479ee46ba940f8380a9af94bf",
+  "w": 167,
+  "h": 196
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   867,
+   650,
+   129,
+   86
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_20.png",
+  "guid": "7a458b35618b416cb60f3733e9d9ddf3",
+  "w": 129,
+  "h": 86
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   1011,
+   844,
+   80,
+   101
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_21.png",
+  "guid": "25cd360a613e46e084206b157351324f",
+  "w": 80,
+  "h": 101
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   1022,
+   597,
+   162,
+   154
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_22.png",
+  "guid": "c25092a2014747efa145a9700cdbb569",
+  "w": 162,
+  "h": 154
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   1103,
+   841,
+   117,
+   102
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_23.png",
+  "guid": "e678f0b8707a46e9855e083a3f4be16a",
+  "w": 117,
+  "h": 102
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   1196,
+   590,
+   113,
+   153
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_24.png",
+  "guid": "344fbacb95094d419154a42f34f7cf49",
+  "w": 113,
+  "h": 153
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   1234,
+   841,
+   68,
+   98
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_25.png",
+  "guid": "66ad5fe9f53b4306aaf9efe0bb265297",
+  "w": 68,
+  "h": 98
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   1316,
+   838,
+   205,
+   114
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_26.png",
+  "guid": "70bc89f8ccfc475a9420932af7889639",
+  "w": 205,
+  "h": 114
+ },
+ {
+  "set": "WoodDocks",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/WoodDock_Set_02.png",
+  "rect": [
+   1329,
+   631,
+   182,
+   120
+  ],
+  "file": "Assets/Art/Level01/Slices/WoodDocks/Prop_Dock02_27.png",
+  "guid": "fd31666015574c3f9416882c3a69d8d3",
+  "w": 182,
+  "h": 120
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   18,
+   13,
+   842,
+   163
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_01.png",
+  "guid": "f37b67be4f004c64b6e9a9284c210f6f",
+  "w": 842,
+  "h": 163
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   18,
+   183,
+   842,
+   174
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_02.png",
+  "guid": "d00c45156bec4145b106c44492a9aa5d",
+  "w": 842,
+  "h": 174
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   885,
+   186,
+   870,
+   171
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_03.png",
+  "guid": "49e450cc3e5b465cbc346056efe7310e",
+  "w": 870,
+  "h": 171
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   886,
+   9,
+   872,
+   168
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_04.png",
+  "guid": "cda9e564b2eb4fffb699b449dbe52774",
+  "w": 872,
+  "h": 168
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   17,
+   370,
+   851,
+   150
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_05.png",
+  "guid": "178a3f334efc4dd28e9a43896e1d63c9",
+  "w": 851,
+  "h": 150
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   892,
+   368,
+   864,
+   152
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_06.png",
+  "guid": "172b701addfd4563981a66146157612d",
+  "w": 864,
+  "h": 152
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   14,
+   754,
+   157,
+   98
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_07.png",
+  "guid": "0075ab49d5a749f58c0f6a69f365d251",
+  "w": 157,
+  "h": 98
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   18,
+   541,
+   160,
+   188
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_08.png",
+  "guid": "7793d2850a1d4f0787fa1689f4a3382e",
+  "w": 160,
+  "h": 188
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   184,
+   748,
+   165,
+   107
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_09.png",
+  "guid": "1aca4c60060d44139d28e99d2f602f94",
+  "w": 165,
+  "h": 107
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   193,
+   541,
+   165,
+   188
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_10.png",
+  "guid": "0d12c3267af24983a1992120f248b245",
+  "w": 165,
+  "h": 188
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   361,
+   771,
+   126,
+   82
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_11.png",
+  "guid": "b8304c2c0316427380003112ea232b7e",
+  "w": 126,
+  "h": 82
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   379,
+   547,
+   170,
+   182
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_12.png",
+  "guid": "bc5d369465114480b91f39b0860d392e",
+  "w": 170,
+  "h": 182
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   502,
+   751,
+   164,
+   107
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_13.png",
+  "guid": "4110d327d9474708b9770cbc16e41798",
+  "w": 164,
+  "h": 107
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   571,
+   542,
+   165,
+   175
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_14.png",
+  "guid": "9017159d50cf4196bab8e601d43f6254",
+  "w": 165,
+  "h": 175
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   682,
+   733,
+   115,
+   129
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_15.png",
+  "guid": "10e5f5f69e714080b05c96206cbaf0d3",
+  "w": 115,
+  "h": 129
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   753,
+   543,
+   159,
+   174
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_16.png",
+  "guid": "ef30350fd75b45269963a807035fc1e8",
+  "w": 159,
+  "h": 174
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   814,
+   727,
+   124,
+   135
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_17.png",
+  "guid": "b99bd82e941c4a8c9f0063b13e910207",
+  "w": 124,
+  "h": 135
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   929,
+   544,
+   151,
+   173
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_18.png",
+  "guid": "b0529471d2b94875a10b84be700a71c3",
+  "w": 151,
+  "h": 173
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   959,
+   734,
+   117,
+   115
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_19.png",
+  "guid": "e299c4f292db4f28969c0b166cb7f286",
+  "w": 117,
+  "h": 115
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   1086,
+   748,
+   166,
+   114
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_20.png",
+  "guid": "19ddbe28348b43398f1b31398c08f762",
+  "w": 166,
+  "h": 114
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   1102,
+   547,
+   149,
+   169
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_21.png",
+  "guid": "e3e354f0342e4bad911f977a95ae7b03",
+  "w": 149,
+  "h": 169
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   1270,
+   543,
+   159,
+   165
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_22.png",
+  "guid": "55c54e0f280d47038316bd4af117842e",
+  "w": 159,
+  "h": 165
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   1271,
+   727,
+   129,
+   121
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_23.png",
+  "guid": "541716471d7c4a44a4b74cdf40fc9381",
+  "w": 129,
+  "h": 121
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   1418,
+   759,
+   184,
+   85
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_24.png",
+  "guid": "80e1722c50b84e7e97570337e1df1302",
+  "w": 184,
+  "h": 85
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   1448,
+   547,
+   154,
+   168
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_25.png",
+  "guid": "18b37d4bae2d47099c015008c15cb53b",
+  "w": 154,
+  "h": 168
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   1610,
+   766,
+   155,
+   79
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_26.png",
+  "guid": "3e66a9023973445da283483f57238ac0",
+  "w": 155,
+  "h": 79
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/ShoreTiles_Set.png",
+  "rect": [
+   1612,
+   548,
+   146,
+   164
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Shore_27.png",
+  "guid": "4eb9ca9cab624be688769c197cc05dcc",
+  "w": 146,
+  "h": 164
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/Seabed_Set.png",
+  "rect": [
+   2,
+   14,
+   706,
+   650
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Seabed_01.png",
+  "guid": "a050c53e5c9a425ba99cbd6cc9eb221c",
+  "w": 706,
+  "h": 650
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/Seabed_Set.png",
+  "rect": [
+   726,
+   265,
+   714,
+   398
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Seabed_02.png",
+  "guid": "cbe4e6285ada4b17830a9ab8c7b070d8",
+  "w": 714,
+  "h": 398
+ },
+ {
+  "set": "Water",
+  "source": "Assets/Art/Level01/ModularSources/Water/Seabed_Set.png",
+  "rect": [
+   1458,
+   128,
+   712,
+   530
+  ],
+  "file": "Assets/Art/Level01/Slices/Water/Prop_Seabed_03.png",
+  "guid": "33118cf6263a4309a2b07b30c46b04da",
+  "w": 712,
+  "h": 530
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   4,
+   23,
+   339,
+   457
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_01.png",
+  "guid": "6153caad6b504bdf81a29107ce8cac37",
+  "w": 339,
+  "h": 457
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   324,
+   64,
+   270,
+   410
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_02.png",
+  "guid": "8a2837d62e904685908184ed94bc26aa",
+  "w": 270,
+  "h": 410
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   559,
+   41,
+   750,
+   434
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_03.png",
+  "guid": "3016c07a75d1459fb6ef0eedb6c49c62",
+  "w": 750,
+  "h": 434
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   1285,
+   38,
+   251,
+   436
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_04.png",
+  "guid": "e4aa9e79c8604b2892aab52f5aa8fc29",
+  "w": 251,
+  "h": 436
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   9,
+   536,
+   292,
+   399
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_05.png",
+  "guid": "8b631eacd54e4743b2d4e487a3b31140",
+  "w": 292,
+  "h": 399
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   252,
+   533,
+   279,
+   399
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_06.png",
+  "guid": "3dd493fc7dd84aa29d970f9480e5a0ad",
+  "w": 279,
+  "h": 399
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   481,
+   552,
+   319,
+   381
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_07.png",
+  "guid": "08e9a4026fd242dca74186771d65c4b5",
+  "w": 319,
+  "h": 381
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   779,
+   542,
+   244,
+   393
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_08.png",
+  "guid": "e1d9180948754959afe0a0b2f520c5e9",
+  "w": 244,
+  "h": 393
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   1006,
+   539,
+   262,
+   396
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_09.png",
+  "guid": "abcbe803528d4a34bea726a46740446b",
+  "w": 262,
+  "h": 396
+ },
+ {
+  "set": "Trees",
+  "source": "Assets/Art/Level01/ModularSources/Props/Trees_Set_02.png",
+  "rect": [
+   1259,
+   532,
+   277,
+   402
+  ],
+  "file": "Assets/Art/Level01/Slices/Trees/Prop_Tree_10.png",
+  "guid": "2796538ede894be7ab8addc74d081e78",
+  "w": 277,
+  "h": 402
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   2,
+   193,
+   245,
+   158
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_01.png",
+  "guid": "b223aa8bd6454f2b9ac21fc280b8131c",
+  "w": 245,
+  "h": 158
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   11,
+   2,
+   290,
+   190
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_02.png",
+  "guid": "bc91d75dd65e4bc29f4bbc3e18d5c68d",
+  "w": 290,
+  "h": 190
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   251,
+   193,
+   244,
+   157
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_03.png",
+  "guid": "c33680cf194d44819b746a44c3b31561",
+  "w": 244,
+  "h": 157
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   291,
+   2,
+   727,
+   197
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_04.png",
+  "guid": "3e5c81f64a9c4c4e80efd19628c6a951",
+  "w": 727,
+  "h": 197
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   492,
+   196,
+   280,
+   155
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_05.png",
+  "guid": "39c73174ed024299ae1914caa8a6a03d",
+  "w": 280,
+  "h": 155
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   769,
+   191,
+   258,
+   160
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_06.png",
+  "guid": "cec90e51c57142b1ada4e01e57dc236f",
+  "w": 258,
+  "h": 160
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1009,
+   30,
+   144,
+   133
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_07.png",
+  "guid": "372b8dd17f304fa8adff2c1b415190ad",
+  "w": 144,
+  "h": 133
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1036,
+   206,
+   123,
+   128
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_08.png",
+  "guid": "b6bbb7088a204d14a5e3494983e241c8",
+  "w": 123,
+  "h": 128
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1145,
+   10,
+   141,
+   154
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_09.png",
+  "guid": "e199354652a04aeaaff1b64500f739ed",
+  "w": 141,
+  "h": 154
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1163,
+   204,
+   120,
+   123
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_10.png",
+  "guid": "eeb6e392bcb8403fb9119dec1a1c482a",
+  "w": 120,
+  "h": 123
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1283,
+   219,
+   127,
+   107
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_11.png",
+  "guid": "d6547d7e2ef34dcd8480a77ec92da376",
+  "w": 127,
+  "h": 107
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1285,
+   46,
+   118,
+   119
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_12.png",
+  "guid": "4918790377564c78855e2642c438ec25",
+  "w": 118,
+  "h": 119
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1405,
+   15,
+   131,
+   162
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_13.png",
+  "guid": "0e7490ca497d4a0ea545cd4d8472a781",
+  "w": 131,
+  "h": 162
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1411,
+   212,
+   118,
+   118
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_14.png",
+  "guid": "163cd781347e422288f817cad1ad3ef5",
+  "w": 118,
+  "h": 118
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   10,
+   517,
+   249,
+   113
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_15.png",
+  "guid": "d2e6e487f4024e19ac7b64821842f3d6",
+  "w": 249,
+  "h": 113
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   11,
+   353,
+   252,
+   157
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_16.png",
+  "guid": "7ce74d15abd54801be7eb6eaa68fb7d7",
+  "w": 252,
+  "h": 157
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   263,
+   513,
+   252,
+   118
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_17.png",
+  "guid": "9266f95915ed47cc972aca674c963e88",
+  "w": 252,
+  "h": 118
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   282,
+   352,
+   220,
+   158
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_18.png",
+  "guid": "3e1a31f63d25448a975ddb096a3c5506",
+  "w": 220,
+  "h": 158
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   519,
+   363,
+   256,
+   149
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_19.png",
+  "guid": "f504591235c6484d93691e56aa93dea7",
+  "w": 256,
+  "h": 149
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   521,
+   519,
+   254,
+   105
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_20.png",
+  "guid": "13400ac2b9ec42b8a459ccb137accef5",
+  "w": 254,
+  "h": 105
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   780,
+   517,
+   250,
+   113
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_21.png",
+  "guid": "c62adda220e24959a6bbf7a8abb7233f",
+  "w": 250,
+  "h": 113
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   789,
+   342,
+   224,
+   177
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_22.png",
+  "guid": "0b8a39c82c4f48469d0355091793a6c9",
+  "w": 224,
+  "h": 177
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1024,
+   352,
+   117,
+   146
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_23.png",
+  "guid": "ea90e795191e4bb88881881ceb8b7bc3",
+  "w": 117,
+  "h": 146
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1042,
+   503,
+   115,
+   133
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_24.png",
+  "guid": "1d234d49033346028d346eeffe11c186",
+  "w": 115,
+  "h": 133
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1157,
+   359,
+   127,
+   139
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_25.png",
+  "guid": "0795ca1a522a445b8f999b31394e594f",
+  "w": 127,
+  "h": 139
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1169,
+   504,
+   114,
+   129
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_26.png",
+  "guid": "edccfc5f01074534b084f531b9574a8a",
+  "w": 114,
+  "h": 129
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1285,
+   375,
+   129,
+   112
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_27.png",
+  "guid": "023b005ec57f49bd8c12b250206150d7",
+  "w": 129,
+  "h": 112
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1291,
+   503,
+   114,
+   127
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_28.png",
+  "guid": "64531d2a2f8746a781aa4515ba7a3fa9",
+  "w": 114,
+  "h": 127
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1413,
+   504,
+   117,
+   131
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_29.png",
+  "guid": "105c9bf69f53469f9e6922c505a32bfb",
+  "w": 117,
+  "h": 131
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1417,
+   370,
+   116,
+   127
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_30.png",
+  "guid": "b3be5e4dbfb0468ea3aeac8a601f4658",
+  "w": 116,
+  "h": 127
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   2,
+   917,
+   542,
+   103
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_31.png",
+  "guid": "c65027cc1d62435e93fd60f5b5d70954",
+  "w": 542,
+  "h": 103
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   5,
+   810,
+   150,
+   113
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_32.png",
+  "guid": "b4a44e0b57844dcfa8f0d41a216f6e15",
+  "w": 150,
+  "h": 113
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   28,
+   636,
+   109,
+   162
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_33.png",
+  "guid": "6b163d475afd438fb7fb859739beb207",
+  "w": 109,
+  "h": 162
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   155,
+   809,
+   134,
+   113
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_34.png",
+  "guid": "be243f8047224c109bdce2f3b2d493f3",
+  "w": 134,
+  "h": 113
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   157,
+   641,
+   91,
+   156
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_35.png",
+  "guid": "dcdc753775a04cf78640822b628bf816",
+  "w": 91,
+  "h": 156
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   267,
+   643,
+   101,
+   153
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_36.png",
+  "guid": "c242525afcc747eea9fbe1035ecdf607",
+  "w": 101,
+  "h": 153
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   291,
+   813,
+   119,
+   104
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_37.png",
+  "guid": "bfcb085621ad4a658ba2007da2172d8b",
+  "w": 119,
+  "h": 104
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   378,
+   636,
+   101,
+   158
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_38.png",
+  "guid": "725dd86d713c408eb0cf8cd875bd0aa1",
+  "w": 101,
+  "h": 158
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   408,
+   802,
+   128,
+   113
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_39.png",
+  "guid": "a345af99ca4e42ef97058859255f0fdb",
+  "w": 128,
+  "h": 113
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   484,
+   650,
+   139,
+   144
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_40.png",
+  "guid": "27fa1053cd8d4048a4d73624245b8c1d",
+  "w": 139,
+  "h": 144
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   541,
+   812,
+   108,
+   104
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_41.png",
+  "guid": "09b7a9a67bf540f7a10a86f1a4475303",
+  "w": 108,
+  "h": 104
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   551,
+   933,
+   92,
+   81
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_42.png",
+  "guid": "5551ac1df4254c3485780e1e9d03c204",
+  "w": 92,
+  "h": 81
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   618,
+   645,
+   400,
+   150
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_43.png",
+  "guid": "9a0f29efbce947e89ec004e75a9b9fa0",
+  "w": 400,
+  "h": 150
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   646,
+   811,
+   98,
+   102
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_44.png",
+  "guid": "c0f84fde1b6b454d8c41d4b429b8da6d",
+  "w": 98,
+  "h": 102
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   646,
+   931,
+   87,
+   82
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_45.png",
+  "guid": "173ecb61a9024edeab410d7e888a186f",
+  "w": 87,
+  "h": 82
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   738,
+   933,
+   94,
+   80
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_46.png",
+  "guid": "893dbc950d194f138b8626f270ae38da",
+  "w": 94,
+  "h": 80
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   743,
+   815,
+   97,
+   102
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_47.png",
+  "guid": "3d46d8787ceb488392bd50c7a8fb260b",
+  "w": 97,
+  "h": 102
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   833,
+   930,
+   106,
+   85
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_48.png",
+  "guid": "33dc3cae3ef94b42929b7c075a58282e",
+  "w": 106,
+  "h": 85
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   839,
+   807,
+   94,
+   111
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_49.png",
+  "guid": "04793e3c9f9e43ca8f67d86c6dad931d",
+  "w": 94,
+  "h": 111
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   939,
+   921,
+   95,
+   98
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_50.png",
+  "guid": "34d8681ef2964ee3a35492428332a787",
+  "w": 95,
+  "h": 98
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   950,
+   819,
+   117,
+   87
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_51.png",
+  "guid": "048d1efa09794e03a81528faf93af325",
+  "w": 117,
+  "h": 87
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1014,
+   919,
+   96,
+   101
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_52.png",
+  "guid": "17c21865d4eb43d6903d0a3293253127",
+  "w": 96,
+  "h": 101
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1021,
+   637,
+   128,
+   174
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_53.png",
+  "guid": "e6e771a596ab46f0883397e4b5916581",
+  "w": 128,
+  "h": 174
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1067,
+   822,
+   109,
+   83
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_54.png",
+  "guid": "1e646f18b0c046f589e3a5d586b49994",
+  "w": 109,
+  "h": 83
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1111,
+   919,
+   91,
+   100
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_55.png",
+  "guid": "6f2a64e59c424b34a132bdf3ed1c78ec",
+  "w": 91,
+  "h": 100
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1142,
+   637,
+   128,
+   174
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_56.png",
+  "guid": "afa48093350a4f169efe9ed6ff4e59f9",
+  "w": 128,
+  "h": 174
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1177,
+   815,
+   98,
+   96
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_57.png",
+  "guid": "25be41ed032c44608f13fbafc716c224",
+  "w": 98,
+  "h": 96
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1195,
+   914,
+   78,
+   106
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_58.png",
+  "guid": "c40aa9c51fb04480b73f516f02c31261",
+  "w": 78,
+  "h": 106
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1255,
+   924,
+   66,
+   90
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_59.png",
+  "guid": "83ab24c35f18433ba883ea310c81a67b",
+  "w": 66,
+  "h": 90
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1256,
+   638,
+   129,
+   174
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_60.png",
+  "guid": "a08c48e5908b4137b269094a9620cf71",
+  "w": 129,
+  "h": 174
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1279,
+   819,
+   132,
+   94
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_61.png",
+  "guid": "438c92f55b034becaa28eab01535881e",
+  "w": 132,
+  "h": 94
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1300,
+   931,
+   62,
+   85
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_62.png",
+  "guid": "8fd6f93e638642679790e258444283c1",
+  "w": 62,
+  "h": 85
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1345,
+   940,
+   98,
+   77
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_63.png",
+  "guid": "4d20475fe7da4acb92786edf59f0c935",
+  "w": 98,
+  "h": 77
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1382,
+   638,
+   128,
+   171
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_64.png",
+  "guid": "e807ec0f142a4ca5914d0a71eb0d22e4",
+  "w": 128,
+  "h": 171
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1417,
+   812,
+   111,
+   84
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_65.png",
+  "guid": "2a50089b48b04f0e8bdb28c94360030d",
+  "w": 111,
+  "h": 84
+ },
+ {
+  "set": "CampProps",
+  "source": "Assets/Art/Level01/ModularSources/Props/CampProps_Set_02.png",
+  "rect": [
+   1441,
+   891,
+   94,
+   129
+  ],
+  "file": "Assets/Art/Level01/Slices/CampProps/Prop_Camp_66.png",
+  "guid": "8e9ca327f5e644ab8b8215afa43b8acf",
+  "w": 94,
+  "h": 129
+ },
+ {
+  "set": "MossyCliffs",
+  "source": "Assets/Art/Level01/ModularSources/Props/MossyCliffs_Set.png",
+  "rect": [
+   5,
+   0,
+   613,
+   554
+  ],
+  "file": "Assets/Art/Level01/Slices/MossyCliffs/Prop_Cliff_01.png",
+  "guid": "2b7bc24af07844c8a940e3b3d210b0f7",
+  "w": 613,
+  "h": 554
+ },
+ {
+  "set": "MossyCliffs",
+  "source": "Assets/Art/Level01/ModularSources/Props/MossyCliffs_Set.png",
+  "rect": [
+   924,
+   0,
+   611,
+   503
+  ],
+  "file": "Assets/Art/Level01/Slices/MossyCliffs/Prop_Cliff_02.png",
+  "guid": "b44cda0731ad4deabd010107afc45865",
+  "w": 611,
+  "h": 503
+ },
+ {
+  "set": "MossyCliffs",
+  "source": "Assets/Art/Level01/ModularSources/Props/MossyCliffs_Set.png",
+  "rect": [
+   525,
+   8,
+   412,
+   659
+  ],
+  "file": "Assets/Art/Level01/Slices/MossyCliffs/Prop_Cliff_03.png",
+  "guid": "71b19e230d7b41fdbad0f2a43d1b4e42",
+  "w": 412,
+  "h": 659
+ },
+ {
+  "set": "MossyCliffs",
+  "source": "Assets/Art/Level01/ModularSources/Props/MossyCliffs_Set.png",
+  "rect": [
+   11,
+   585,
+   492,
+   399
+  ],
+  "file": "Assets/Art/Level01/Slices/MossyCliffs/Prop_Cliff_04.png",
+  "guid": "5067e6960130481093be1576757600b5",
+  "w": 492,
+  "h": 399
+ },
+ {
+  "set": "MossyCliffs",
+  "source": "Assets/Art/Level01/ModularSources/Props/MossyCliffs_Set.png",
+  "rect": [
+   514,
+   694,
+   455,
+   310
+  ],
+  "file": "Assets/Art/Level01/Slices/MossyCliffs/Prop_Cliff_05.png",
+  "guid": "d24757eb4eb74f7a8779bd8e25aa5c03",
+  "w": 455,
+  "h": 310
+ },
+ {
+  "set": "MossyCliffs",
+  "source": "Assets/Art/Level01/ModularSources/Props/MossyCliffs_Set.png",
+  "rect": [
+   973,
+   448,
+   544,
+   559
+  ],
+  "file": "Assets/Art/Level01/Slices/MossyCliffs/Prop_Cliff_06.png",
+  "guid": "eb2f5b13e8bd49be99f20cf5393db788",
+  "w": 544,
+  "h": 559
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   14,
+   20,
+   495,
+   321
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_01.png",
+  "guid": "936a04ddf6574de38c6a5ac1b18522bf",
+  "w": 495,
+  "h": 321
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   524,
+   16,
+   487,
+   319
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_02.png",
+  "guid": "a39c1c6f861649158b0a4378b55d0381",
+  "w": 487,
+  "h": 319
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   910,
+   247,
+   31,
+   36
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_03.png",
+  "guid": "ee4a0cbeec494c7794cc25eb5d60faff",
+  "w": 31,
+  "h": 36
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1028,
+   36,
+   313,
+   214
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_04.png",
+  "guid": "5d37bcd2bd6b4980b10a449aec78a59e",
+  "w": 313,
+  "h": 214
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1070,
+   219,
+   38,
+   46
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_05.png",
+  "guid": "3c822ad06e8a4da7957d7a3d4b3ea64f",
+  "w": 38,
+  "h": 46
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1187,
+   223,
+   32,
+   37
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_06.png",
+  "guid": "00cd87a5bb594218b7f858b15dd2a907",
+  "w": 32,
+  "h": 37
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1222,
+   208,
+   108,
+   124
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_07.png",
+  "guid": "ef1e2568c96e4ca6b5e1c01652e0000e",
+  "w": 108,
+  "h": 124
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1337,
+   41,
+   187,
+   230
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_08.png",
+  "guid": "817263599bf140c0aecba62d6c4585c8",
+  "w": 187,
+  "h": 230
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   12,
+   379,
+   340,
+   136
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_09.png",
+  "guid": "8fadc44833534f5f9dbd19f124ba78d7",
+  "w": 340,
+  "h": 136
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   362,
+   379,
+   321,
+   138
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_10.png",
+  "guid": "3c27f8834ef445e686902a45eff84a1d",
+  "w": 321,
+  "h": 138
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   640,
+   279,
+   48,
+   50
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_11.png",
+  "guid": "7db64e0ec34946fdaf1bcdfccd53052c",
+  "w": 48,
+  "h": 50
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   692,
+   378,
+   161,
+   111
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_12.png",
+  "guid": "f92a6e0b371e4041ac3642cd49288530",
+  "w": 161,
+  "h": 111
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   788,
+   476,
+   41,
+   50
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_13.png",
+  "guid": "706bb9864e654c799d933f271b27c6c0",
+  "w": 41,
+  "h": 50
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   819,
+   380,
+   175,
+   123
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_14.png",
+  "guid": "3717d296d16847f985057f6bb6880ff2",
+  "w": 175,
+  "h": 123
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1011,
+   381,
+   135,
+   121
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_15.png",
+  "guid": "d69219f259b941fcbbf66873f14663f6",
+  "w": 135,
+  "h": 121
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1134,
+   465,
+   44,
+   33
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_16.png",
+  "guid": "be98f7bbde1643588f19f2e9bb2b448e",
+  "w": 44,
+  "h": 33
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1141,
+   288,
+   31,
+   39
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_17.png",
+  "guid": "b027eea94fab45f4900006be8b100ade",
+  "w": 31,
+  "h": 39
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1168,
+   417,
+   101,
+   72
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_18.png",
+  "guid": "ad72ff3b69794392ad57d0b711c7b7e9",
+  "w": 101,
+  "h": 72
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1177,
+   479,
+   39,
+   27
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_19.png",
+  "guid": "9b685c1f824c46bd9200b3f92ee674f5",
+  "w": 39,
+  "h": 27
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1249,
+   349,
+   38,
+   46
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_20.png",
+  "guid": "474135a38d3248a78a1f3b76fb0e6e62",
+  "w": 38,
+  "h": 46
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1306,
+   421,
+   63,
+   63
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_21.png",
+  "guid": "efae6d0ae1e54ceeb49af0ecccc88621",
+  "w": 63,
+  "h": 63
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1339,
+   284,
+   36,
+   40
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_22.png",
+  "guid": "f3b48cede7ae4c1b9776b27d4909296b",
+  "w": 36,
+  "h": 40
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1357,
+   469,
+   47,
+   32
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_23.png",
+  "guid": "59a1e8366d0546bc9f22cd361f8a688d",
+  "w": 47,
+  "h": 32
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1366,
+   395,
+   105,
+   84
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_24.png",
+  "guid": "7d7633c2bee742029ecf9ec6166b747e",
+  "w": 105,
+  "h": 84
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1445,
+   439,
+   78,
+   50
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_25.png",
+  "guid": "32e8ff365a8a47e3afffe9dbc0240182",
+  "w": 78,
+  "h": 50
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   0,
+   823,
+   224,
+   129
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_26.png",
+  "guid": "8fa472f96fa040faba7eff7c653a4f3b",
+  "w": 224,
+  "h": 129
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   10,
+   551,
+   334,
+   244
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_27.png",
+  "guid": "3727f25607f540788ae09648d248445f",
+  "w": 334,
+  "h": 244
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   229,
+   823,
+   226,
+   129
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_28.png",
+  "guid": "fa5768eeddc44b55b19a87431c2c1aa2",
+  "w": 226,
+  "h": 129
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   375,
+   551,
+   370,
+   238
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_29.png",
+  "guid": "9af543667078439cbc86abfb375afe51",
+  "w": 370,
+  "h": 238
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   457,
+   823,
+   225,
+   124
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_30.png",
+  "guid": "1d702e571ec147f4ae2eb7084ac4319b",
+  "w": 225,
+  "h": 124
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   686,
+   822,
+   223,
+   126
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_31.png",
+  "guid": "89d47989675d4e03a43fb36d52b6d12b",
+  "w": 223,
+  "h": 126
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   776,
+   925,
+   34,
+   44
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_32.png",
+  "guid": "5f54a7b72847468cb16311d5070900cd",
+  "w": 34,
+  "h": 44
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   779,
+   550,
+   238,
+   229
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_33.png",
+  "guid": "0a76f106e02f4147a947cac78d5a6541",
+  "w": 238,
+  "h": 229
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   914,
+   821,
+   221,
+   114
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_34.png",
+  "guid": "2e90b397760a4f8187bf24bb7dbc8960",
+  "w": 221,
+  "h": 114
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   975,
+   659,
+   35,
+   43
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_35.png",
+  "guid": "154162043a6c43cfae3d531c57c93031",
+  "w": 35,
+  "h": 43
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   992,
+   706,
+   41,
+   55
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_36.png",
+  "guid": "b262a272f6f347779b669d75a97a00cc",
+  "w": 41,
+  "h": 55
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   999,
+   962,
+   30,
+   36
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_37.png",
+  "guid": "96ffd6900aa14af790be292dc2662534",
+  "w": 30,
+  "h": 36
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1001,
+   561,
+   143,
+   147
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_38.png",
+  "guid": "5a00a910ce4f4b42b2f8be42c30f71ce",
+  "w": 143,
+  "h": 147
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1020,
+   920,
+   43,
+   55
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_39.png",
+  "guid": "87a400499f4d4294a4159bb47fe3bccb",
+  "w": 43,
+  "h": 55
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1049,
+   894,
+   32,
+   41
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_40.png",
+  "guid": "3f6384c5de68406c84dc0fae725ae0ab",
+  "w": 32,
+  "h": 41
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1141,
+   825,
+   108,
+   95
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_41.png",
+  "guid": "d8c00f03b0c34070842ed2c28915f9d9",
+  "w": 108,
+  "h": 95
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1148,
+   919,
+   59,
+   62
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_42.png",
+  "guid": "50a69e79ae45458ca8856abeee32eaa4",
+  "w": 59,
+  "h": 62
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1171,
+   557,
+   181,
+   176
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_43.png",
+  "guid": "cbec90badd4745e2ab90cb5628b7bb92",
+  "w": 181,
+  "h": 176
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1213,
+   876,
+   71,
+   72
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_44.png",
+  "guid": "9e528cf1aead42fabafb48826b69b66e",
+  "w": 71,
+  "h": 72
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1245,
+   953,
+   30,
+   34
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_45.png",
+  "guid": "10ff135b08d84ff09d4b7dd94a48efa3",
+  "w": 30,
+  "h": 34
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1249,
+   823,
+   88,
+   78
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_46.png",
+  "guid": "2af0e14e86a345f3a91b056b80de965b",
+  "w": 88,
+  "h": 78
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1265,
+   654,
+   33,
+   37
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_47.png",
+  "guid": "9e3b170f66864e4da60baf65dd585f3f",
+  "w": 33,
+  "h": 37
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1310,
+   706,
+   33,
+   40
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_48.png",
+  "guid": "99656cef03fa4afe87877bf15d77a908",
+  "w": 33,
+  "h": 40
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1325,
+   924,
+   204,
+   66
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_49.png",
+  "guid": "74a4ee48cb2e488c8d10e7233596d056",
+  "w": 204,
+  "h": 66
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1328,
+   860,
+   97,
+   83
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_50.png",
+  "guid": "a48830bcb2164376a89d830bf11b6714",
+  "w": 97,
+  "h": 83
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1334,
+   639,
+   64,
+   95
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_51.png",
+  "guid": "a66aeac9a8774b49a62e26d423dffb87",
+  "w": 64,
+  "h": 95
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1334,
+   737,
+   32,
+   44
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_52.png",
+  "guid": "076830135a9b4acfa5b82cca1118c60c",
+  "w": 32,
+  "h": 44
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1377,
+   569,
+   153,
+   109
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_53.png",
+  "guid": "0010b126b0bc49e5b84934fe419c175c",
+  "w": 153,
+  "h": 109
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1407,
+   831,
+   46,
+   35
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_54.png",
+  "guid": "e4d593d083884b4093d8c5bd55926748",
+  "w": 46,
+  "h": 35
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1438,
+   874,
+   68,
+   51
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_55.png",
+  "guid": "41ad3066e6b74ab7b3b175f117dcac88",
+  "w": 68,
+  "h": 51
+ },
+ {
+  "set": "RockGround",
+  "source": "Assets/Art/Level01/ModularSources/Ground/RockGround_Set.png",
+  "rect": [
+   1467,
+   829,
+   65,
+   53
+  ],
+  "file": "Assets/Art/Level01/Slices/RockGround/Prop_RockGround_56.png",
+  "guid": "3e9f2d3e75c549ffb83a35db5ba7bb4a",
+  "w": 65,
+  "h": 53
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   3,
+   6,
+   1771,
+   351
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_01.png",
+  "guid": "2f16559b3b23421e887be6f1f111e2ad",
+  "w": 1771,
+  "h": 351
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   21,
+   371,
+   288,
+   267
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_02.png",
+  "guid": "e6a89944abad449290b78fb2e0d528b0",
+  "w": 288,
+  "h": 267
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   328,
+   371,
+   175,
+   267
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_03.png",
+  "guid": "4fa502674e234b17826d76ad7ff62f34",
+  "w": 175,
+  "h": 267
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   528,
+   373,
+   183,
+   264
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_04.png",
+  "guid": "ec68ce66a4f544d2826923e931de03f5",
+  "w": 183,
+  "h": 264
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   728,
+   374,
+   447,
+   265
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_05.png",
+  "guid": "02d57df7c01940a3834d17566d1f7a75",
+  "w": 447,
+  "h": 265
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   1193,
+   374,
+   557,
+   266
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_06.png",
+  "guid": "ec644a0e0bef48f9b185b5d70ce4170f",
+  "w": 557,
+  "h": 266
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   101,
+   650,
+   191,
+   224
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_07.png",
+  "guid": "d6621175603f42178902801f0824c887",
+  "w": 191,
+  "h": 224
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   405,
+   652,
+   189,
+   222
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_08.png",
+  "guid": "6899958d94624271986807f992e3b562",
+  "w": 189,
+  "h": 222
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   646,
+   665,
+   525,
+   209
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_09.png",
+  "guid": "92711d483bd4403a916489fcba79a784",
+  "w": 525,
+  "h": 209
+ },
+ {
+  "set": "PlatformTiles",
+  "source": "Assets/Art/Level01/ModularSources/Ground/PlatformTiles_Bright_02.png",
+  "rect": [
+   1222,
+   659,
+   522,
+   215
+  ],
+  "file": "Assets/Art/Level01/Slices/PlatformTiles/Prop_PlatformTile_10.png",
+  "guid": "e71dfb676028469ea5ed4a2c360a7fc4",
+  "w": 522,
+  "h": 215
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   173,
+   57,
+   189,
+   152
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_01.png",
+  "guid": "a7fac3602136429e9ac91a984c02e445",
+  "w": 189,
+  "h": 152
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   433,
+   39,
+   191,
+   176
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_02.png",
+  "guid": "cd42448fd10747e893ad04e97d9e53c7",
+  "w": 191,
+  "h": 176
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   678,
+   38,
+   184,
+   168
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_03.png",
+  "guid": "d3eb978fae574a269b906beb650a6731",
+  "w": 184,
+  "h": 168
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   917,
+   31,
+   242,
+   194
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_04.png",
+  "guid": "58a7e7a173154375ba4ee7bfd8c2d95e",
+  "w": 242,
+  "h": 194
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   1203,
+   30,
+   292,
+   196
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_05.png",
+  "guid": "ed9902fdb0324c7ab0604fe7fb5dd42f",
+  "w": 292,
+  "h": 196
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   13,
+   453,
+   753,
+   205
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_06.png",
+  "guid": "6c77d8da79314199afc0d7a059c17f12",
+  "w": 753,
+  "h": 205
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   18,
+   244,
+   461,
+   180
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_07.png",
+  "guid": "25ac5dc58c0e44cd80cca6a459784a7a",
+  "w": 461,
+  "h": 180
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   509,
+   244,
+   467,
+   195
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_08.png",
+  "guid": "481a442341ec4f3794cd7722a21c7d52",
+  "w": 467,
+  "h": 195
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   779,
+   454,
+   744,
+   197
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_09.png",
+  "guid": "a20fadce74474816af4cb934cc0cbbb8",
+  "w": 744,
+  "h": 197
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   1003,
+   243,
+   519,
+   210
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_10.png",
+  "guid": "59cc4f5647c04ac89c6ef0c342a0ca4c",
+  "w": 519,
+  "h": 210
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   24,
+   689,
+   371,
+   130
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_11.png",
+  "guid": "da5372cdab7c440382cc6881c7c39ceb",
+  "w": 371,
+  "h": 130
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   210,
+   854,
+   124,
+   135
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_12.png",
+  "guid": "5d272bbbecc348978a9ab65d6b437ac3",
+  "w": 124,
+  "h": 135
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   365,
+   851,
+   135,
+   138
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_13.png",
+  "guid": "b607d007174a4374920bf734f9c9edcb",
+  "w": 135,
+  "h": 138
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   423,
+   657,
+   343,
+   165
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_14.png",
+  "guid": "d39a628d10924e4eaf3dfb60066f9d0f",
+  "w": 343,
+  "h": 165
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   515,
+   851,
+   132,
+   138
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_15.png",
+  "guid": "940a58de9aea4b5abf0b2f7c9fb491ac",
+  "w": 132,
+  "h": 138
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   681,
+   848,
+   146,
+   142
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_16.png",
+  "guid": "1ad02ca0e7b94f9b8890ebce325c2101",
+  "w": 146,
+  "h": 142
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   795,
+   679,
+   336,
+   136
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_17.png",
+  "guid": "697af16b9cd043a5b60d8393b11a0e28",
+  "w": 336,
+  "h": 136
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   851,
+   854,
+   134,
+   136
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_18.png",
+  "guid": "318d559e9e07401fbbbb707e8341e0f7",
+  "w": 134,
+  "h": 136
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   1018,
+   854,
+   136,
+   136
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_19.png",
+  "guid": "1d5de695469c483eba9580d6d3a98a37",
+  "w": 136,
+  "h": 136
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   1153,
+   656,
+   356,
+   194
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_20.png",
+  "guid": "e45ca541965d45fba0b2c2459fd4e75c",
+  "w": 356,
+  "h": 194
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   1181,
+   855,
+   137,
+   136
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_21.png",
+  "guid": "42b3c9978af14b53be11e3537a72df07",
+  "w": 137,
+  "h": 136
+ },
+ {
+  "set": "Floating",
+  "source": "Assets/Art/Level01/ModularSources/Platforms/FloatingPlatform_Set.png",
+  "rect": [
+   1354,
+   854,
+   132,
+   137
+  ],
+  "file": "Assets/Art/Level01/Slices/Floating/Prop_FloatingPlatform_22.png",
+  "guid": "bf7a53976667413fb7e06d5702b68a1e",
+  "w": 132,
+  "h": 137
+ }
+]

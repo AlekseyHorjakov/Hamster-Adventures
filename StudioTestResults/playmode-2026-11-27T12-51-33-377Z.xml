@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 12:51:51Z" end-time="2026-11-27 12:52:05Z" duration="14,0544835">
+  <test-suite type="TestSuite" id="1035" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-11-27 12:51:51Z" end-time="2026-11-27 12:52:05Z" duration="14.054484" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1066" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-11-27 12:51:51Z" end-time="2026-11-27 12:52:05Z" duration="14.046834" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11132" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1036" name="ArenaBoundaryPlayModeTests" fullname="ArenaBoundaryPlayModeTests" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-27 12:51:51Z" end-time="2026-11-27 12:51:53Z" duration="1.451042" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1039" name="Arena_AutoTracksHeroInsideBounds" fullname="ArenaBoundaryPlayModeTests.Arena_AutoTracksHeroInsideBounds" methodname="Arena_AutoTracksHeroInsideBounds" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" seed="1221339240" result="Passed" start-time="2026-11-27 12:51:51Z" end-time="2026-11-27 12:51:52Z" duration="1.224223" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1037" name="Arena_ClampsPlayerToFloor_AndRaisesEnterEvent" fullname="ArenaBoundaryPlayModeTests.Arena_ClampsPlayerToFloor_AndRaisesEnterEvent" methodname="Arena_ClampsPlayerToFloor_AndRaisesEnterEvent" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" seed="957650169" result="Passed" start-time="2026-11-27 12:51:52Z" end-time="2026-11-27 12:51:53Z" duration="0.207319" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[ArenaTest] hero=(5010.00, 1.00) tracked=0 enters=1 clears=1 hasPlayers=False
+[ArenaTest] hero=(5010.00, 1.00) tracked=0 enters=1 clears=1 hasPlayers=False
+]]></output>
+        </test-case>
+        <test-case id="1038" name="Arena_ClampToFloor_KeepsPointInsideFloor" fullname="ArenaBoundaryPlayModeTests.Arena_ClampToFloor_KeepsPointInsideFloor" methodname="Arena_ClampToFloor_KeepsPointInsideFloor" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" seed="360622097" result="Passed" start-time="2026-11-27 12:51:53Z" end-time="2026-11-27 12:51:53Z" duration="0.003834" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1045" name="BossSmokePlayModeTests" fullname="BossSmokePlayModeTests" classname="BossSmokePlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-27 12:51:53Z" end-time="2026-11-27 12:52:03Z" duration="9.982049" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1046" name="Boss_Arena17_PhasesAnimatorAndDeath" fullname="BossSmokePlayModeTests.Boss_Arena17_PhasesAnimatorAndDeath" methodname="Boss_Arena17_PhasesAnimatorAndDeath" classname="BossSmokePlayModeTests" runstate="Runnable" seed="1040253786" result="Passed" start-time="2026-11-27 12:51:53Z" end-time="2026-11-27 12:51:58Z" duration="5.726490" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[BossTest] кандидат Z4A_Boss pos=(651.11, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[BossTest] кандидат Z4A_Boss pos=(651.11, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[BossTest] объект=Z4A_Boss pos=(651.11, 0.01, 0.00) max=140 current=140 phase=1 state=Chase animator=HyenaBossPhases
+[BossTest] объект=Z4A_Boss pos=(651.11, 0.01, 0.00) max=140 current=140 phase=1 state=Chase animator=HyenaBossPhases
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[BossTest] после 50 урона: hp=90 phase=2 state=PhaseTransition animator=Boss_P2_Idle
+[BossTest] после 50 урона: hp=90 phase=2 state=PhaseTransition animator=Boss_P2_Idle
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[BossTest] после второго урона: hp=40 phase=3 state=PhaseTransition animator=Boss_P3_Idle
+[BossTest] после второго урона: hp=40 phase=3 state=PhaseTransition animator=Boss_P3_Idle
+[Audio] босс погиб → enemy_death + boss_slam
+[Audio] босс погиб → enemy_death + boss_slam
+[BossTest] после добивания: hp=0 state=Dead alive=False animator=Boss_Death
+[BossTest] после добивания: hp=0 state=Dead alive=False animator=Boss_Death
+]]></output>
+        </test-case>
+        <test-case id="1047" name="Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable" fullname="BossSmokePlayModeTests.Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable" methodname="Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable" classname="BossSmokePlayModeTests" runstate="Runnable" seed="581575068" result="Passed" start-time="2026-11-27 12:51:58Z" end-time="2026-11-27 12:52:03Z" duration="4.253734" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[BossGate] после входа героя в арену: Z3_Gate_BossEntry@611,0 active=True; Z3_Gate_BossExit@696,0 active=True
+[BossGate] после входа героя в арену: Z3_Gate_BossEntry@611,0 active=True; Z3_Gate_BossExit@696,0 active=True
+[BossTest] кандидат Z4A_Boss pos=(649.40, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[BossTest] кандидат Z4A_Boss pos=(649.40, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] босс погиб → enemy_death + boss_slam
+[Audio] босс погиб → enemy_death + boss_slam
+[BossGate] после смерти босса: cleared=True gates=2: Z3_Gate_BossEntry@611,0 active=False; Z3_Gate_BossExit@696,0 active=False
+[BossGate] после смерти босса: cleared=True gates=2: Z3_Gate_BossEntry@611,0 active=False; Z3_Gate_BossExit@696,0 active=False
+[BossGate] сплошных коллайдеров в полосе 600..744: 0. 
+[BossGate] сплошных коллайдеров в полосе 600..744: 0. 
+[BossGate] граница уровня 744..750 (ожидается стена конца уровня): ZoneOneEndBoundary@748,5
+[BossGate] граница уровня 744..750 (ожидается стена конца уровня): ZoneOneEndBoundary@748,5
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1048" name="DepthLanePlayModeTests" fullname="DepthLanePlayModeTests" classname="DepthLanePlayModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-27 12:52:03Z" end-time="2026-11-27 12:52:05Z" duration="2.611721" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1053" name="DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" fullname="DepthLanePlayModeTests.DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" methodname="DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" classname="DepthLanePlayModeTests" runstate="Runnable" seed="942584513" result="Passed" start-time="2026-11-27 12:52:03Z" end-time="2026-11-27 12:52:05Z" duration="2.609428" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

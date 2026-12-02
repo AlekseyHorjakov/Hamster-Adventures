@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="34" result="Skipped:Ignored" total="34" passed="31" failed="0" inconclusive="0" skipped="3" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 13:14:59Z" end-time="2026-11-27 13:15:35Z" duration="36,0534786">
+  <test-suite type="TestSuite" id="1050" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="34" result="Skipped" label="Ignored" start-time="2026-11-27 13:14:59Z" end-time="2026-11-27 13:15:35Z" duration="36.053479" total="34" passed="31" failed="0" inconclusive="0" skipped="3" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <reason>
+      <message><![CDATA[One or more child tests were ignored]]></message>
+    </reason>
+    <test-suite type="Assembly" id="1096" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="34" result="Skipped" label="Ignored" start-time="2026-11-27 13:14:59Z" end-time="2026-11-27 13:15:35Z" duration="36.044100" total="34" passed="31" failed="0" inconclusive="0" skipped="3" asserts="0">
+      <properties>
+        <property name="_PID" value="2756" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <reason>
+        <message><![CDATA[One or more child tests were ignored]]></message>
+      </reason>
+      <test-suite type="TestFixture" id="1051" name="AiDepthLanePlayModeTests" fullname="AiDepthLanePlayModeTests" classname="AiDepthLanePlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-27 13:14:59Z" end-time="2026-11-27 13:15:01Z" duration="1.734807" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1055" name="BossController_ExposesDepthLaneContract" fullname="AiDepthLanePlayModeTests.BossController_ExposesDepthLaneContract" methodname="BossController_ExposesDepthLaneContract" classname="AiDepthLanePlayModeTests" runstate="Runnable" seed="1550363282" result="Passed" start-time="2026-11-27 13:14:59Z" end-time="2026-11-27 13:14:59Z" duration="0.014623" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1052" name="DepthLaneNavigator_LineAndBandMath" fullname="AiDepthLanePlayModeTests.DepthLaneNavigator_LineAndBandMath" methodname="DepthLaneNavigator_LineAndBandMath" classname="AiDepthLanePlayModeTests" runstate="Runnable" seed="2097775311" result="Passed" start-time="2026-11-27 13:14:59Z" end-time="2026-11-27 13:14:59Z" duration="0.006984" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1053" name="HyenaAI_AlignsDepthFirst_ThenApproachesByX" fullname="AiDepthLanePlayModeTests.HyenaAI_AlignsDepthFirst_ThenApproachesByX" methodname="HyenaAI_AlignsDepthFirst_ThenApproachesByX" classname="AiDepthLanePlayModeTests" runstate="Runnable" seed="977816170" result="Passed" start-time="2026-11-27 13:14:59Z" end-time="2026-11-27 13:15:01Z" duration="1.690331" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[AiDepthTest] середина выравнивания: Δy 1,80 -> 0,93, Δx 3,00
+[AiDepthTest] середина выравнивания: Δy 1,80 -> 0,93, Δx 3,00
+[AiDepthTest] итог: Δy 0,16, Δx 1,99
+[AiDepthTest] итог: Δy 0,16, Δx 1,99
+]]></output>
+        </test-case>
+        <test-case id="1054" name="HyenaAI_ReportsBattleLine_ByTolerance" fullname="AiDepthLanePlayModeTests.HyenaAI_ReportsBattleLine_ByTolerance" methodname="HyenaAI_ReportsBattleLine_ByTolerance" classname="AiDepthLanePlayModeTests" runstate="Runnable" seed="2055456518" result="Passed" start-time="2026-11-27 13:15:01Z" end-time="2026-11-27 13:15:01Z" duration="0.004392" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1056" name="ArenaBoundaryPlayModeTests" fullname="ArenaBoundaryPlayModeTests" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-27 13:15:01Z" end-time="2026-11-27 13:15:02Z" duration="1.399585" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1059" name="Arena_AutoTracksHeroInsideBounds" fullname="ArenaBoundaryPlayModeTests.Arena_AutoTracksHeroInsideBounds" methodname="Arena_AutoTracksHeroInsideBounds" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" seed="182134788" result="Passed" start-time="2026-11-27 13:15:01Z" end-time="2026-11-27 13:15:02Z" duration="1.205267" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1057" name="Arena_ClampsPlayerToFloor_AndRaisesEnterEvent" fullname="ArenaBoundaryPlayModeTests.Arena_ClampsPlayerToFloor_AndRaisesEnterEvent" methodname="Arena_ClampsPlayerToFloor_AndRaisesEnterEvent" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" seed="1777779512" result="Passed" start-time="2026-11-27 13:15:02Z" end-time="2026-11-27 13:15:02Z" duration="0.190650" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[ArenaTest] hero=(5010.00, 1.00) tracked=0 enters=1 clears=1 hasPlayers=False
+[ArenaTest] hero=(5010.00, 1.00) tracked=0 enters=1 clears=1 hasPlayers=False
+]]></output>
+        </test-case>
+        <test-case id="1058" name="Arena_ClampToFloor_KeepsPointInsideFloor" fullname="ArenaBoundaryPlayModeTests.Arena_ClampToFloor_KeepsPointInsideFloor" methodname="Arena_ClampToFloor_KeepsPointInsideFloor" classname="ArenaBoundaryPlayModeTests" runstate="Runnable" seed="870703815" result="Passed" start-time="2026-11-27 13:15:02Z" end-time="2026-11-27 13:15:02Z" duration="0.001612" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1060" name="BattleLinePlayModeTests" fullname="BattleLinePlayModeTests" classname="BattleLinePlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-27 13:15:02Z" end-time="2026-11-27 13:15:02Z" duration="0.157593" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1064" name="DepthLane_HeroOwnedHitbox_EnablesFilterAutomatically" fullname="BattleLinePlayModeTests.DepthLane_HeroOwnedHitbox_EnablesFilterAutomatically" methodname="DepthLane_HeroOwnedHitbox_EnablesFilterAutomatically" classname="BattleLinePlayModeTests" runstate="Runnable" seed="1303279892" result="Passed" start-time="2026-11-27 13:15:02Z" end-time="2026-11-27 13:15:02Z" duration="0.008190" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[HamsterMovement] SpriteRenderer не найден у BattleLineAttacker — разворот персонажа работать не будет
+[HamsterMovement] SpriteRenderer не найден у BattleLineAttacker — разворот персонажа работать не будет
+]]></output>
+        </test-case>
+        <test-case id="1063" name="DepthLane_Hitbox_DamagesOnlyTargetsOnBattleLine" fullname="BattleLinePlayModeTests.DepthLane_Hitbox_DamagesOnlyTargetsOnBattleLine" methodname="DepthLane_Hitbox_DamagesOnlyTargetsOnBattleLine" classname="BattleLinePlayModeTests" runstate="Runnable" seed="324470282" result="Passed" start-time="2026-11-27 13:15:02Z" end-time="2026-11-27 13:15:02Z" duration="0.067877" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1061" name="HitData_DefaultDepthTolerance_Is_055" fullname="BattleLinePlayModeTests.HitData_DefaultDepthTolerance_Is_055" methodname="HitData_DefaultDepthTolerance_Is_055" classname="BattleLinePlayModeTests" runstate="Runnable" seed="1534056673" result="Passed" start-time="2026-11-27 13:15:02Z" end-time="2026-11-27 13:15:02Z" duration="0.000845" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1062" name="Platformer_Hitbox_DamagesEveryTargetInBox" fullname="BattleLinePlayModeTests.Platformer_Hitbox_DamagesEveryTargetInBox" methodname="Platformer_Hitbox_DamagesEveryTargetInBox" classname="BattleLinePlayModeTests" runstate="Runnable" seed="741366193" result="Passed" start-time="2026-11-27 13:15:02Z" end-time="2026-11-27 13:15:02Z" duration="0.078462" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1065" name="BossSmokePlayModeTests" fullname="BossSmokePlayModeTests" classname="BossSmokePlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-27 13:15:02Z" end-time="2026-11-27 13:15:14Z" duration="11.533380" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1066" name="Boss_Arena17_PhasesAnimatorAndDeath" fullname="BossSmokePlayModeTests.Boss_Arena17_PhasesAnimatorAndDeath" methodname="Boss_Arena17_PhasesAnimatorAndDeath" classname="BossSmokePlayModeTests" runstate="Runnable" seed="909568839" result="Passed" start-time="2026-11-27 13:15:02Z" end-time="2026-11-27 13:15:09Z" duration="7.237264" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[BossTest] кандидат Z4A_Boss pos=(651.06, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[BossTest] кандидат Z4A_Boss pos=(651.06, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[BossTest] объект=Z4A_Boss pos=(651.06, 0.01, 0.00) max=140 current=140 phase=1 state=Chase animator=HyenaBossPhases
+[BossTest] объект=Z4A_Boss pos=(651.06, 0.01, 0.00) max=140 current=140 phase=1 state=Chase animator=HyenaBossPhases
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[BossTest] после 50 урона: hp=90 phase=2 state=PhaseTransition animator=Boss_P2_Idle
+[BossTest] после 50 урона: hp=90 phase=2 state=PhaseTransition animator=Boss_P2_Idle
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[BossTest] после второго урона: hp=40 phase=3 state=PhaseTransition animator=Boss_P3_Idle
+[BossTest] после второго урона: hp=40 phase=3 state=PhaseTransition animator=Boss_P3_Idle
+[Audio] босс погиб → enemy_death + boss_slam
+[Audio] босс погиб → enemy_death + boss_slam
+[BossTest] после добивания: hp=0 state=Dead alive=False animator=Boss_Death
+[BossTest] после добивания: hp=0 state=Dead alive=False animator=Boss_Death
+]]></output>
+        </test-case>
+        <test-case id="1067" name="Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable" fullname="BossSmokePlayModeTests.Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable" methodname="Boss_ArenaGates_OpenAfterBossDeath_AndFinishReachable" classname="BossSmokePlayModeTests" runstate="Runnable" seed="681696746" result="Passed" start-time="2026-11-27 13:15:09Z" end-time="2026-11-27 13:15:14Z" duration="4.294545" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[BossGate] после входа героя в арену: Z3_Gate_BossEntry@611,0 active=True; Z3_Gate_BossExit@696,0 active=True
+[BossGate] после входа героя в арену: Z3_Gate_BossEntry@611,0 active=True; Z3_Gate_BossExit@696,0 active=True
+[BossTest] кандидат Z4A_Boss pos=(649.47, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[BossTest] кандидат Z4A_Boss pos=(649.47, 0.01, 0.00) activeInHierarchy=True вАрене=True
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] смена фазы босса → phase_flash + рык
+[Audio] босс погиб → enemy_death + boss_slam
+[Audio] босс погиб → enemy_death + boss_slam
+[BossGate] после смерти босса: cleared=True gates=2: Z3_Gate_BossEntry@611,0 active=False; Z3_Gate_BossExit@696,0 active=False
+[BossGate] после смерти босса: cleared=True gates=2: Z3_Gate_BossEntry@611,0 active=False; Z3_Gate_BossExit@696,0 active=False
+[BossGate] сплошных коллайдеров в полосе 600..744: 0. 
+[BossGate] сплошных коллайдеров в полосе 600..744: 0. 
+[BossGate] граница уровня 744..750 (ожидается стена конца уровня): ZoneOneEndBoundary@748,5
+[BossGate] граница уровня 744..750 (ожидается стена конца уровня): ZoneOneEndBoundary@748,5
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1068" name="CameraArenaPlayModeTests" fullname="CameraArenaPlayModeTests" classname="CameraArenaPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-27 13:15:14Z" end-time="2026-11-27 13:15:16Z" duration="2.021326" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1070" name="ArenaMode_Cleared_ReturnsToFollowingHeroes" fullname="CameraArenaPlayModeTests.ArenaMode_Cleared_ReturnsToFollowingHeroes" methodname="ArenaMode_Cleared_ReturnsToFollowingHeroes" classname="CameraArenaPlayModeTests" runstate="Runnable" seed="497960720" result="Passed" start-time="2026-11-27 13:15:14Z" end-time="2026-11-27 13:15:15Z" duration="1.209384" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1069" name="ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall" fullname="CameraArenaPlayModeTests.ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall" methodname="ArenaMode_FixedFrame_KeepsBothHeroesInside_AndNoVoidBehindWall" classname="CameraArenaPlayModeTests" runstate="Runnable" seed="1610944564" result="Passed" start-time="2026-11-27 13:15:15Z" end-time="2026-11-27 13:15:16Z" duration="0.809682" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1071" name="DepthLanePlayModeTests" fullname="DepthLanePlayModeTests" classname="DepthLanePlayModeTests" runstate="Runnable" testcasecount="7" result="Skipped" label="Ignored" start-time="2026-11-27 13:15:16Z" end-time="2026-11-27 13:15:20Z" duration="4.762535" total="7" passed="5" failed="0" inconclusive="0" skipped="2" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-case id="1076" name="DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" fullname="DepthLanePlayModeTests.DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" methodname="DepthLane_DepthMovesByInput_StaysOnArena_NoGravity" classname="DepthLanePlayModeTests" runstate="Runnable" seed="1900845948" result="Passed" start-time="2026-11-27 13:15:16Z" end-time="2026-11-27 13:15:18Z" duration="2.608576" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1077" name="DepthLane_JumpIsVisualOffset_Airborne_DepthFrozen_LandingRestoresGrounded" fullname="DepthLanePlayModeTests.DepthLane_JumpIsVisualOffset_Airborne_DepthFrozen_LandingRestoresGrounded" methodname="DepthLane_JumpIsVisualOffset_Airborne_DepthFrozen_LandingRestoresGrounded" classname="DepthLanePlayModeTests" runstate="Runnable" seed="1410302489" result="Passed" start-time="2026-11-27 13:15:18Z" end-time="2026-11-27 13:15:20Z" duration="1.607055" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1074" name="Input_HamsterGirlMap_DepthOnArrows_JumpOnEnter_AttackOnL" fullname="DepthLanePlayModeTests.Input_HamsterGirlMap_DepthOnArrows_JumpOnEnter_AttackOnL" methodname="Input_HamsterGirlMap_DepthOnArrows_JumpOnEnter_AttackOnL" classname="DepthLanePlayModeTests" runstate="Runnable" seed="2020622111" result="Skipped" label="Ignored" start-time="2026-11-27 13:15:20Z" end-time="2026-11-27 13:15:20Z" duration="0.100927" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <reason>
+            <message><![CDATA[Состояние устройства меняется (anyKey=true), но Key-контролы двухосевого действия не получают значение в batch-прогоне PlayMode; раскладка проверена тестом InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL и разрешением контролов InputReader_ResolvesTwoAxisMove_ToKeyboardControls.]]></message>
+          </reason>
+          <output><![CDATA[[DepthLaneTest] устройства Input System до добавления: all=[] keyboards=0
+[DepthLaneTest] устройства Input System до добавления: all=[] keyboards=0
+[DepthLaneTest] устройства Input System после добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] устройства Input System после добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] проверка инъекции: устройство нажато=True Move2D=(0.00, 0.00)
+[DepthLaneTest] проверка инъекции: устройство нажато=True Move2D=(0.00, 0.00)
+]]></output>
+        </test-case>
+        <test-case id="1073" name="Input_HamsterMap_TwoAxes_JumpOnSpace_AttackOnF" fullname="DepthLanePlayModeTests.Input_HamsterMap_TwoAxes_JumpOnSpace_AttackOnF" methodname="Input_HamsterMap_TwoAxes_JumpOnSpace_AttackOnF" classname="DepthLanePlayModeTests" runstate="Runnable" seed="1822419243" result="Skipped" label="Ignored" start-time="2026-11-27 13:15:20Z" end-time="2026-11-27 13:15:20Z" duration="0.015458" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <reason>
+            <message><![CDATA[Состояние устройства меняется (anyKey=true), но Key-контролы двухосевого действия не получают значение в batch-прогоне PlayMode; раскладка проверена тестом InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL и разрешением контролов InputReader_ResolvesTwoAxisMove_ToKeyboardControls.]]></message>
+          </reason>
+          <output><![CDATA[[DepthLaneTest] устройства Input System до добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] устройства Input System до добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] проверка инъекции: устройство нажато=True Move2D=(0.00, 0.00)
+[DepthLaneTest] проверка инъекции: устройство нажато=True Move2D=(0.00, 0.00)
+]]></output>
+        </test-case>
+        <test-case id="1072" name="InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL" fullname="DepthLanePlayModeTests.InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL" methodname="InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL" classname="DepthLanePlayModeTests" runstate="Runnable" seed="1416032576" result="Passed" start-time="2026-11-27 13:15:20Z" end-time="2026-11-27 13:15:20Z" duration="0.004417" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1078" name="InputReader_ResolvesTwoAxisMove_ToKeyboardControls" fullname="DepthLanePlayModeTests.InputReader_ResolvesTwoAxisMove_ToKeyboardControls" methodname="InputReader_ResolvesTwoAxisMove_ToKeyboardControls" classname="DepthLanePlayModeTests" runstate="Runnable" seed="666731655" result="Passed" start-time="2026-11-27 13:15:20Z" end-time="2026-11-27 13:15:20Z" duration="0.015304" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[DepthLaneTest] устройства Input System до добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] устройства Input System до добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] Hamster.Move controls=[Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d]
+[DepthLaneTest] Hamster.Move controls=[Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d]
+[DepthLaneTest] HamsterGirl.Move controls=[Key:/Keyboard/upArrow,Key:/Keyboard/downArrow,Key:/Keyboard/h,Key:/Keyboard/k]
+[DepthLaneTest] HamsterGirl.Move controls=[Key:/Keyboard/upArrow,Key:/Keyboard/downArrow,Key:/Keyboard/h,Key:/Keyboard/k]
+[DepthLaneTest] Hamster.Jump controls=[Key:/Keyboard/space]
+[DepthLaneTest] Hamster.Jump controls=[Key:/Keyboard/space]
+[DepthLaneTest] Hamster.Attack controls=[Key:/Keyboard/f]
+[DepthLaneTest] Hamster.Attack controls=[Key:/Keyboard/f]
+[DepthLaneTest] HamsterGirl.Jump controls=[Key:/Keyboard/enter]
+[DepthLaneTest] HamsterGirl.Jump controls=[Key:/Keyboard/enter]
+[DepthLaneTest] HamsterGirl.Attack controls=[Key:/Keyboard/l]
+[DepthLaneTest] HamsterGirl.Attack controls=[Key:/Keyboard/l]
+]]></output>
+        </test-case>
+        <test-case id="1075" name="Platformer_IsDefaultMode_AndStillUsesGravity" fullname="DepthLanePlayModeTests.Platformer_IsDefaultMode_AndStillUsesGravity" methodname="Platformer_IsDefaultMode_AndStillUsesGravity" classname="DepthLanePlayModeTests" runstate="Runnable" seed="1866791484" result="Passed" start-time="2026-11-27 13:15:20Z" end-time="2026-11-27 13:15:20Z" duration="0.406278" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1079" name="DepthSorterPlayModeTests" fullname="DepthSorterPlayModeTests" classname="DepthSorterPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-27 13:15:20Z" end-time="2026-11-27 13:15:21Z" duration="0.427201" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1080" name="DepthSorter_FartherCharacter_DrawsBehind_NearerOnTop" fullname="DepthSorterPlayModeTests.DepthSorter_FartherCharacter_DrawsBehind_NearerOnTop" methodname="DepthSorter_FartherCharacter_DrawsBehind_NearerOnTop" classname="DepthSorterPlayModeTests" runstate="Runnable" seed="60203689" result="Passed" start-time="2026-11-27 13:15:20Z" end-time="2026-11-27 13:15:21Z" duration="0.210435" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1081" name="DepthSorter_Platformer_KeepsPrefabSortingOrder" fullname="DepthSorterPlayModeTests.DepthSorter_Platformer_KeepsPrefabSortingOrder" methodname="DepthSorter_Platformer_KeepsPrefabSortingOrder" classname="DepthSorterPlayModeTests" runstate="Runnable" seed="329099416" result="Passed" start-time="2026-11-27 13:15:21Z" end-time="2026-11-27 13:15:21Z" duration="0.209399" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1082" name="Prefabs_OfAllCharacters_HaveDepthSorterComponent" fullname="DepthSorterPlayModeTests.Prefabs_OfAllCharacters_HaveDepthSorterComponent" methodname="Prefabs_OfAllCharacters_HaveDepthSorterComponent" classname="DepthSorterPlayModeTests" runstate="Runnable" seed="711049137" result="Passed" start-time="2026-11-27 13:15:21Z" end-time="2026-11-27 13:15:21Z" duration="0.004707" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1083" name="EncounterWavesPlayModeTests" fullname="EncounterWavesPlayModeTests" classname="EncounterWavesPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-27 13:15:21Z" end-time="2026-11-27 13:15:23Z" duration="2.028148" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1085" name="LegacyEncounter_WithoutWaves_WorksAsBefore" fullname="EncounterWavesPlayModeTests.LegacyEncounter_WithoutWaves_WorksAsBefore" methodname="LegacyEncounter_WithoutWaves_WorksAsBefore" classname="EncounterWavesPlayModeTests" runstate="Runnable" seed="616851507" result="Passed" start-time="2026-11-27 13:15:21Z" end-time="2026-11-27 13:15:21Z" duration="0.612062" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1084" name="Waves_StartNextAfterClear_GatesOpenOnlyAfterLastWave" fullname="EncounterWavesPlayModeTests.Waves_StartNextAfterClear_GatesOpenOnlyAfterLastWave" methodname="Waves_StartNextAfterClear_GatesOpenOnlyAfterLastWave" classname="EncounterWavesPlayModeTests" runstate="Runnable" seed="1394712274" result="Passed" start-time="2026-11-27 13:15:21Z" end-time="2026-11-27 13:15:23Z" duration="1.412034" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1086" name="InputGamepadPlayModeTests" fullname="InputGamepadPlayModeTests" classname="InputGamepadPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-27 13:15:23Z" end-time="2026-11-27 13:15:23Z" duration="0.037693" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1087" name="InputAsset_HasGamepadAndKeyboardBindings_InBothMaps" fullname="InputGamepadPlayModeTests.InputAsset_HasGamepadAndKeyboardBindings_InBothMaps" methodname="InputAsset_HasGamepadAndKeyboardBindings_InBothMaps" classname="InputGamepadPlayModeTests" runstate="Runnable" seed="1898127411" result="Passed" start-time="2026-11-27 13:15:23Z" end-time="2026-11-27 13:15:23Z" duration="0.002804" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1088" name="Reader_DeviceMode_FiltersBindingsByGroup" fullname="InputGamepadPlayModeTests.Reader_DeviceMode_FiltersBindingsByGroup" methodname="Reader_DeviceMode_FiltersBindingsByGroup" classname="InputGamepadPlayModeTests" runstate="Runnable" seed="598711383" result="Passed" start-time="2026-11-27 13:15:23Z" end-time="2026-11-27 13:15:23Z" duration="0.016181" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[GamepadTest] Any: [Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d]
+[GamepadTest] Any: [Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d]
+[GamepadTest] GamepadOnly: []
+[GamepadTest] GamepadOnly: []
+]]></output>
+        </test-case>
+        <test-case id="1089" name="Router_SplitsKeyboardAndGamepadForCoop" fullname="InputGamepadPlayModeTests.Router_SplitsKeyboardAndGamepadForCoop" methodname="Router_SplitsKeyboardAndGamepadForCoop" classname="InputGamepadPlayModeTests" runstate="Runnable" seed="618374965" result="Passed" start-time="2026-11-27 13:15:23Z" end-time="2026-11-27 13:15:23Z" duration="0.015152" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1090" name="PikeLeapPlayModeTests" fullname="PikeLeapPlayModeTests" classname="PikeLeapPlayModeTests" runstate="Runnable" testcasecount="1" result="Skipped" label="Ignored" start-time="2026-11-27 13:15:23Z" end-time="2026-11-27 13:15:23Z" duration="0.002514" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-case id="1091" name="Pike_TakesHalfHealth_FromHeroInCrossing" fullname="PikeLeapPlayModeTests.Pike_TakesHalfHealth_FromHeroInCrossing" methodname="Pike_TakesHalfHealth_FromHeroInCrossing" classname="PikeLeapPlayModeTests" runstate="Ignored" seed="1718519673" result="Skipped" label="Ignored" start-time="2026-11-27 13:15:23Z" end-time="2026-11-27 13:15:23Z" duration="0.000196" asserts="0">
+          <properties>
+            <property name="_SKIPREASON" value="Игнорируется по GD-009: щука отключена в игре до отдельного решения Game Director (объект Pike_CrossingGap выключен). Тест вернуть в прогон, когда щуку включат снова." />
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+          </properties>
+          <reason>
+            <message><![CDATA[Игнорируется по GD-009: щука отключена в игре до отдельного решения Game Director (объект Pike_CrossingGap выключен). Тест вернуть в прогон, когда щуку включат снова.]]></message>
+          </reason>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1092" name="Zone1PlayModeTests" fullname="Zone1PlayModeTests" classname="Zone1PlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-27 13:15:23Z" end-time="2026-11-27 13:15:35Z" duration="11.935173" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1093" name="ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd" fullname="Zone1PlayModeTests.ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd" methodname="ZoneOne_CoopRoute_Encounters_Respawn_And_ZoneEnd" classname="Zone1PlayModeTests" runstate="Runnable" seed="613624989" result="Passed" start-time="2026-11-27 13:15:23Z" end-time="2026-11-27 13:15:33Z" duration="10.446585" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Zone1Test] back camera=(34.66, 2.00, -10.00) size=10,00141 aspect=1,333333 hamsterView=(0.97, 0.47, 10.00) girlView=(0.89, 0.48, 10.00)
+[Zone1Test] back camera=(34.66, 2.00, -10.00) size=10,00141 aspect=1,333333 hamsterView=(0.97, 0.47, 10.00) girlView=(0.89, 0.48, 10.00)
+]]></output>
+        </test-case>
+        <test-case id="1095" name="ZoneOne_SoloGirl_StartsInCamp" fullname="Zone1PlayModeTests.ZoneOne_SoloGirl_StartsInCamp" methodname="ZoneOne_SoloGirl_StartsInCamp" classname="Zone1PlayModeTests" runstate="Runnable" seed="2024606984" result="Passed" start-time="2026-11-27 13:15:33Z" end-time="2026-11-27 13:15:34Z" duration="0.756845" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+]]></output>
+        </test-case>
+        <test-case id="1094" name="ZoneOne_SoloHamster_StartsInCamp" fullname="Zone1PlayModeTests.ZoneOne_SoloHamster_StartsInCamp" methodname="ZoneOne_SoloHamster_StartsInCamp" classname="Zone1PlayModeTests" runstate="Runnable" seed="597647810" result="Passed" start-time="2026-11-27 13:15:34Z" end-time="2026-11-27 13:15:35Z" duration="0.729127" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+[Audio] босс найден (HyenaBossController) на объектах: 1 (включая неактивные), подписок: 5
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

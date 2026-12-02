@@ -1,0 +1,470 @@
+fileFormatVersion: 2
+guid: 12fc10ef485d7c7499a1e511fe557b40
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1077328977441029691
+    second: Hyena_Phase_2_Idle_0
+  - first:
+      213: 4469413540657172094
+    second: Hyena_Phase_2_Idle_1
+  - first:
+      213: -3918935915408565788
+    second: Hyena_Phase_2_Idle_2
+  - first:
+      213: -1689515779424676588
+    second: Hyena_Phase_2_Idle_3
+  - first:
+      213: -2537073611010128534
+    second: Hyena_Phase_2_Idle_4
+  - first:
+      213: -5984091533725216851
+    second: Hyena_Phase_2_Idle_5
+  - first:
+      213: -7272672103644334163
+    second: Hyena_Phase_2_Idle_6
+  - first:
+      213: 268340625085505159
+    second: Hyena_Phase_2_Idle_7
+  - first:
+      213: 6307070804056569158
+    second: Hyena_Phase_2_Idle_8
+  - first:
+      213: 1962875366210126169
+    second: Hyena_Phase_2_Idle_9
+  - first:
+      213: -3507018535043150307
+    second: Hyena_Phase_2_Idle_10
+  - first:
+      213: 3595273010907509550
+    second: Hyena_Phase_2_Idle_11
+  - first:
+      213: 5309733584036578779
+    second: Hyena_Phase_2_Idle_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 11
+        width: 159
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3e7b9e3ff073fe00800000000000000
+      internalID: 1077328977441029691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 11
+        width: 162
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e013d6feb860e30800000000000000
+      internalID: 4469413540657172094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 11
+        width: 160
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e95d806c842d99c0800000000000000
+      internalID: -3918935915408565788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 11
+        width: 158
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41599fc9952ad88e0800000000000000
+      internalID: -1689515779424676588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 11
+        width: 151
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6549b62ef08accd0800000000000000
+      internalID: -2537073611010128534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 11
+        width: 157
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dafc2e4847c34fca0800000000000000
+      internalID: -5984091533725216851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 11
+        width: 152
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da7f2660147421b90800000000000000
+      internalID: -7272672103644334163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_7
+      rect:
+        serializedVersion: 2
+        x: 1842
+        y: 79
+        width: 16
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78e1705706659b300800000000000000
+      internalID: 268340625085505159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_8
+      rect:
+        serializedVersion: 2
+        x: 1845
+        y: 11
+        width: 152
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6457701ea77378750800000000000000
+      internalID: 6307070804056569158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_9
+      rect:
+        serializedVersion: 2
+        x: 2095
+        y: 11
+        width: 162
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951c15deeb88d3b10800000000000000
+      internalID: 1962875366210126169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_10
+      rect:
+        serializedVersion: 2
+        x: 2349
+        y: 11
+        width: 166
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1eca0e2931945fc0800000000000000
+      internalID: -3507018535043150307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_11
+      rect:
+        serializedVersion: 2
+        x: 2608
+        y: 11
+        width: 159
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23f0bd31c9f4e130800000000000000
+      internalID: 3595273010907509550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hyena_Phase_2_Idle_12
+      rect:
+        serializedVersion: 2
+        x: 2866
+        y: 11
+        width: 155
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd546700096ffa940800000000000000
+      internalID: 5309733584036578779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hyena_Phase_2_Idle_0: 1077328977441029691
+      Hyena_Phase_2_Idle_1: 4469413540657172094
+      Hyena_Phase_2_Idle_10: -3507018535043150307
+      Hyena_Phase_2_Idle_11: 3595273010907509550
+      Hyena_Phase_2_Idle_12: 5309733584036578779
+      Hyena_Phase_2_Idle_2: -3918935915408565788
+      Hyena_Phase_2_Idle_3: -1689515779424676588
+      Hyena_Phase_2_Idle_4: -2537073611010128534
+      Hyena_Phase_2_Idle_5: -5984091533725216851
+      Hyena_Phase_2_Idle_6: -7272672103644334163
+      Hyena_Phase_2_Idle_7: 268340625085505159
+      Hyena_Phase_2_Idle_8: 6307070804056569158
+      Hyena_Phase_2_Idle_9: 1962875366210126169
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

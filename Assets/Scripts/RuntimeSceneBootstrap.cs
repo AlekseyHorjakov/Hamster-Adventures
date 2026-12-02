@@ -81,7 +81,7 @@ public sealed class DiagRunner : MonoBehaviour
 
         string[] cli = System.Environment.GetCommandLineArgs();
         int xi = System.Array.IndexOf(cli, "-diagx");
-        if (xi >= 0 && xi + 1 < cli.Length && float.TryParse(cli[xi + 1], out float spawnX))
+        if (xi >= 0 && xi + 1 < cli.Length && TryParseInvariant(cli[xi + 1], out float spawnX))
         {
             var hero = players.FirstOrDefault(pl => pl.name == "Hamster");
             if (hero != null)
@@ -93,7 +93,7 @@ public sealed class DiagRunner : MonoBehaviour
         }
 
         int wi = System.Array.IndexOf(cli, "-diagwalk");
-        if (wi >= 0 && wi + 1 < cli.Length && float.TryParse(cli[wi + 1], out float walkX))
+        if (wi >= 0 && wi + 1 < cli.Length && TryParseInvariant(cli[wi + 1], out float walkX))
         {
             var hero = players.FirstOrDefault(pl => pl.name == "Hamster");
             if (hero != null)
@@ -167,7 +167,7 @@ public sealed class DiagRunner : MonoBehaviour
         }
 
         int sti = System.Array.IndexOf(cli, "-diagstand");
-        if (sti >= 0 && sti + 1 < cli.Length && float.TryParse(cli[sti + 1], out float standX))
+        if (sti >= 0 && sti + 1 < cli.Length && TryParseInvariant(cli[sti + 1], out float standX))
         {
             var hero = players.FirstOrDefault(pl => pl.name == "Hamster");
             if (hero != null)
@@ -189,7 +189,7 @@ public sealed class DiagRunner : MonoBehaviour
         }
 
         int ji = System.Array.IndexOf(cli, "-diagjump");
-        if (ji >= 0 && ji + 1 < cli.Length && float.TryParse(cli[ji + 1], out float jumpX))
+        if (ji >= 0 && ji + 1 < cli.Length && TryParseInvariant(cli[ji + 1], out float jumpX))
         {
             var hero = players.FirstOrDefault(pl => pl.name == "Hamster");
             if (hero != null)
@@ -231,6 +231,24 @@ public sealed class DiagRunner : MonoBehaviour
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// Число из командной строки читается в инвариантной культуре: под ru-RU строка «26.5»
+    /// не парсилась и блок -diagx/-diagwalk/-diagstand/-diagjump молча пропускался (BUG-035).
+    /// Запятая принимается как десятичный разделитель, чтобы «26.5» и «26,5» работали одинаково.
+    /// </summary>
+    private static bool TryParseInvariant(string raw, out float value)
+    {
+        value = 0f;
+
+        if (string.IsNullOrWhiteSpace(raw))
+            return false;
+
+        return float.TryParse(raw.Trim().Replace(',', '.'),
+            System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture,
+            out value);
     }
 }
 

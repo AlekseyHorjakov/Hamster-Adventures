@@ -19,6 +19,11 @@ public sealed class PikeLeapPlayModeTests
             .FirstOrDefault(type => type != null);
     }
 
+    // GD-009 (решение Game Director): щука убрана из игры — объект Pike_CrossingGap выключен,
+    // файлы целы. Пока механика выключена, проверка недействительна: тест сохранён как
+    // спецификация поведения щуки и не подгоняется под факт (ассерт не ослаблен).
+    [Ignore("Игнорируется по GD-009: щука отключена в игре до отдельного решения Game Director " +
+            "(объект Pike_CrossingGap выключен). Тест вернуть в прогон, когда щуку включат снова.")]
     [UnityTest]
     public IEnumerator Pike_TakesHalfHealth_FromHeroInCrossing()
     {

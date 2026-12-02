@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 12:38:55Z" end-time="2026-11-27 12:38:55Z" duration="0,1557671">
+  <test-suite type="TestSuite" id="1022" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-27 12:38:55Z" end-time="2026-11-27 12:38:55Z" duration="0.155767" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1040" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-27 12:38:55Z" end-time="2026-11-27 12:38:55Z" duration="0.147011" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="3364" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1026" name="DepthLanePlayModeTests" fullname="DepthLanePlayModeTests" classname="DepthLanePlayModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-27 12:38:55Z" end-time="2026-11-27 12:38:55Z" duration="0.144401" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1027" name="InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL" fullname="DepthLanePlayModeTests.InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL" methodname="InputAsset_MoveIsTwoAxis_InBothMaps_JumpSpaceEnter_AttackFL" classname="DepthLanePlayModeTests" runstate="Runnable" seed="1141586550" result="Passed" start-time="2026-11-27 12:38:55Z" end-time="2026-11-27 12:38:55Z" duration="0.029542" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1033" name="InputReader_ResolvesTwoAxisMove_ToKeyboardControls" fullname="DepthLanePlayModeTests.InputReader_ResolvesTwoAxisMove_ToKeyboardControls" methodname="InputReader_ResolvesTwoAxisMove_ToKeyboardControls" classname="DepthLanePlayModeTests" runstate="Runnable" seed="72994151" result="Passed" start-time="2026-11-27 12:38:55Z" end-time="2026-11-27 12:38:55Z" duration="0.095254" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[DepthLaneTest] устройства Input System до добавления: all=[] keyboards=0
+[DepthLaneTest] устройства Input System до добавления: all=[] keyboards=0
+[DepthLaneTest] устройства Input System после добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] устройства Input System после добавления: all=[FastKeyboard] keyboards=1
+[DepthLaneTest] Hamster.Move controls=[Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d]
+[DepthLaneTest] Hamster.Move controls=[Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d]
+[DepthLaneTest] HamsterGirl.Move controls=[Key:/Keyboard/upArrow,Key:/Keyboard/downArrow,Key:/Keyboard/h,Key:/Keyboard/k]
+[DepthLaneTest] HamsterGirl.Move controls=[Key:/Keyboard/upArrow,Key:/Keyboard/downArrow,Key:/Keyboard/h,Key:/Keyboard/k]
+[DepthLaneTest] Hamster.Jump controls=[Key:/Keyboard/space]
+[DepthLaneTest] Hamster.Jump controls=[Key:/Keyboard/space]
+[DepthLaneTest] Hamster.Attack controls=[Key:/Keyboard/f]
+[DepthLaneTest] Hamster.Attack controls=[Key:/Keyboard/f]
+[DepthLaneTest] HamsterGirl.Jump controls=[Key:/Keyboard/enter]
+[DepthLaneTest] HamsterGirl.Jump controls=[Key:/Keyboard/enter]
+[DepthLaneTest] HamsterGirl.Attack controls=[Key:/Keyboard/l]
+[DepthLaneTest] HamsterGirl.Attack controls=[Key:/Keyboard/l]
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

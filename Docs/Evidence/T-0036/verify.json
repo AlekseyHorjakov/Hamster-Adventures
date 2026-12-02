@@ -1,0 +1,19 @@
+{
+ "death_frames": 12,
+ "death_vs_hit_shared_hashes": 0,
+ "death_hashes": {
+  "Boss_P3_Death_01.png": "1966ce8a89e933da",
+  "Boss_P3_Death_02.png": "0a345193bd057b6e",
+  "Boss_P3_Death_03.png": "d77941d0c816b62b",
+  "Boss_P3_Death_04.png": "d654a0d9bc68ec3b",
+  "Boss_P3_Death_05.png": "ae6ba06b0154e2e2",
+  "Boss_P3_Death_06.png": "8832cd66821ee69f",
+  "Boss_P3_Death_07.png": "a2e11f718bd10faa",
+  "Boss_P3_Death_08.png": "53187b485e76dccd",
+  "Boss_P3_Death_09.png": "cfcf877bd6d295b5",
+  "Boss_P3_Death_10.png": "3edf36aabb8e8796",
+  "Boss_P3_Death_11.png": "474fee93d39eda65",
+  "Boss_P3_Death_12.png": "4e39cda2bff132c6"
+ },
+ "copied_sheets": 18
+}

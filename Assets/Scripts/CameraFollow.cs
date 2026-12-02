@@ -25,6 +25,24 @@ public class CameraFollow : MonoBehaviour
     [Header("Camera Movement")]
     [SerializeField] private float moveSmoothTime = 0.15f;
 
+    [Header("Режим арены (GD-016, GD-020)")]
+    [Tooltip("Фиксированный кадр арены вместо следования за героями")]
+    [SerializeField] private bool arenaMode;
+    [Tooltip("Глубина полосы арены: кадр строится вокруг пола, а не вокруг героев")]
+    [SerializeField] private float arenaDepth = 2.7f;
+    [Tooltip("Запас по бокам арены, юниты: стена остаётся у края кадра, пустоты за ней нет")]
+    [SerializeField] private float arenaSidePadding = 0.6f;
+    [Tooltip("Запас над полом арены, чтобы герой не упирался головой в верх кадра")]
+    [SerializeField] private float arenaTopPadding = 3.2f;
+    [Tooltip("Минимальный размер кадра арены (не даём камере приблизиться сильнее)")]
+    [SerializeField] private float arenaMinSize = 4.5f;
+    [Tooltip("Скорость перехода камеры в режим арены и обратно, секунды")]
+    [SerializeField] private float arenaSmoothTime = 0.25f;
+
+    private float arenaMinX = -11f;
+    private float arenaMaxX = 11f;
+    private float arenaBaseY;
+
     [Header("Shake")]
     [Tooltip("Максимальное смещение камеры при тряске, в юнитах")]
     [SerializeField] private float maxShakeOffset = 0.3f;
@@ -42,6 +60,35 @@ public class CameraFollow : MonoBehaviour
     private float shakeStrength;
 
     public float MaxSize => maxSize;
+
+    /// <summary>Камера закреплена на арене (фиксированный кадр).</summary>
+    public bool ArenaMode => arenaMode;
+
+    /// <summary>Границы кадра арены: X — края пола, Y — базовая линия и дальний край.</summary>
+    public Rect ArenaFrame => new Rect(arenaMinX, arenaBaseY, arenaMaxX - arenaMinX, arenaDepth);
+
+    /// <summary>Размер кадра арены, который выставила камера (для диагностики).</summary>
+    public float ArenaSize => cam != null ? cam.orthographicSize : 0f;
+
+    /// <summary>
+    /// Включает фиксированный кадр арены: камера смотрит на середину пола,
+    /// ширина кадра равна ширине арены (стена остаётся у края, пустоты за ней нет),
+    /// оба героя остаются в кадре — при расхождении камера отъезжает, но не за края.
+    /// </summary>
+    public void SetArenaFrame(float minX, float maxX, float baseY, float depth)
+    {
+        arenaMinX = minX;
+        arenaMaxX = Mathf.Max(minX + 1f, maxX);
+        arenaBaseY = baseY;
+        arenaDepth = Mathf.Max(0.2f, depth);
+        arenaMode = true;
+    }
+
+    /// <summary>Снимает фиксированный кадр и возвращает обычное следование за героями.</summary>
+    public void ClearArenaMode()
+    {
+        arenaMode = false;
+    }
 
     /// <summary>Переключает камеру на границы текущей комнаты.</summary>
     public void SetBounds(Vector2 min, Vector2 max)
@@ -122,7 +169,41 @@ public class CameraFollow : MonoBehaviour
             midpoint = hasHamster ? hamster.position : hamsterGirl.position;
         }
 
-        Vector3 targetPosition = new Vector3(
+        Vector3 targetPosition;
+        float targetSize;
+
+        if (arenaMode)
+        {
+            // Фиксированный кадр арены: середина пола, ширина кадра = ширина арены
+            // (стена у края кадра — пустоты за ней нет). Оба героя удерживаются в кадре,
+            // но камера не уезжает за края пола.
+            targetPosition = new Vector3(
+                (arenaMinX + arenaMaxX) * 0.5f,
+                arenaBaseY + arenaDepth * 0.5f + arenaTopPadding * 0.4f,
+                transform.position.z
+            );
+
+            targetSize = ArenaTargetSize(hasHamster, hasGirl);
+
+            smoothedPosition = Vector3.SmoothDamp(
+                smoothedPosition,
+                targetPosition,
+                ref moveVelocity,
+                arenaSmoothTime
+            );
+
+            cam.orthographicSize = Mathf.SmoothDamp(
+                cam.orthographicSize,
+                targetSize,
+                ref zoomVelocity,
+                arenaSmoothTime
+            );
+
+            ApplyShakeAndPosition();
+            return;
+        }
+
+        targetPosition = new Vector3(
             midpoint.x,
             midpoint.y,
             transform.position.z
@@ -138,7 +219,7 @@ public class CameraFollow : MonoBehaviour
         float requiredHeight = distanceY * 0.5f + zoomPadding;
         float requiredWidth = (distanceX * 0.5f + zoomPadding) / cam.aspect;
 
-        float targetSize = Mathf.Clamp(
+        targetSize = Mathf.Clamp(
             Mathf.Max(normalSize, requiredHeight, requiredWidth),
             normalSize,
             maxSize
@@ -176,6 +257,36 @@ public class CameraFollow : MonoBehaviour
         if (useMinY)
             smoothedPosition.y = Mathf.Max(smoothedPosition.y, minY);
 
+        ApplyShakeAndPosition();
+    }
+
+    /// <summary>
+    /// Размер кадра арены: ширина арены (+боковые запасы) должна попадать в кадр,
+    /// чтобы за стеной не было пустоты. Если герои разошлись — кадр расширяется,
+    /// но не больше maxSize.
+    /// </summary>
+    private float ArenaTargetSize(bool hasHamster, bool hasGirl)
+    {
+        float width = arenaMaxX - arenaMinX + arenaSidePadding * 2f;
+        float aspect = cam.aspect > 0.01f ? cam.aspect : 1f;
+        float fitWidthSize = width / (2f * aspect);
+
+        float needed = fitWidthSize;
+
+        if (hasHamster && hasGirl)
+        {
+            float halfSeparationX = Mathf.Abs(hamster.position.x - hamsterGirl.position.x) * 0.5f;
+            float halfSeparationY = Mathf.Abs(hamster.position.y - hamsterGirl.position.y) * 0.5f;
+
+            needed = Mathf.Max(needed, (halfSeparationX + zoomPadding) / aspect);
+            needed = Mathf.Max(needed, halfSeparationY + zoomPadding);
+        }
+
+        return Mathf.Clamp(needed, arenaMinSize, maxSize);
+    }
+
+    private void ApplyShakeAndPosition()
+    {
         Vector3 offset = Vector3.zero;
 
         if (shakeTime > 0f)

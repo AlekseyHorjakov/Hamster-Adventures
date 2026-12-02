@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-27 13:14:22Z" end-time="2026-11-27 13:14:22Z" duration="0,1506596">
+  <test-suite type="TestSuite" id="1050" name="Hamster Adventures" fullname="Hamster Adventures" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-11-27 13:14:22Z" end-time="2026-11-27 13:14:22Z" duration="0.150660" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1096" name="HamsterAdventures.PlayModeTests.dll" fullname="D:/dev/Hamster-Adventures/Hamster Adventures/Library/ScriptAssemblies/HamsterAdventures.PlayModeTests.dll" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-11-27 13:14:22Z" end-time="2026-11-27 13:14:22Z" duration="0.140704" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14488" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1086" name="InputGamepadPlayModeTests" fullname="InputGamepadPlayModeTests" classname="InputGamepadPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-27 13:14:22Z" end-time="2026-11-27 13:14:22Z" duration="0.137665" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1087" name="InputAsset_HasGamepadAndKeyboardBindings_InBothMaps" fullname="InputGamepadPlayModeTests.InputAsset_HasGamepadAndKeyboardBindings_InBothMaps" methodname="InputAsset_HasGamepadAndKeyboardBindings_InBothMaps" classname="InputGamepadPlayModeTests" runstate="Runnable" seed="461676632" result="Passed" start-time="2026-11-27 13:14:22Z" end-time="2026-11-27 13:14:22Z" duration="0.022596" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1088" name="Reader_DeviceMode_FiltersBindingsByGroup" fullname="InputGamepadPlayModeTests.Reader_DeviceMode_FiltersBindingsByGroup" methodname="Reader_DeviceMode_FiltersBindingsByGroup" classname="InputGamepadPlayModeTests" runstate="Runnable" seed="299742847" result="Passed" start-time="2026-11-27 13:14:22Z" end-time="2026-11-27 13:14:22Z" duration="0.089718" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[GamepadTest] Any: [Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d]
+[GamepadTest] Any: [Key:/Keyboard/w,Key:/Keyboard/s,Key:/Keyboard/a,Key:/Keyboard/d]
+[GamepadTest] GamepadOnly: []
+[GamepadTest] GamepadOnly: []
+]]></output>
+        </test-case>
+        <test-case id="1089" name="Router_SplitsKeyboardAndGamepadForCoop" fullname="InputGamepadPlayModeTests.Router_SplitsKeyboardAndGamepadForCoop" methodname="Router_SplitsKeyboardAndGamepadForCoop" classname="InputGamepadPlayModeTests" runstate="Runnable" seed="692068982" result="Passed" start-time="2026-11-27 13:14:22Z" end-time="2026-11-27 13:14:22Z" duration="0.006815" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+Saving results to: C:/Users/Алексей/AppData/LocalLow/AlekseyHorjakov/Hamster Adventures\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
