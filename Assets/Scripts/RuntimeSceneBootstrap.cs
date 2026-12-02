@@ -54,7 +54,7 @@ public sealed class DiagRunner : MonoBehaviour
         {
             GameSession.SetMode(GameMode.Coop);
             GameProgress.StartNew(GameMode.Coop);
-            yield return SceneManager.LoadSceneAsync("Level01_Full");
+            yield return SceneManager.LoadSceneAsync("Arena_Pilot");
             yield return new WaitForSecondsRealtime(2.5f);
         }
         Camera cam = Camera.main;

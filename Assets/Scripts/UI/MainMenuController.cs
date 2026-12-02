@@ -6,7 +6,7 @@ using UnityEngine.UI;
 /// <summary>Стартовый экран, выбор режима и героя, продолжение с чекпоинта.</summary>
 public class MainMenuController : MonoBehaviour
 {
-    private const string LevelSceneName = "Level01_Full";
+    private const string LevelSceneName = "Arena_Pilot";
 
     private enum Screen
     {
