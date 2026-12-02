@@ -66,7 +66,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 106
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -89,7 +89,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -133,10 +133,10 @@ TextureImporter:
       name: fall_0
       rect:
         serializedVersion: 2
-        x: 617
-        y: 255
-        width: 621
-        height: 681
+        x: 616
+        y: 254
+        width: 623
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,9 +156,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1896
-        y: 93
-        width: 523
-        height: 661
+        y: 92
+        width: 524
+        height: 663
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -177,13 +177,13 @@ TextureImporter:
       name: fall_3
       rect:
         serializedVersion: 2
-        x: 3770
-        y: 17
-        width: 1167
-        height: 671
+        x: 3773
+        y: 35
+        width: 531
+        height: 654
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 544, y: 0, z: 0, w: 142}
+      border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -199,10 +199,10 @@ TextureImporter:
       name: fall_4
       rect:
         serializedVersion: 2
-        x: 5616
-        y: 15
-        width: 595
-        height: 523
+        x: 5615
+        y: 14
+        width: 597
+        height: 525
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -221,10 +221,10 @@ TextureImporter:
       name: fall_5
       rect:
         serializedVersion: 2
-        x: 6874
-        y: 15
-        width: 536
-        height: 681
+        x: 6873
+        y: 14
+        width: 538
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -235,6 +235,28 @@ TextureImporter:
       bones: []
       spriteID: 941ccf20f54d7b210800000000000000
       internalID: 1348780117957853513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fall_2
+      rect:
+        serializedVersion: 2
+        x: 4301
+        y: 16
+        width: 641
+        height: 542
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ff214c5d6d263b489e33516d0e9da3e
+      internalID: -2808048858112833009
       vertices: []
       indices: 
       edges: []
