@@ -1,16 +1,18 @@
 # TECHNICAL_ARCHITECTURE — техническая архитектура
 
 **Назначение:** карта сцен, систем, зависимостей и соглашений; чтобы изменения не ломали эталон и проверялись, а не «вроде работает».
-**Ведёт:** Tech Lead. **Соавтор:** Gameplay Programmer. **Читают:** все роли. **Обновлено:** 2026-11-24. **Статус:** шаблон v2.
+**Ведёт:** Tech Lead. **Соавтор:** Gameplay Programmer. **Читают:** все роли. **Обновлено:** 2026-12-08. **Статус:** рабочий; текущая модель — 2.5D `DepthLane`, демо `Level01_Demo`.
 
 ## 1. Сцены
 
 | Сцена | Роль | Что можно менять | Статус |
 | --- | --- | --- | --- |
-| `MainMenu` | вход, запуск новой игры | UI, переход | рабочая |
-| `Level01_Full` | основной уровень 01 (эталон) | только по задаче с write scope | эталон — guarded |
-| `Level01_VerticalSlice` | вертикальный срез | свободно в рамках задачи | рабочая |
-| `CombatTest`, `_WaterPlatformTest` | тестовые сцены | свободно | рабочие |
+| `MainMenu` | вход, выбор 1/2 игроков; грузит `Level01_Demo` | UI, переход | рабочая |
+| `Level01_Demo` | основной демо-уровень: 5 секций + босс, чекпоинты C0–C3 | через `DemoLevelBuilder` | рабочая, в Build Settings |
+| `Arena_Pilot` | шаблон арены 22×2.5 | через `ArenaPilotBuilder` | рабочая, в Build Settings (нужна тестам) |
+| `Arena_Zone1..3_Boss` | арены зон I–III с переходами | через `DemoArenaScenesBuilder` | рабочие |
+
+Сцены платформерной эпохи (`Level01_Full`, `Level01_VerticalSlice`, тестовые) удалены 2026-12-02. Ручные правки сцен перезаписываются билдерами.
 
 ## 2. Системы
 
@@ -27,7 +29,8 @@
 
 ## 3. Зависимости
 
-- Unity 6000.6.5f1, URP 17.6.0, 2D-пакеты (`2d.animation 16.0.1`, `2d.sprite`, `2d.tilemap.extras 9.0.1`), Input System 1.20.0, Test Framework 1.8.0 (`Packages/manifest.json`).
+- Unity 6000.6.5f1, URP 17.6.0, спрайтовый пайплайн (`2d.animation 16.0.1`, `2d.sprite`, `2d.tilemap.extras 9.0.1`), Input System 1.20.0, Test Framework 1.8.0 (`Packages/manifest.json`).
+- Модель глубины — 2.5D: экранный Y — глубина, пол арены — базовая линия, прыжок — оффсет визуала (`MovementMode.DepthLane`, GD-016). `Platformer`-режим остаётся в коде для старых сцен.
 - Смена версии Unity или пакета — только с согласованием Game Director; после смены обязателен полный прогон проверок.
 
 ## 4. Интерфейсы и соглашения
@@ -44,7 +47,7 @@
 
 - Unity **закрыт** перед batch: сборка и PlayMode иначе считаются невыполненными.
 - Сборка: `-buildTarget Win64` в `D:\Build\HamsterAdventures_Level01_Zone1`; доказательство — лог + путь к exe.
-- PlayMode: `Tests/PlayMode/Zone1PlayModeTests.cs`, `PikeLeapPlayModeTests.cs` (asmdef `HamsterAdventures.PlayModeTests`); доказательство — XML.
+- PlayMode: `Tests/PlayMode/ArenaPilotSmokeTests.cs`, `DepthLanePlayModeTests.cs`, `AiDepthLanePlayModeTests.cs` (asmdef `HamsterAdventures.PlayModeTests`); доказательство — XML. Последний полный прогон: 33 теста — 32 passed / 1 skipped / 0 failed.
 - Скриншоты: только без `-nographics`; редакторный — StudioCapture, рантайм — StudioRuntimeCapture.
 
 ## 6. Ограничения среды (ФАКТ)
@@ -459,3 +462,35 @@ QA провёл собственную проверку (`Docs/TEST_RESULTS.md` 
 (2) тест волн вызывал `BeginEncounter` до `Start` компонента, и `Start` закрывал ворота после боя —
 тест синхронизирован с реальным порядком кадров; (3) в тесте геймпада клавиатурные контролы
 не разрешались без устройства — добавлена виртуальная клавиатура (как в T-0043).
+
+## 13. Демо-уровень 2.5D: `Level01_Demo` (T-0054…T-0056, 2026-12-02…03)
+
+Демо-срез собран как один непрерывный уровень в сцене `Assets/Scenes/Level01_Demo.unity`
+(билдер `Assets/Editor/DemoLevelBuilder.cs`, меню `Tools/Хомяк/Демо: собрать Level01_Demo`).
+
+| Секция | Бой | Чекпоинт |
+| --- | --- | --- |
+| S0 лагерь | нет, знакомство с управлением | C0 |
+| S1 лесная арена | волна 1: 3 гиены; волна 2: 2 гиены + элита | C1 |
+| S2 озёрный берег | 2 прыжка-щуки + 3 гиены | C2 |
+| S3 лагерь у арены | 4 гиены (2 спереди, 2 сзади) | C3 |
+| S4 арена босса | 2 гиены → босс (3 фазы, HUD) | — |
+| F экран итога | `DemoLevelFlow`: R — заново, Esc — в меню | — |
+
+- Бой: вход в секцию фиксирует камеру (`LevelSectionCamera` → `CameraFollow.SetArenaFrame`),
+  ворота `ArenaGate` поднимаются из пола, `EncounterController` ведёт волны; после зачистки
+  проход открывается. Сообщения секции/волны — `ArenaController` (OnGUI).
+- Границы: `ArenaBoundary` зажимает героя только на время боя (`SetPlayerClamping`), иначе
+  стыки секций блокировали проход.
+- Смерть: `LevelCheckpointController` — затемнение, перезагрузка сцены, герои на последнем
+  чекпоинте; текущая секция сбрасывается, пройденные остаются.
+- Босс: `HyenaBossController` в `DepthLane` (гравитации нет, прыжок — дуга оффсета визуала),
+  HP 320 в коопе / 240 в соло, HUD после первого урона, маркер падения на полу.
+- Соло: из волны минус один враг (минимум 1), HP босса −25 %; кооп — revive.
+- Сборка: `D:\Build\HamsterAdventures_DemoLatest\HamsterAdventures_Demo.exe` (885 МБ);
+  автотест в билде `-demoAutoRun` (`Assets/StudioTools/Runtime/DemoAutoRun.cs`) — PASS.
+- Отдельные арены `Arena_Zone1..3_Boss` (`DemoArenaScenesBuilder.cs`) проверяют переходы
+  между сценами; переход — `ArenaTransition` (зачистка → затемнение → следующая сцена).
+
+Открыто: живой тайминг 5–7 минут, фоны зон II–III за забором арены (решение AD),
+тюнинг волн/HP, QA-приёмка. Детали — `Docs/reports/T-0056_LEVEL1_DEMO_DESIGN.md`.

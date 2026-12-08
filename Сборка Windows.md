@@ -1,34 +1,40 @@
 # Сборка Windows
 
-## Готовый билд вертикального среза
+## Готовый билд демо
 
-Запуск:
+`D:\Build\HamsterAdventures_DemoLatest\HamsterAdventures_Demo.exe` (Windows x64).
 
-`D:\Build\HamsterAdventures_SliceLatest\HamsterAdventures_SliceLatest.exe`
-
-Сборка запускается в окне 1600×900 со стартового экрана `Assets/Scenes/MainMenu.unity`, затем загружает `Assets/Scenes/Level01_VerticalSlice.unity`. В правом нижнем углу отображается номер сборки — по нему можно убедиться, что запущена свежая версия:
+Сборка стартует с `Assets/Scenes/MainMenu.unity`, затем грузит демо-уровень `Assets/Scenes/Level01_Demo.unity` (5 секций + босс).
 
 - «Новая игра» → «Один игрок» или «Два игрока»;
 - в одиночном режиме герой выбирается стрелками или кликом по персонажу;
 - «Продолжить» загружает последнюю контрольную точку.
 
-## Стартовая сцена
+## Сцены в Build Settings
 
-Сцена меню собирается через **Tools → Hamster → Build Main Menu** или batchmode `-executeMethod MainMenuBuilder.BuildMainMenu`.
+1. `Assets/Scenes/MainMenu.unity`
+2. `Assets/Scenes/Level01_Demo.unity`
+3. `Assets/Scenes/Arena_Pilot.unity` (нужна PlayMode-тестам)
 
 ## Пересобрать
 
-Из Unity: **Tools → Hamster → Build Windows Vertical Slice**.
+Из Unity: **File → Build Settings → Build** (Windows x64, сцены выше).
 
-Или batchmode:
+Или batchmode с той же конфигурацией, Unity закрыт:
 
-`-executeMethod VerticalSliceBuild.BuildWindows64`
+`Unity.exe -batchmode -quit -projectPath "D:\dev\Hamster-Adventures\Hamster Adventures" -buildWindows64Player "D:\Build\HamsterAdventures_DemoLatest\HamsterAdventures_Demo.exe" -logFile "C:\Windows\Temp\build.log"`
 
-Скрипт сборки: `Assets/Editor/VerticalSliceBuild.cs`.
+Сцены собираются билдерами: `Assets/Editor/DemoLevelBuilder.cs`, `DemoArenaScenesBuilder.cs`, `ArenaPilotBuilder.cs` (**Tools → Хомяк → Демо**). Ручные правки сцены билдер перезаписывает.
+
+## Автопрогон демо в билде
+
+`HamsterAdventures_Demo.exe -demoAutoRun -studioShotsDir <каталог> -logFile <лог>`
+
+Проходит уровень до экрана итога, пишет отчёт и кадры; успех — код выхода 0. Реализация: `Assets/StudioTools/Runtime/DemoAutoRun.cs`.
 
 ## Что не входит в билд
 
+- отдельные арены `Arena_Zone1..3_Boss` (только для проверки переходов);
 - редакторские тестовые сцены;
 - сохранения, выбор уровней, лагерь и полноценные настройки меню;
-- полноценный арт первого уровня;
-- звук и музыка.
+- полноценный арт фонов зон II–III.
